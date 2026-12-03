@@ -1,0 +1,165 @@
+# Implementation Progress
+
+Single source of task status. Update in the same commit as the task. Status values: `TODO`, `READY`, `IN_PROGRESS`, `BLOCKED`, `DONE`, `GATED` (see `README.md`). Re-evaluate dependent tasks after each status change. Mark one `READY` when its prerequisites meet the readiness rule in `README.md`, recording any verified local interface used from a `GATED` dependency.
+
+External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-11 approved verification integration before G4 (OD-02); M4-11 controlled staging-domain verification at G4 and final production domain at G5 (OD-05). M10-10 tracks Play upload/admin hosting (OD-06, OD-19); P1 billing/commission require OD-13/OD-14.
+
+| # | Task | Title | Status | Date | Notes |
+|---|---|---|---|---|---|
+| 1 | M0-01 | Initialize git repository and conventions | DONE | 2026-12-03 | Initialized `main`. `git check-ignore` verified local environment and Android secrets are ignored and both example paths are trackable. |
+| 2 | M0-02 | Pin the toolchain and verify the Dart SDK constraint | READY | | |
+| 3 | M0-03 | Local developer toolchain check script | TODO | | |
+| 4 | M0-04 | Remove unused platform folders | TODO | | |
+| 5 | M0-05 | Flutter app skeleton, flavors and lint baseline | TODO | | |
+| 6 | M0-06 | Supabase local project | TODO | | Docker required (DOC-39) |
+| 7 | M0-07 | Baseline database migration | TODO | | |
+| 8 | M0-08 | Edge Functions shared library skeleton | TODO | | Deno required (DOC-39) |
+| 9 | M0-09 | Contracts package | TODO | | |
+| 10 | M0-10 | Admin SPA skeleton | TODO | | |
+| 11 | M0-11 | Flutter design tokens, theme, fonts, localization | TODO | | |
+| 12 | M0-12 | CI pipeline scripts and reference workflow | TODO | | CI host OD-18 |
+| 13 | M0-13 | AT coverage reporter | TODO | | |
+| 14 | M1-01 | Reference data, legal documents, app config, flags | TODO | | |
+| 15 | M1-02 | Profiles and identity tables | TODO | | |
+| 16 | M1-03 | Command framework in SQL | TODO | | |
+| 17 | M1-04 | Edge command gateway | TODO | | |
+| 18 | M1-05 | Admin staff tables and admin authorization helpers | TODO | | |
+| 19 | M1-06 | Phone OTP via Send-SMS hook | TODO | | approved staging delivery before G3 (OD-03) |
+| 20 | M1-07 | `account-command` | TODO | | |
+| 21 | M1-08 | Flutter core | TODO | | |
+| 22 | M1-09 | Flutter design-system components | TODO | | |
+| 23 | M1-10 | Flutter authentication & onboarding entry | TODO | | |
+| 24 | M1-11 | Router, shells, role switcher | TODO | | |
+| 25 | M1-12 | Feature flags and config consumption | TODO | | |
+| 26 | M1-13 | Admin authentication (TOTP, aal2) | TODO | | |
+| 27 | M1-14 | `ops-command` gateway and staff management | TODO | | |
+| 28 | M1-15 | Safety core tables | TODO | | |
+| 29 | M2-01 | Brand core tables and helpers | TODO | | |
+| 30 | M2-02 | Branches, catalog, policies, branch services | TODO | | |
+| 31 | M2-03 | Resources and reservation table | TODO | | |
+| 32 | M2-04 | Media, portfolio tables, buckets | TODO | | |
+| 33 | M2-09 | Entitlement core | TODO | | Pro bundle DRAFT until OD-11 |
+| 34 | M2-05 | `brand-command`: create/update/publish/pause | TODO | | |
+| 35 | M2-06 | `brand-command`: catalog/resources/policies | TODO | | |
+| 36 | M2-07 | `brand-command`: team | TODO | | |
+| 37 | M2-08 | Media pipeline & portfolio commands | TODO | | |
+| 38 | M2-10 | Share links & attribution tokens | TODO | | domain OD-05 |
+| 39 | M2-11 | Arabic search & discovery filters | TODO | | |
+| 40 | M2-12 | Flutter: brand onboarding wizard | TODO | | |
+| 41 | M2-13 | Flutter: brand settings & share link | TODO | | |
+| 42 | M2-14 | Flutter: branches | TODO | | |
+| 43 | M2-15 | Flutter: services catalog | TODO | | |
+| 44 | M2-16 | Flutter: resources & time blocks | TODO | | |
+| 45 | M2-17 | Flutter: team & permissions | TODO | | |
+| 46 | M2-18 | Flutter: brand portfolio management | TODO | | |
+| 47 | M2-19 | Flutter: plan & grant status | TODO | | |
+| 48 | M2-20 | CMS tables & public home content | TODO | | |
+| 49 | M3-01 | Booking tables | TODO | | |
+| 50 | M3-02 | CRM tables | TODO | | |
+| 51 | M3-03 | Availability preview | TODO | | |
+| 52 | M3-04 | Reservation core | TODO | | |
+| 53 | M3-05 | `booking.request` | TODO | | |
+| 54 | M3-06 | `booking.confirm` / `reject` / expiry | TODO | | |
+| 55 | M3-07 | Deposit & refund events | TODO | | |
+| 56 | M3-08 | Cancel & atomic reschedule | TODO | | client rule OD-17 default |
+| 57 | M3-09 | Completion, ack, no-show, disputes | TODO | | |
+| 58 | M3-10 | Booking race suite | TODO | | |
+| 59 | M3-11 | Jobs dispatch & sweeps | TODO | | |
+| 60 | M4-01 | Home | TODO | | |
+| 61 | M4-02 | Explore & search | TODO | | |
+| 62 | M4-03 | Look detail | TODO | | |
+| 63 | M4-04 | Brand profile | TODO | | |
+| 64 | M4-05 | Booking wizard + guest OTP gate | TODO | | |
+| 65 | M4-06 | My bookings & booking detail | TODO | | |
+| 66 | M4-07 | Saves backend | TODO | | |
+| 67 | M4-08 | Saves screen | TODO | | |
+| 68 | M4-09 | Rebook service | TODO | | |
+| 69 | M4-10 | Service reviews | TODO | | |
+| 70 | M4-11 | App Links & deep-link landing | TODO | | G4 staging-device evidence; G5 final domain OD-05 |
+| 71 | M5-01 | Business shell & today dashboard | TODO | | |
+| 72 | M5-02 | Unified calendar | TODO | | |
+| 73 | M5-03 | Manual booking builder | TODO | | |
+| 74 | M5-04 | Business bookings & actions | TODO | | |
+| 75 | M5-05 | CRM | TODO | | |
+| 76 | M5-06 | Reviews management | TODO | | |
+| 77 | M5-07 | Business insights | TODO | | |
+| 78 | M5-08 | Brand activity log | TODO | | |
+| 79 | M6-01 | Model tables & eligibility | TODO | | 18–20 blocked by default (OD-01) |
+| 80 | M6-02 | Model registration, profile, open call, portfolio | TODO | | |
+| 81 | M6-03 | Brand professional trust gate | TODO | | |
+| 82 | M6-04 | Model Directory | TODO | | |
+| 83 | M6-05 | Castings, sessions, first-casting review | TODO | | |
+| 84 | M6-07 | Agreements schema & isolation | TODO | | |
+| 85 | M6-06 | Applications & invitations | TODO | | |
+| 86 | M6-08 | Offers, counters, approvals | TODO | | |
+| 87 | M6-09 | Verification adapter | TODO | | approved staging verification before G4 (OD-02) |
+| 88 | M6-10 | Atomic agreement confirmation | TODO | | |
+| 89 | M6-11 | Cancel/amend agreement & session | TODO | | |
+| 90 | M6-12 | Phone-share consent & reveal | TODO | | |
+| 91 | M6-13 | Payments, deliverables, fulfillment, disputes | TODO | | |
+| 92 | M6-14 | Collaboration reviews (blind) | TODO | | |
+| 93 | M6-15 | Rights & collaboration media publishing | TODO | | |
+| 94 | M6-16 | Rebook collaboration | TODO | | |
+| 95 | M7-01 | Business collaborations hub & trust gate | TODO | | |
+| 96 | M7-02 | Model Directory & profile (business) | TODO | | |
+| 97 | M7-03 | Create/edit casting & review states | TODO | | |
+| 98 | M7-04 | Applications & offer composer | TODO | | |
+| 99 | M7-05 | Session & agreement management (business) | TODO | | |
+| 100 | M7-06 | Repeat collaboration invite | TODO | | |
+| 101 | M7-07 | Model onboarding | TODO | | |
+| 102 | M7-08 | Model opportunities & apply | TODO | | |
+| 103 | M7-09 | Model applications & invitations | TODO | | |
+| 104 | M7-10 | Model collaborations & agreement detail | TODO | | |
+| 105 | M7-11 | Verification UX | TODO | | real-provider SDK and staging evidence for G4 (OD-02) |
+| 106 | M7-12 | Model profile, portfolio, open call | TODO | | |
+| 107 | M8-01 | Notifications backend | TODO | | |
+| 108 | M8-02 | Flutter notifications | TODO | | |
+| 109 | M8-03 | Preference center | TODO | | |
+| 110 | M8-04 | Safety backend | TODO | | |
+| 111 | M8-05 | Flutter safety | TODO | | |
+| 112 | M8-06 | Home-visit safety | TODO | | |
+| 113 | M8-07 | Retention events | TODO | | |
+| 114 | M8-08 | Account management | TODO | | |
+| 115 | M8-09 | Brand ownership recovery | TODO | | two staff needed in prod (OD-09) |
+| 116 | M9-01 | Admin shell & templates | TODO | | |
+| 117 | M9-02 | Owner overview | TODO | | |
+| 118 | M9-03 | Accounts & Account 360 | TODO | | |
+| 119 | M9-04 | Moderation & appeals | TODO | | playbooks OD-08 |
+| 120 | M9-05 | First-casting & brand trust review | TODO | | |
+| 121 | M9-06 | Disputes resolution | TODO | | |
+| 122 | M9-07 | CMS basic & reference data | TODO | | |
+| 123 | M9-08 | Founder invites | TODO | | |
+| 124 | M9-09 | Promotional Pro grants | TODO | | bundle approval OD-11 |
+| 125 | M9-10 | Plans & benefit bundles | TODO | | |
+| 126 | M9-11 | Flags & config | TODO | | |
+| 127 | M9-12 | Audit, health, safety dashboards | TODO | | |
+| 128 | M9-13 | Recovery review, emergency, restricted export | TODO | | |
+| 129 | M9-14 | Legal documents & eligibility policy | TODO | | texts OD-07, policy OD-01 |
+| 130 | M9-15 | Staff management | TODO | | |
+| 131 | M10-01 | RLS/Storage/privilege adversarial suite | TODO | | |
+| 132 | M10-02 | Failure, retry, recovery drills | TODO | | |
+| 133 | M10-03 | Time & DST sweep | TODO | | |
+| 134 | M10-04 | Performance & load | TODO | | |
+| 135 | M10-05 | Accessibility & RTL audit | TODO | | |
+| 136 | M10-06 | Low-bandwidth & low-end QA | TODO | | |
+| 137 | M10-07 | Privacy operations | TODO | | |
+| 138 | M10-08 | Security review & dependency audit | TODO | | |
+| 139 | M10-09 | Observability & alerts | TODO | | crash vendor OD-16 |
+| 140 | M10-10 | Release pipeline | TODO | | GATED OD-06, OD-19 |
+| 141 | M10-11 | Commerce exclusion verification | TODO | | |
+| 142 | M10-12 | E2E suites & beta runbooks | TODO | | |
+| 143 | M10-13 | Go/No-Go evidence pack | TODO | | |
+| 144 | P1-01 | Editorial Collections rail | TODO | | P1 |
+| 145 | P1-02 | Short video in portfolio | TODO | | P1 |
+| 146 | P1-04 | Commission ledger | TODO | | P1, GATED OD-14 |
+| 147 | P1-05 | Paid digital subscriptions | TODO | | P1, GATED OD-13 |
+| 148 | P1-06 | Featured placement | TODO | | P1 |
+| 149 | P1-07 | Promoted casting | TODO | | P1 |
+| 150 | P1-08 | Loyalty offers | TODO | | P1 |
+| 151 | P1-09 | Follow & weekly digest | TODO | | P1 |
+| 152 | P1-11 | Referral program | TODO | | P1 |
+| 153 | P1-12 | Advanced analytics | TODO | | P1 |
+| 154 | P1-13 | Extra admin roles, bulk grants, SSO | TODO | | P1 |
+| 155 | P1-03 | CMS scheduling & review | TODO | | P1 |
+| 156 | P1-10 | Marketing campaigns | TODO | | P1 |
+| 157 | P1-14 | CRM bulk import & linking | TODO | | P1 |
