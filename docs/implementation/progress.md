@@ -7,15 +7,15 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | # | Task | Title | Status | Date | Notes |
 |---|---|---|---|---|---|
 | 1 | M0-01 | Initialize git repository and conventions | DONE | 2026-12-03 | Initialized `main`. `git check-ignore` verified local environment and Android secrets are ignored and both example paths are trackable. |
-| 2 | M0-02 | Pin the toolchain and verify the Dart SDK constraint | READY | | |
-| 3 | M0-03 | Local developer toolchain check script | TODO | | |
+| 2 | M0-02 | Pin the toolchain and verify the Dart SDK constraint | BLOCKED | 2026-12-03 | Flutter 3.50.1 with stable Dart 3.14.0 satisfies `^3.13.1`. `flutter pub get` and `flutter analyze --no-pub` passed. `flutter test --no-pub` failed at `test/widget_test.dart:30`: the test expects one `CircularProgressIndicator`, but `MyApp` renders the greeting. The test is outside M0-02's listed files. Deno could not be verified on this host, so the exact version manifest is pending. |
+| 3 | M0-03 | Local developer toolchain check script | DONE | 2026-12-03 | PowerShell and Git Bash syntax passed. Both returned 0 with matching fixture versions and 1 with the Docker daemon stopped. The host checks reported missing Docker, Deno, and Supabase on PATH with exit 1. Supabase CLI 2.116.0 is available through the npm cache. Exact pin comparison on this checkout awaits `tool/versions.json` (M0-02). |
 | 4 | M0-04 | Remove unused platform folders | TODO | | |
 | 5 | M0-05 | Flutter app skeleton, flavors and lint baseline | TODO | | |
-| 6 | M0-06 | Supabase local project | TODO | | Docker required (DOC-39) |
+| 6 | M0-06 | Supabase local project | BLOCKED | 2026-12-03 | The developer doctor reports Docker missing and Supabase CLI unavailable on PATH. A running Docker daemon is required for this task's local checks (DOC-39). |
 | 7 | M0-07 | Baseline database migration | TODO | | |
 | 8 | M0-08 | Edge Functions shared library skeleton | TODO | | Deno required (DOC-39) |
 | 9 | M0-09 | Contracts package | TODO | | |
-| 10 | M0-10 | Admin SPA skeleton | TODO | | |
+| 10 | M0-10 | Admin SPA skeleton | READY | | M0-01 is complete. |
 | 11 | M0-11 | Flutter design tokens, theme, fonts, localization | TODO | | |
 | 12 | M0-12 | CI pipeline scripts and reference workflow | TODO | | CI host OD-18 |
 | 13 | M0-13 | AT coverage reporter | TODO | | |
