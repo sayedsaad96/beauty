@@ -52,7 +52,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-46 | P0+P1 | — | P0 missing |
 | AT-47 | P1 | — | missing |
 | AT-48 | P1 | — | missing |
-| AT-49 | P0 | — | P0 missing |
+| AT-49 | P0 | pgTAP: `supabase/tests/database/identity/m1_02_identity.test.sql` | tagged |
 | AT-50 | P0 | — | P0 missing |
 | AT-51 | P0 | — | P0 missing |
 | AT-52 | P0 | — | P0 missing |
