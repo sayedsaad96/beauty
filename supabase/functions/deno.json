@@ -1,0 +1,7 @@
+{
+  "compilerOptions": { "strict": true },
+  "tasks": {
+    "test": "deno test _shared/tests",
+    "check": "deno check health/index.ts _shared/*.ts"
+  }
+}
