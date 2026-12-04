@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/error.json",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "UNAUTHENTICATED",
+        "FORBIDDEN_SCOPE",
+        "MFA_REQUIRED",
+        "NOT_TRUSTED",
+        "ELIGIBILITY_PENDING",
+        "SLOT_UNAVAILABLE",
+        "HOLD_EXPIRED",
+        "CASTING_FULL",
+        "TERMS_VERSION_CHANGED",
+        "GRANT_OVERLAP",
+        "BUDGET_EXCEEDED",
+        "REVIEW_NOT_ELIGIBLE",
+        "CONFLICT_RETRY",
+        "CONTENT_RIGHTS_DENIED",
+        "RATE_LIMITED",
+        "VALIDATION_ERROR",
+        "NOT_FOUND",
+        "ILLEGAL_TRANSITION",
+        "QUOTA_EXCEEDED",
+        "FEATURE_DISABLED",
+        "CONFIRMATION_BLOCKED",
+        "VERSION_CONFLICT"
+      ]
+    },
+    "message_key": {
+      "type": "string"
+    },
+    "retryable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message_key",
+    "retryable"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "CONFLICT_RETRY"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "retryable": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "retryable": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

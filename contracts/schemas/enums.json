@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/enums.json",
+  "$defs": {
+    "booking_status": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "AWAITING_DEPOSIT",
+        "CONFIRMED",
+        "COMPLETED",
+        "REJECTED",
+        "EXPIRED",
+        "CANCELLED_BY_CLIENT",
+        "CANCELLED_BY_BUSINESS",
+        "NO_SHOW"
+      ]
+    },
+    "deposit_status": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUIRED",
+        "REQUIRED",
+        "INSTRUCTIONS_SHOWN",
+        "MARKED_SENT",
+        "VERIFIED_MANUALLY",
+        "FAILED_OR_DISPUTED",
+        "REFUND_PENDING",
+        "REFUNDED"
+      ]
+    },
+    "reservation_kind": {
+      "type": "string",
+      "enum": [
+        "TEMP_HOLD",
+        "CONFIRMED_BOOKING",
+        "CONFIRMED_SESSION"
+      ]
+    },
+    "reservation_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "RELEASED",
+        "EXPIRED",
+        "CONSUMED"
+      ]
+    },
+    "booking_origin": {
+      "type": "string",
+      "enum": [
+        "MARKETPLACE_DISCOVERY",
+        "BRAND_SHARE_LINK",
+        "MANUAL_EXTERNAL",
+        "UNKNOWN"
+      ]
+    },
+    "external_channel": {
+      "type": "string",
+      "enum": [
+        "WHATSAPP",
+        "PHONE",
+        "WALK_IN",
+        "OTHER"
+      ]
+    },
+    "customer_relationship": {
+      "type": "string",
+      "enum": [
+        "NEW",
+        "RETURNING",
+        "UNKNOWN"
+      ]
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "SEQUENTIAL",
+        "PARALLEL"
+      ]
+    },
+    "casting_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "CLOSED",
+        "CANCELLED"
+      ]
+    },
+    "application_status": {
+      "type": "string",
+      "enum": [
+        "SUBMITTED",
+        "SHORTLISTED",
+        "OFFERED",
+        "COUNTER_PROPOSED",
+        "DECLINED",
+        "WITHDRAWN",
+        "EXPIRED",
+        "ACCEPTED"
+      ]
+    },
+    "agreement_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "AWAITING_APPROVALS",
+        "AWAITING_VERIFICATION",
+        "READY_TO_CONFIRM",
+        "CONFIRMED",
+        "CANCELLED",
+        "DISPUTED"
+      ]
+    },
+    "session_status": {
+      "type": "string",
+      "enum": [
+        "SCHEDULED",
+        "SESSION_COMPLETED",
+        "CANCELLED"
+      ]
+    },
+    "fulfillment_status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "DELIVERY_PENDING",
+        "FULFILLED",
+        "DISPUTED",
+        "CLOSED_BY_RESOLUTION"
+      ]
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "NOT_APPLICABLE",
+        "AWAITING_PAYMENT",
+        "MARKED_SENT",
+        "RECEIVED_CONFIRMED",
+        "DISPUTED",
+        "REFUND_PENDING",
+        "REFUNDED"
+      ]
+    },
+    "deliverable_status": {
+      "type": "string",
+      "enum": [
+        "AWAITING_DELIVERY",
+        "LINK_SUBMITTED",
+        "RECEIVED",
+        "REVISION_REQUESTED",
+        "DISPUTED",
+        "WAIVED"
+      ]
+    },
+    "dispute_status": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "OPEN",
+        "UNDER_REVIEW",
+        "RESOLVED",
+        "REJECTED"
+      ]
+    },
+    "rights_scope": {
+      "type": "string",
+      "enum": [
+        "PORTFOLIO",
+        "SOCIAL_MEDIA",
+        "PAID_ADVERTISING",
+        "OTHER_COMMERCIAL"
+      ]
+    },
+    "compensation_type": {
+      "type": "string",
+      "enum": [
+        "PAID",
+        "TFP",
+        "NEGOTIABLE"
+      ]
+    },
+    "model_eligibility_state": {
+      "type": "string",
+      "enum": [
+        "PENDING_REVIEW",
+        "ADDITIONAL_EVIDENCE_REQUIRED",
+        "ELIGIBLE",
+        "INELIGIBLE"
+      ]
+    },
+    "brand_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "PAUSED",
+        "RESTRICTED"
+      ]
+    },
+    "admin_staff_role": {
+      "type": "string",
+      "enum": [
+        "OWNER_SUPERADMIN",
+        "TRUST_SAFETY"
+      ]
+    },
+    "brand_type": {
+      "type": "string",
+      "enum": [
+        "MAKEUP_ARTIST",
+        "BEAUTY_CENTER"
+      ]
+    },
+    "brand_trust_status": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "AUTO_CHECKS_PENDING",
+        "PENDING_REVIEW",
+        "ACTIVE",
+        "RESTRICTED",
+        "REVOKED"
+      ]
+    },
+    "member_role": {
+      "type": "string",
+      "enum": [
+        "OWNER",
+        "MANAGER"
+      ]
+    },
+    "membership_status": {
+      "type": "string",
+      "enum": [
+        "INVITED",
+        "ACTIVE",
+        "REVOKED"
+      ]
+    },
+    "brand_permission": {
+      "type": "string",
+      "enum": [
+        "BOOKINGS_VIEW",
+        "BOOKINGS_MANAGE",
+        "MANUAL_BOOKING_CREATE",
+        "DEPOSITS_VERIFY",
+        "SERVICES_MANAGE",
+        "PRICING_MANAGE",
+        "RESOURCES_MANAGE",
+        "MEDIA_MANAGE",
+        "CRM_VIEW",
+        "CRM_CONTACT_VIEW",
+        "REVIEWS_REPLY",
+        "COLLAB_DIRECTORY_VIEW",
+        "COLLAB_CASTING_WRITE",
+        "SIGN_COLLABORATION",
+        "COLLAB_FINANCE_ACK",
+        "COLLAB_CONTACT_VIEW"
+      ]
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "PERSON",
+        "ROOM",
+        "CHAIR",
+        "STUDIO",
+        "STATION",
+        "AGGREGATE"
+      ]
+    },
+    "location_mode": {
+      "type": "string",
+      "enum": [
+        "IN_BRANCH",
+        "CLIENT_HOME"
+      ]
+    },
+    "deposit_mode": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "FIXED",
+        "PERCENT"
+      ]
+    },
+    "hold_policy": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "HOLD_ON_DEPOSIT"
+      ]
+    },
+    "casting_visibility": {
+      "type": "string",
+      "enum": [
+        "PUBLIC_PROFESSIONAL",
+        "INVITE_ONLY"
+      ]
+    },
+    "casting_review_state": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "CHANGES_REQUESTED",
+        "APPROVED",
+        "REJECTED"
+      ]
+    },
+    "venue_type": {
+      "type": "string",
+      "enum": [
+        "STUDIO",
+        "SALON_PREMISES",
+        "PROFESSIONAL_VENUE"
+      ]
+    },
+    "application_origin": {
+      "type": "string",
+      "enum": [
+        "APPLIED",
+        "INVITED"
+      ]
+    },
+    "verification_result": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "PASSED",
+        "FAILED",
+        "EXPIRED",
+        "CANCELLED"
+      ]
+    },
+    "verification_method": {
+      "type": "string",
+      "enum": [
+        "LIVENESS_FACE_MATCH",
+        "APPROVED_ALTERNATIVE"
+      ]
+    },
+    "moderation_category": {
+      "type": "string",
+      "enum": [
+        "FIRST_CASTING_REVIEW",
+        "BRAND_TRUST_REVIEW",
+        "REPORT",
+        "RIGHTS",
+        "IMPERSONATION",
+        "PRIVACY",
+        "HOME_VISIT_SAFETY",
+        "APPEAL",
+        "OWNERSHIP_RECOVERY"
+      ]
+    },
+    "moderation_case_status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "IN_REVIEW",
+        "CHANGES_REQUESTED",
+        "PENDING_SECOND_REVIEW",
+        "DECIDED",
+        "CLOSED"
+      ]
+    },
+    "report_status": {
+      "type": "string",
+      "enum": [
+        "SUBMITTED",
+        "LINKED_TO_CASE",
+        "CLOSED"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "NORMAL"
+      ]
+    },
+    "portfolio_publish_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "HIDDEN",
+        "REMOVED_BY_MODERATION"
+      ]
+    },
+    "media_status": {
+      "type": "string",
+      "enum": [
+        "UPLOADING",
+        "READY",
+        "REJECTED",
+        "DELETED"
+      ]
+    },
+    "service_review_status": {
+      "type": "string",
+      "enum": [
+        "PUBLISHED",
+        "HIDDEN_BY_MODERATION"
+      ]
+    },
+    "collab_review_status": {
+      "type": "string",
+      "enum": [
+        "SUBMITTED_HIDDEN",
+        "PUBLISHED",
+        "FROZEN_BY_DISPUTE",
+        "HIDDEN_BY_MODERATION"
+      ]
+    },
+    "grant_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "EXPIRED",
+        "REVOKED"
+      ]
+    },
+    "invite_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "EXHAUSTED",
+        "EXPIRED",
+        "REVOKED"
+      ]
+    },
+    "subscription_state": {
+      "type": "string",
+      "enum": [
+        "FREE",
+        "TRIAL_ACTIVE",
+        "TRIAL_EXPIRED",
+        "PAID_ACTIVE",
+        "PAID_CANCEL_SCHEDULED",
+        "PAID_EXPIRED"
+      ]
+    },
+    "benefit_bundle_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "APPROVED",
+        "RETIRED"
+      ]
+    },
+    "cms_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "ARCHIVED",
+        "IN_REVIEW",
+        "SCHEDULED"
+      ]
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "RESTRICTED",
+        "SUSPENDED",
+        "DELETION_PENDING"
+      ]
+    },
+    "restriction_scope": {
+      "type": "string",
+      "enum": [
+        "ACCOUNT",
+        "BOOKING_CREATE",
+        "MODEL_DIRECTORY",
+        "CASTING_PUBLISH",
+        "CONTENT_PUBLISH",
+        "COLLAB_CONFIRM"
+      ]
+    },
+    "notification_category": {
+      "type": "string",
+      "enum": [
+        "BOOKING",
+        "COLLABORATION",
+        "VERIFICATION",
+        "REVIEW",
+        "SAFETY",
+        "ACCOUNT",
+        "MARKETING"
+      ]
+    },
+    "legal_doc_type": {
+      "type": "string",
+      "enum": [
+        "TERMS",
+        "PRIVACY",
+        "CONTENT_POLICY",
+        "COLLABORATION_TERMS",
+        "HOME_VISIT_SAFETY",
+        "RIGHTS_DECLARATION"
+      ]
+    },
+    "consent_type": {
+      "type": "string",
+      "enum": [
+        "TERMS",
+        "PRIVACY",
+        "ADULT_DECLARATION",
+        "MARKETING",
+        "ANALYTICS",
+        "RIGHTS_DECLARATION"
+      ]
+    },
+    "attribution_confidence": {
+      "type": "string",
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "NONE"
+      ]
+    }
+  }
+}
