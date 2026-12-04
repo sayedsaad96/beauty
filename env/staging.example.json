@@ -1,0 +1,7 @@
+{
+  "SUPABASE_URL": "https://example.invalid",
+  "SUPABASE_PUBLISHABLE_KEY": "replace-with-publishable-key",
+  "FLAVOR": "staging",
+  "LINK_DOMAIN": "example.invalid",
+  "FUNCTIONS_URL": "https://example.invalid/functions/v1"
+}

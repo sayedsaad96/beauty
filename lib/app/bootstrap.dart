@@ -1,0 +1,14 @@
+import 'package:beauty/app/app.dart';
+import 'package:beauty/core/env/env.dart';
+import 'package:flutter/widgets.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+Future<void> bootstrap({required String flavor}) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final env = Env.fromEnvironment(expectedFlavor: flavor);
+  await Supabase.initialize(
+    url: env.supabaseUrl,
+    publishableKey: env.supabasePublishableKey,
+  );
+  runApp(App(env: env));
+}
