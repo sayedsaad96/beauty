@@ -18,7 +18,7 @@ Complements PRD §19 (product/legal risks) and Design §16. Review at every mile
 | R-12 | Storage public URL caching after rights withdrawal | M | H | opaque keys per publication generation, retryable deletion on withdrawal, short cache (ADR-25, DOC-33) | Backend | takedown SLA miss |
 | R-13 | Data residency / cross-border transfer not approved | M | H | synthetic data only until OD-04 | Owner + Legal | beta date set |
 | R-14 | Single admin operator blocks two-person recovery | H | M | recovery stays pending; OD-09 before prod | Owner | first recovery request |
-| R-15 | Toolchain gaps (no git/Docker/Deno on dev machine, SDK mismatch) | H (now) | M | M0-01…M0-03 first | Developer | M0 not done in week 1 |
+| R-15 | Developer toolchain version mismatch or isolated hosted test target unavailable | H (now) | M | Verify the pinned tools in M0-03 and the hosted backend test workflow in M0-12 | Developer | Backend checks cannot run before G0 |
 | R-16 | FCM / Firebase project setup delays push | L | M | inbox works without push; push adapter with fake in dev | Android | — |
 | R-17 | Admin hosting/allowlist undecided | M | M | admin runs locally/staging; OD-19 before G3 | Owner | G3 planning |
 | R-18 | Timezone/DST errors in Egypt | M | M | UTC storage, branch tz, DST fixtures from tzdata (M1-08, M3-03, M10-03) | Backend | DST test failure |

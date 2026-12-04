@@ -87,7 +87,8 @@ admin/src/
 
 | Env | Supabase | Android flavor | Admin | Data |
 |---|---|---|---|---|
-| local | CLI + Docker | `dev` (emulator → `10.0.2.2`) | `vite dev` | `seed.sql` synthetic |
+| dev | linked hosted Supabase project | `dev` over HTTPS | `vite dev` | synthetic only |
+| test | isolated hosted Supabase project or branch | `dev` with test configuration | local or preview build | clean migration replay and synthetic fixtures |
 | staging | project `beauty-staging` | `staging` | staging host | synthetic only until OD-04 |
 | prod | project `beauty-prod` (region per OD-04) | `prod` | prod host + allowlist | real data after gates |
 
@@ -96,8 +97,8 @@ admin/src/
 | Stage | Trigger | Steps |
 |---|---|---|
 | `verify` | every push / PR | `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` (unit/widget/golden), `deno fmt --check`, `deno lint`, `deno test` (unit), admin `lint`+`typecheck`+`vitest`, secret scan, Commerce guard scan (AT-63) |
-| `backend` | every PR | `supabase start`, `supabase db reset`, `supabase test db` (pgTAP), Deno Edge integration tests, race tests, AT coverage report |
-| `e2e` | PR to `main` (nightly at minimum) | local stack + `flutter test integration_test` on emulator, Playwright admin E2E |
+| `backend` | every PR | replay migrations on a clean hosted test target, run pgTAP through a PostgreSQL client, run Deno Edge integration and race tests, generate the AT coverage report |
+| `e2e` | PR to `main` (nightly at minimum) | hosted test target with `flutter test integration_test` on the emulator and Playwright Admin E2E |
 | `build` | `main` | APK/AAB `staging` flavor, admin build, artifact secret scan |
 | `deploy-staging` | `main` | `supabase db push` (staging), `supabase functions deploy`, set secrets check, admin deploy, distribute staging APK |
 | Release evidence | G4/G5 candidate | M0-13 checks M10 runner results against the required cases for the candidate build and staging environment. Required real-provider and domain cases carry their integration evidence. |

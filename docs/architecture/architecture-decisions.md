@@ -22,7 +22,7 @@ Status values: **Accepted** (binding for implementation), **Accepted-provisional
   config.toml
   migrations/           timestamped SQL migrations (supabase migration new)
   seed.sql              synthetic seed only
-  tests/database/       pgTAP tests (supabase test db)
+  tests/database/       pgTAP tests on the isolated hosted test target
   tests/concurrency/    Deno race tests against local Postgres
   functions/            Edge Functions (Deno/TypeScript)
     _shared/            auth, db, errors, idempotency, rate-limit, adapters
@@ -119,7 +119,7 @@ Status values: **Accepted** (binding for implementation), **Accepted-provisional
 ## ADR-29 — Environments, configuration and secrets
 
 **Status:** Accepted-provisional (OD-03, OD-04, OD-18)
-**Decision:** `local` (Supabase CLI + Docker), `staging` and `prod` as separate Supabase projects with separate keys; optional shared `dev` project. Migrations are applied only by CI (`supabase db push`) after tests pass; never by hand in staging/prod. Secrets: Edge secrets (`EDGE_COMMAND_DB_URL`, `ATTRIBUTION_HMAC_KEY`, `PUSH_TOKEN_KEY`, `FCM_SERVICE_ACCOUNT`, provider keys, webhook secrets) — never in the APK, admin bundle or repo. Flutter/Admin get only URL + publishable key per environment.
+**Decision:** Connect the `dev` clients directly to the hosted Supabase project. Use an isolated hosted test project or branch with synthetic data for migration replay, pgTAP, Edge integration, and race tests. Keep `staging` and `prod` as separate projects with separate keys. CI applies reviewed migrations to staging and production through `supabase db push` after the tests pass. Flutter and Admin receive only the project URL and publishable key per environment. Store `EDGE_COMMAND_DB_URL`, `ATTRIBUTION_HMAC_KEY`, `PUSH_TOKEN_KEY`, `FCM_SERVICE_ACCOUNT`, provider keys, and webhook secrets in deployment secrets.
 
 ## ADR-30 — Feature flags and tunable configuration
 

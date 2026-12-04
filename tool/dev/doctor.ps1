@@ -35,18 +35,4 @@ elseif (-not (Get-ChildItem (Join-Path $sdk 'platforms/android-*') -Directory -E
 else { $platforms = (Get-ChildItem (Join-Path $sdk 'platforms/android-*') -Directory | Select-Object -ExpandProperty Name) -join ', '; Write-Host "[OK] Android SDK: $sdk ($platforms)" }
 $emulator = Join-Path $sdk 'emulator/emulator.exe'
 Check-Version 'Android emulator' $emulator @('-version') $null 'Install Android Emulator with SDK Manager.'
-$docker = Get-Command docker -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $docker) {
-  Write-Host '[FAIL] Docker missing. Install and start Docker Desktop: https://docs.docker.com/get-docker/'
-  $failed = $true
-} else {
-  Check-Version 'Docker' docker @('--version') $null 'Install Docker Desktop.'
-  & $docker.Source info *> $null
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host '[FAIL] Docker daemon unavailable. Start Docker Desktop.'
-    $failed = $true
-  } else {
-    Write-Host '[OK] Docker daemon running'
-  }
-}
 if ($failed) { exit 1 } else { exit 0 }

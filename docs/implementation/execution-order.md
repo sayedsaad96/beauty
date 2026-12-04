@@ -22,7 +22,7 @@ Critical handoffs: M3-04 supplies the resource allocator used by M6-10; the book
 | 3 | M0-03 | Local developer toolchain check script | M0-01 |
 | 4 | M0-04 | Remove unused platform folders | M0-02 |
 | 5 | M0-05 | Flutter app skeleton, flavors and lint baseline | M0-04 |
-| 6 | M0-06 | Supabase local project | M0-03 |
+| 6 | M0-06 | Connect the hosted Supabase project | M0-03, M0-05 |
 | 7 | M0-07 | Baseline database migration | M0-06 |
 | 8 | M0-08 | Edge Functions shared library skeleton | M0-06 |
 | 9 | M0-09 | Contracts package | M0-08 |

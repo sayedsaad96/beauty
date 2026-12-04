@@ -1,6 +1,6 @@
 # M0 — Repository, Toolchain & Skeletons
 
-Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contracts and the Admin SPA build and test in CI, with the design-system foundation in place. No product features.
+Goal: a reproducible repo where Flutter, hosted Supabase, Edge Functions, contracts and the Admin SPA build and test in CI, with the design-system foundation in place. No product features.
 
 ---
 
@@ -34,8 +34,8 @@ Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contr
 - **Depends on:** M0-01 · **Requirements:** DOC-39 · **UI reference:** —
 - **Files:** `tool/dev/doctor.ps1`, `tool/dev/doctor.sh`, `docs/implementation/DEV_SETUP.md`
 - **Steps:**
-  1. Script checks presence and versions (against `tool/versions.json` once M0-02 is done) of: Flutter, Dart, Android SDK + emulator, Java, Docker (running), Supabase CLI, Deno, Node + npm, git. Prints actionable install hints; exits non-zero when a required tool is missing.
-  2. `DEV_SETUP.md`: install steps for Windows and macOS/Linux (Docker Desktop, Deno, Supabase CLI via npm or scoop/brew), emulator creation (API level matching `targetSdk`), and how `10.0.2.2` maps to local Supabase.
+  1. Check for Flutter, Dart, Android SDK and emulator, Java, Supabase CLI, Deno, Node, npm, and Git. Compare pinned versions with `tool/versions.json` when available. Print installation hints and exit nonzero when a required tool is missing.
+  2. Document tool setup for Windows, macOS, and Linux, including emulator creation and the hosted HTTPS configuration for the `dev` flavor.
 - **Acceptance criteria:** missing tools produce actionable install hints and a non-zero exit; a matching complete installation exits 0.
 - **Tests:** run both scripts; paste output in `progress.md`.
 - **DoD:** script is idempotent and read-only.
@@ -62,16 +62,16 @@ Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contr
 - **Tests:** `app_smoke_test.dart` pumps `App` with a fake env and finds the title; asserts `Directionality` is RTL.
 - **DoD:** no secrets in example files; `env/*.json` (non-example) ignored by git.
 
-### M0-06 — Supabase local project
-- **Depends on:** M0-03 · **Requirements:** PD-13, ADR-29, DOC-35 · **UI reference:** —
-- **Files:** `supabase/config.toml`, `supabase/seed.sql`, `supabase/README.md`
+### M0-06 — Connect the hosted Supabase project
+- **Depends on:** M0-03, M0-05 · **Requirements:** PD-13, ADR-29, DOC-35 · **UI reference:** —
+- **Files:** `supabase/seed.sql`, `supabase/README.md`, ignored `env/dev.json`
 - **Steps:**
-  1. `supabase init`. In `config.toml`: `[api] schemas = ["public"]`, `extra_search_path = ["public","extensions"]`; `[auth] enable_signup = true`; `[auth.sms] enable_signup = true` with test OTP map for synthetic numbers `+201000000001…+201000000020` → `123456`; `[auth.mfa.totp] enroll_enabled = true, verify_enabled = true`; JWT expiry 3600; `[realtime] enabled = true`; `[storage] enabled = true`; graphql not in exposed schemas.
-  2. Empty `seed.sql` with header comment "synthetic data only".
-  3. `supabase start` and `supabase db reset` succeed.
-- **Acceptance criteria:** local Studio reachable; `supabase status` prints URLs; Data API exposes only `public`.
-- **Tests:** `supabase db reset` output in `progress.md`.
-- **DoD:** `supabase/README.md` lists commands (`start`, `db reset`, `test db`, `functions serve`).
+  1. Confirm the linked hosted project is healthy. Configure `dev` with its HTTPS URL, publishable key, and Functions base URL in the ignored environment file.
+  2. Verify the Auth health endpoint with the publishable key and launch the `dev` flavor on an emulator.
+  3. Keep an empty synthetic seed file for the isolated hosted test target. Document migration replay and hosted settings to verify before implementing the backend tasks that use them.
+- **Acceptance criteria:** hosted Auth returns HTTP 200 and the `dev` flavor launches with the hosted configuration.
+- **Tests:** record the HTTP status and emulator result in `progress.md`.
+- **DoD:** commit placeholders and documentation only. Record clean migration replay, Auth provider settings, and backend test results under their owning tasks.
 
 ### M0-07 — Baseline database migration (schemas, roles, extensions, Arabic normalization)
 - **Depends on:** M0-06 · **Requirements:** ADR-17, ADR-24, Design §11.4 · **UI reference:** —
@@ -83,9 +83,9 @@ Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contr
   4. `alter default privileges in schema public revoke all on tables from anon, authenticated;` (grants are explicit per table).
   5. `public.ar_normalize(text) returns text immutable` per ADR-24.
   6. Helper `public.raise_command_error(code text, message_key text)` raising SQLSTATE `P0001` with `code` in `DETAIL` (for failures that roll back; Edge maps them to ADR-33 errors). Commands with a committed domain outcome, such as a late deposit, return their stored envelope normally.
-- **Acceptance criteria:** reset works; `anon` cannot `usage` schema `command`/`private`.
+- **Acceptance criteria:** the migration applies to a clean hosted test target, and `anon` lacks `USAGE` on `command` and `private`.
 - **Tests (pgTAP):** `ar_normalize('إِسْرَاء')='اسراء'`, `('مكياج  العروسة')` collapses spaces, `ى→ي`, `ة→ه`, Arabic-Indic digits → Latin; privilege checks with `has_schema_privilege`.
-- **DoD:** migration is re-runnable via reset only (no manual SQL).
+- **DoD:** a fresh hosted test target can replay the committed migration.
 
 ### M0-08 — Edge Functions shared library skeleton
 - **Depends on:** M0-06 · **Requirements:** ADR-17, ADR-31, ADR-33 · **UI reference:** —
@@ -95,7 +95,7 @@ Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contr
   2. `errors.ts`: ADR-33 code union + HTTP status mapping (`VALIDATION_ERROR` 400, `UNAUTHENTICATED` 401, `FORBIDDEN_SCOPE`/`MFA_REQUIRED`/`NOT_TRUSTED` 403, `NOT_FOUND` 404, `VERSION_CONFLICT`/`ILLEGAL_TRANSITION`/`SLOT_UNAVAILABLE`/`CASTING_FULL` 409, `RATE_LIMITED` 429, others 422; `CONFLICT_RETRY` retryable).
   3. `log.ts`: JSON logger that masks phone-like strings (`+20…` → `+20*********12`), drops keys named `phone|address|dob|selfie|token`.
   4. `health` function returns `{ok:true, version}`.
-- **Acceptance criteria:** `supabase functions serve health` responds 200.
+- **Acceptance criteria:** `health` responds HTTP 200 after deployment to the isolated hosted test target.
 - **Tests:** Deno unit tests for envelope builders, error mapping, PII masking.
 - **DoD:** `deno fmt --check` and `deno lint` pass.
 
@@ -139,7 +139,7 @@ Goal: a reproducible repo where Flutter, Supabase (local), Edge Functions, contr
 - **Files:** `tool/ci/{verify,backend,e2e,build}.sh` + `.ps1`, `tool/ci/secret_scan.ts`, `tool/ci/commerce_guard.ts`, `tool/ci/check_raw_styles.ts`, `.github/workflows/ci.yml` (reference wrapper, OD-18)
 - **Steps:**
   1. `verify`: dart format check, flutter analyze, flutter test, deno fmt/lint/test (`supabase/functions`, `tool`), contracts check, admin lint/typecheck/test, `check_raw_styles`, `secret_scan`, `commerce_guard`.
-  2. `backend`: `supabase start`, `supabase db reset`, `supabase test db`, `deno test` for Edge integration and concurrency suites (empty initially), `supabase stop`.
+  2. `backend`: replay migrations against a clean, isolated hosted test target. Run pgTAP through a PostgreSQL client and run Edge integration and concurrency suites with Deno. Use synthetic fixtures only.
   3. `secret_scan.ts`: fails on `service_role`, `sb_secret_`, `-----BEGIN PRIVATE KEY`, `EDGE_COMMAND_DB_URL=`, JWT-looking secrets in `lib/`, `admin/src/`, `android/`, `env/`, and in `build/app/outputs/**` + `admin/dist/**` when present.
   4. `commerce_guard.ts`: fails if routes, ARB keys, file names or SQL migrations contain `shop`, `cart`, `checkout`, `seller`, `product`, `order` (as Commerce entities; allowlist words like "products used" in docs only) — AT-63 static evidence.
   5. GitHub Actions workflow calls the scripts (jobs: verify, backend; e2e nightly; build on main).

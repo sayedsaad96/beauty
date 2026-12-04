@@ -51,16 +51,4 @@ fi
 emulator="$sdk/emulator/emulator"
 if [[ ! -f $emulator && -f $emulator.exe ]]; then emulator="$emulator.exe"; fi
 check_version 'Android emulator' "$emulator" '' 'Install Android Emulator with SDK Manager.' -version
-if command -v docker >/dev/null 2>&1; then
-  check_version Docker docker '' 'Install Docker Desktop.' --version
-  if docker info >/dev/null 2>&1; then
-    echo '[OK] Docker daemon running'
-  else
-    echo '[FAIL] Docker daemon unavailable. Start Docker Desktop.'
-    failed=1
-  fi
-else
-  echo '[FAIL] Docker missing. Install and start Docker Desktop: https://docs.docker.com/get-docker/'
-  failed=1
-fi
 exit "$failed"

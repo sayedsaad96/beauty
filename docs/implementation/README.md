@@ -18,7 +18,8 @@ This folder is the executable plan for V1 (Flutter Android + Supabase + internal
 1. The task itself (and only the sections of the docs it cites).
 2. `docs/architecture/data-dictionary.md` (names, enums), `state-machines.md` (transitions), `security-model.md` (RLS, permissions), `system-architecture.md` (where code goes), `architecture-decisions.md` (ADR-16+).
 3. `docs/design/design-system.md` and the task's **UI reference** (Figma screen IDs → `docs/design/figma-screens/*.md` and the prototype source in `docs/design/figma-make-source/`).
-4. PRD v1.4 for functional rules; Design v1.6 for architecture. On conflict: PRD wins for behaviour, Design for architecture, errata (§36 PRD / §42 Design) override both.
+4. PRD v1.4 for functional rules and Design v1.6 for architecture. On conflict, PRD wins for behaviour and Design for architecture. The errata (§36 PRD / §42 Design) override both.
+5. ADR-29 defines hosted Supabase development. When a task describes a local stack, run the equivalent check on the isolated hosted test target. Run migration replay and any fixture resets only on a disposable test target.
 
 ## Agent protocol (every task)
 
@@ -36,7 +37,7 @@ This folder is the executable plan for V1 (Flutter Android + Supabase + internal
 - [ ] All task acceptance criteria demonstrably met; listed tests written and passing locally.
 - [ ] Tests that evidence an AT are named with the AT id (ADR-28), e.g. `AT-12 first confirm wins`.
 - [ ] `tool/ci/verify` passes (format, analyze/lint, unit tests) — from M0-12 onward.
-- [ ] Backend tasks: `supabase db reset` succeeds from scratch; `supabase test db` passes; new tables have RLS enabled + policies + pgTAP allow **and** deny tests; no grants beyond `security-model.md`.
+- [ ] Backend tasks replay the migrations on a clean hosted test target and pass pgTAP. New tables have RLS policies with allow **and** deny tests and use the grants specified in `security-model.md`.
 - [ ] Edge tasks: request/response schemas added under `/contracts`; error codes from ADR-33 only; idempotent replay test present for mutating commands.
 - [ ] Flutter UI tasks: uses design-system components only; all strings in `app_ar.arb`; RTL verified; loading/empty/error/offline/permission-denied states handled; widget tests for each state; golden test for the primary state; semantics labels on interactive elements; 48dp touch targets.
 - [ ] Admin UI tasks: page-level loading/empty/error/permission-denied; destructive actions need reason + confirmation; Vitest + Playwright test for the main path.

@@ -6,7 +6,7 @@ Internal milestones are build stages, **not** release stages: the first public A
 
 | ID | Name | Tasks | Exit criteria (all required) |
 |---|---|---|---|
-| M0 | Repository, toolchain & skeletons | 13 | git initialized; toolchain pinned; `supabase start` + `db reset` work; Flutter dev flavor runs RTL; admin SPA builds; CI `verify` + `backend` green; secret scan and Commerce guard active |
+| M0 | Repository, toolchain & skeletons | 13 | Git initialized, toolchain pinned, hosted Supabase connection verified, clean migration replay passes on the isolated hosted test target, Flutter dev flavor runs RTL, Admin SPA builds, CI `verify` and `backend` pass, secret scan and Commerce guard active |
 | M1 | Identity, command framework & platform core | 15 | OTP sign-in on emulator via test numbers; Edge→SQL command pipeline with idempotency/audit/outbox tested; admin login with TOTP (aal2) + staff management; design-system components with goldens; role-aware shells with server-derived capabilities |
 | M2 | Brands, catalog, resources, media & entitlements | 20 | a Center publishes with 2 branches, services, resources, portfolio images, a manager with branch-scoped permissions; Free/Pro limits enforced server-side; Arabic search returns published data only; RLS cross-tenant tests pass (**PRD §20 Foundation gate**) |
 | M3 | Booking engine | 11 | preview/request/confirm/deposit/reschedule/cancel/complete/no-show/dispute implemented in SQL; **booking race suites 0 violations** (AT-10 booking scope, AT-11/12/13/14); cross-domain AT-10 follows in M6-10; DST fixtures pass; jobs dispatch running |
