@@ -1,0 +1,70 @@
+name: Beauty release evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: Release gate to check
+        required: true
+        type: choice
+        options:
+          - G4
+          - G5
+      staging-run-id:
+        description: GitHub Actions run that uploaded the staging evidence
+        required: true
+        type: string
+      candidate-build:
+        description: Candidate build ID (full Git commit SHA)
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2.0.3
+        with:
+          # Keep in sync with tool/versions.json.
+          deno-version: '2.9.8'
+      - name: Verify the staging run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_RUN: ${{ inputs.staging-run-id }}
+          CANDIDATE_BUILD: ${{ inputs.candidate-build }}
+        run: |
+          if [[ ! "$STAGING_RUN" =~ ^[0-9]+$ || ! "$CANDIDATE_BUILD" =~ ^[a-f0-9]{40}$ ]]; then
+            echo 'A numeric staging run ID and full candidate commit SHA are required.' >&2
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STAGING_RUN" |
+            jq -e --arg build "$CANDIDATE_BUILD" --arg repository "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repository and .head_branch == "main" and
+              (.event == "push" or .event == "workflow_dispatch" or .event == "schedule") and
+              .head_sha == $build and .conclusion == "success"
+            '
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: beauty-staging-acceptance
+          path: .dart_tool/release-evidence
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.staging-run-id }}
+      - name: Enforce staging acceptance cases
+        shell: bash
+        env:
+          RELEASE_GATE: ${{ inputs.gate }}
+          CANDIDATE_BUILD: ${{ inputs.candidate-build }}
+        run: |
+          deno run --allow-read=docs/implementation/traceability-matrix.md,tool/ci/at-required-cases.json,.dart_tool/release-evidence \
+            tool/ci/at_coverage.ts --enforce "$RELEASE_GATE" --build-id "$CANDIDATE_BUILD" \
+            --artifacts .dart_tool/release-evidence | tee -a "$GITHUB_STEP_SUMMARY"

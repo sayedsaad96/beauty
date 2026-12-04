@@ -43,6 +43,18 @@ Internal milestones are build stages, **not** release stages: the first public A
 | 7. Commerce / billing (paid digital purchases only through approved channel; else flags OFF) | `PAID_SUBSCRIPTIONS` OFF verified (M9-11 test); AT-63 (M10-11) |
 | 8. Rollout (closed beta, security/content/safety review, owner approval) | G4 completed; beta findings closed; owner sign-off in M10-13 |
 
+### Acceptance test evidence
+
+The [source inventory](at-coverage.md) lists the 63 ATs and flags P0 cases without tagged test files. Regenerate it from the repository root with `deno run --allow-read --allow-write=docs/implementation/at-coverage.md tool/ci/at_coverage.ts`.
+
+The [required case manifest](../../tool/ci/at-required-cases.json) records the staging cases for G4 and G5 by AT, layer and case ID. Test runners should export JSON files with `buildId`, `runDate`, `environment`, and `results`. Each result records `at`, `layer`, `caseId`, `status` (`passed`, `failed`, or `skipped`), and `providerMode` (`real`, `mock`, or `none`). The artifact must contain an HTTPS `artifactUrl` linking to the approved provider or controlled-domain evidence when the manifest requires `real`.
+
+```sh
+deno run --allow-read tool/ci/at_coverage.ts --enforce G4 --build-id "$CANDIDATE_BUILD" --artifacts .dart_tool/staging-evidence
+```
+
+For the [GitHub release evidence workflow](../../.github/workflows/release-evidence.yml), publish the runner JSON as `beauty-staging-acceptance` from a successful staging workflow on `main`. Use the candidate commit SHA as `buildId` and provide its staging run ID when dispatching the check. The workflow writes case results and evidence links to its run summary. The M10-13 evidence pack also records the other gate requirements in the table above.
+
 ### Technical quality thresholds used at G4/G5
 
 - Double booking / double agreement confirmation: **0** in race suites and beta incident log.

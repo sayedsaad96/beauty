@@ -1,0 +1,818 @@
+{
+  "cases": [
+    {
+      "at": "AT-01",
+      "layer": "flutter-integration",
+      "caseId": "at-01-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-02",
+      "layer": "flutter-integration",
+      "caseId": "at-02-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-03",
+      "layer": "android-device",
+      "caseId": "controlled-staging-look-android-app-link",
+      "environment": "staging",
+      "providerMode": "real",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-03",
+      "layer": "flutter-integration",
+      "caseId": "at-03-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-04",
+      "layer": "flutter-integration",
+      "caseId": "at-04-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-05",
+      "layer": "flutter-integration",
+      "caseId": "at-05-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-06",
+      "layer": "flutter-integration",
+      "caseId": "at-06-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-07",
+      "layer": "flutter-integration",
+      "caseId": "at-07-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-08",
+      "layer": "flutter-integration",
+      "caseId": "at-08-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-09",
+      "layer": "flutter-integration",
+      "caseId": "at-09-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-10",
+      "layer": "concurrency",
+      "caseId": "booking-versus-session-race",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-10",
+      "layer": "concurrency",
+      "caseId": "capacity-one-confirmation-race",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-10",
+      "layer": "flutter-integration",
+      "caseId": "at-10-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-11",
+      "layer": "concurrency",
+      "caseId": "partial-overlap-capacity-race",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-11",
+      "layer": "flutter-integration",
+      "caseId": "at-11-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-12",
+      "layer": "concurrency",
+      "caseId": "first-confirmation-wins",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-12",
+      "layer": "flutter-integration",
+      "caseId": "at-12-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-13",
+      "layer": "concurrency",
+      "caseId": "expired-hold-during-confirmation",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-13",
+      "layer": "flutter-integration",
+      "caseId": "at-13-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-14",
+      "layer": "concurrency",
+      "caseId": "reschedule-preserves-old-slot-on-failure",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-14",
+      "layer": "flutter-integration",
+      "caseId": "at-14-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-15",
+      "layer": "flutter-integration",
+      "caseId": "at-15-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-16",
+      "layer": "flutter-integration",
+      "caseId": "at-16-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-17",
+      "layer": "flutter-integration",
+      "caseId": "at-17-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-18",
+      "layer": "flutter-integration",
+      "caseId": "at-18-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-20",
+      "layer": "flutter-integration",
+      "caseId": "at-20-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-21",
+      "layer": "flutter-integration",
+      "caseId": "at-21-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-22",
+      "layer": "flutter-integration",
+      "caseId": "at-22-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-23",
+      "layer": "flutter-integration",
+      "caseId": "at-23-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-24",
+      "layer": "flutter-integration",
+      "caseId": "at-24-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-25",
+      "layer": "flutter-integration",
+      "caseId": "at-25-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-26",
+      "layer": "flutter-integration",
+      "caseId": "at-26-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-27",
+      "layer": "flutter-integration",
+      "caseId": "at-27-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-28",
+      "layer": "flutter-integration",
+      "caseId": "at-28-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-29",
+      "layer": "flutter-integration",
+      "caseId": "at-29-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-30",
+      "layer": "flutter-integration",
+      "caseId": "at-30-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-31",
+      "layer": "flutter-integration",
+      "caseId": "at-31-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-32",
+      "layer": "flutter-integration",
+      "caseId": "at-32-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-33",
+      "layer": "flutter-integration",
+      "caseId": "at-33-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-34",
+      "layer": "flutter-integration",
+      "caseId": "at-34-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-35",
+      "layer": "flutter-integration",
+      "caseId": "at-35-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-36",
+      "layer": "edge-integration",
+      "caseId": "approved-liveness-signed-callback",
+      "environment": "staging",
+      "providerMode": "real",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-36",
+      "layer": "flutter-integration",
+      "caseId": "at-36-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-37",
+      "layer": "flutter-integration",
+      "caseId": "approved-liveness-failure-and-retry",
+      "environment": "staging",
+      "providerMode": "real",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-37",
+      "layer": "flutter-integration",
+      "caseId": "at-37-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-38",
+      "layer": "flutter-integration",
+      "caseId": "at-38-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-39",
+      "layer": "flutter-integration",
+      "caseId": "at-39-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-40",
+      "layer": "flutter-integration",
+      "caseId": "at-40-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-41",
+      "layer": "android-device",
+      "caseId": "controlled-staging-notification-android-app-link",
+      "environment": "staging",
+      "providerMode": "real",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-41",
+      "layer": "flutter-integration",
+      "caseId": "at-41-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-42",
+      "layer": "admin-e2e",
+      "caseId": "at-42-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-42",
+      "layer": "edge-integration",
+      "caseId": "approved-sms-controlled-line",
+      "environment": "staging",
+      "providerMode": "real",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-43",
+      "layer": "admin-e2e",
+      "caseId": "at-43-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-44",
+      "layer": "admin-e2e",
+      "caseId": "at-44-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-46",
+      "layer": "flutter-integration",
+      "caseId": "at-46-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-49",
+      "layer": "edge-integration",
+      "caseId": "rest-rpc-storage-and-realtime-isolation",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-49",
+      "layer": "flutter-integration",
+      "caseId": "at-49-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-49",
+      "layer": "pgtap",
+      "caseId": "role-branch-and-agreement-rls",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-50",
+      "layer": "flutter-integration",
+      "caseId": "at-50-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-51",
+      "layer": "flutter-integration",
+      "caseId": "at-51-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-52",
+      "layer": "flutter-integration",
+      "caseId": "at-52-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-53",
+      "layer": "flutter-integration",
+      "caseId": "at-53-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-54",
+      "layer": "flutter-integration",
+      "caseId": "at-54-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-55",
+      "layer": "flutter-integration",
+      "caseId": "at-55-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-57",
+      "layer": "admin-e2e",
+      "caseId": "at-57-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-58",
+      "layer": "admin-e2e",
+      "caseId": "at-58-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-59",
+      "layer": "admin-e2e",
+      "caseId": "at-59-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-59",
+      "layer": "concurrency",
+      "caseId": "last-founder-seat-race",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-60",
+      "layer": "admin-e2e",
+      "caseId": "at-60-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-61",
+      "layer": "admin-e2e",
+      "caseId": "at-61-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-62",
+      "layer": "admin-e2e",
+      "caseId": "at-62-p0-role-flow",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-63",
+      "layer": "admin-e2e",
+      "caseId": "commerce-routes-excluded",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-63",
+      "layer": "flutter-integration",
+      "caseId": "commerce-routes-and-strings-excluded",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "at": "AT-63",
+      "layer": "pgtap",
+      "caseId": "commerce-schemas-and-tables-excluded",
+      "environment": "staging",
+      "providerMode": "any",
+      "gates": [
+        "G4",
+        "G5"
+      ]
+    }
+  ]
+}
