@@ -1,5 +1,7 @@
 # Developer setup
 
+V1 builds the Flutter app for Android only. The iOS host is kept for a future release.
+
 Install the versions recorded in `tool/versions.json` (M0-02). Run `./tool/dev/doctor.ps1` in PowerShell on Windows, or `bash tool/dev/doctor.sh` on macOS, Linux, or Git Bash. The scripts are read-only, report missing tools and mismatched pinned versions, and exit nonzero on failure. Until the manifest exists they warn and check availability without comparing versions. npm, Git, Docker, and the emulator are checked for availability and version but are not pinned. Docker must also be running.
 
 1. Install [Flutter](https://docs.flutter.dev/get-started/install) and put Flutter and its bundled Dart on PATH. Install [Android Studio](https://developer.android.com/studio) and its Android SDK, Android Emulator, and SDK platform matching `android_compile_sdk` using SDK Manager. Set `ANDROID_HOME` to the SDK directory. Install a compatible JDK or use Android Studio's bundled JDK. Set `JAVA_HOME` if it is not on PATH or in the default Android Studio location. For an Android Studio installation at `D:/Android Studio`, set `JAVA_HOME` to `D:/Android Studio/jbr`.
