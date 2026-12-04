@@ -13,4 +13,762 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appTitle => 'بيوتي';
+
+  @override
+  String get bookingStatus_REQUESTED => 'بانتظار موافقة البراند';
+
+  @override
+  String get bookingStatus_AWAITING_DEPOSIT => 'بانتظار تأكيد العربون';
+
+  @override
+  String get bookingStatus_CONFIRMED => 'حجز مؤكد';
+
+  @override
+  String get bookingStatus_COMPLETED => 'موعد مكتمل';
+
+  @override
+  String get bookingStatus_REJECTED => 'تم الاعتذار';
+
+  @override
+  String get bookingStatus_EXPIRED => 'انتهت المهلة';
+
+  @override
+  String get bookingStatus_CANCELLED_BY_CLIENT => 'ملغى من العميلة';
+
+  @override
+  String get bookingStatus_CANCELLED_BY_BUSINESS => 'ملغى من البراند';
+
+  @override
+  String get bookingStatus_NO_SHOW => 'عدم حضور';
+
+  @override
+  String get depositStatus_NOT_REQUIRED => 'بدون عربون مسبق';
+
+  @override
+  String get depositStatus_REQUIRED => 'عربون مطلوب خارجياً';
+
+  @override
+  String get depositStatus_INSTRUCTIONS_SHOWN => 'تم عرض تعليمات العربون';
+
+  @override
+  String get depositStatus_MARKED_SENT =>
+      'أشارت العميلة للإرسال (بانتظار الفحص)';
+
+  @override
+  String get depositStatus_VERIFIED_MANUALLY => 'تم تأكيد استلام العربون';
+
+  @override
+  String get depositStatus_FAILED_OR_DISPUTED => 'عربون فاشل أو محل نزاع';
+
+  @override
+  String get depositStatus_REFUND_PENDING => 'استرداد قيد التسوية';
+
+  @override
+  String get depositStatus_REFUNDED => 'تم استرداد العربون';
+
+  @override
+  String get reservationKind_TEMP_HOLD => 'حجز مؤقت';
+
+  @override
+  String get reservationKind_CONFIRMED_BOOKING => 'حجز مؤكد';
+
+  @override
+  String get reservationKind_CONFIRMED_SESSION => 'جلسة مؤكدة';
+
+  @override
+  String get reservationStatus_ACTIVE => 'نشط';
+
+  @override
+  String get reservationStatus_RELEASED => 'تم الإفراج عنه';
+
+  @override
+  String get reservationStatus_EXPIRED => 'منتهي';
+
+  @override
+  String get reservationStatus_CONSUMED => 'تم استخدامه';
+
+  @override
+  String get bookingOrigin_MARKETPLACE_DISCOVERY => 'اكتشاف المنصة';
+
+  @override
+  String get bookingOrigin_BRAND_SHARE_LINK => 'رابط مشاركة البراند';
+
+  @override
+  String get bookingOrigin_MANUAL_EXTERNAL => 'حجز خارجي (واتساب/هاتف)';
+
+  @override
+  String get bookingOrigin_UNKNOWN => 'مصدر غير معروف';
+
+  @override
+  String get externalChannel_WHATSAPP => 'واتساب';
+
+  @override
+  String get externalChannel_PHONE => 'هاتف';
+
+  @override
+  String get externalChannel_WALK_IN => 'زيارة مباشرة';
+
+  @override
+  String get externalChannel_OTHER => 'قناة أخرى';
+
+  @override
+  String get customerRelationship_NEW => 'عميلة جديدة';
+
+  @override
+  String get customerRelationship_RETURNING => 'عميلة عائدة';
+
+  @override
+  String get customerRelationship_UNKNOWN => 'غير معروف';
+
+  @override
+  String get executionMode_SEQUENTIAL => 'خدمات متتالية';
+
+  @override
+  String get executionMode_PARALLEL => 'خدمات متوازية';
+
+  @override
+  String get castingStatus_DRAFT => 'مسودة';
+
+  @override
+  String get castingStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get castingStatus_CLOSED => 'مغلق';
+
+  @override
+  String get castingStatus_CANCELLED => 'ملغى';
+
+  @override
+  String get applicationStatus_SUBMITTED => 'تم التقديم';
+
+  @override
+  String get applicationStatus_SHORTLISTED => 'في القائمة المختصرة';
+
+  @override
+  String get applicationStatus_OFFERED => 'تم إرسال عرض';
+
+  @override
+  String get applicationStatus_COUNTER_PROPOSED => 'تم اقتراح تعديل العرض';
+
+  @override
+  String get applicationStatus_DECLINED => 'تم الرفض';
+
+  @override
+  String get applicationStatus_WITHDRAWN => 'تم سحب الطلب';
+
+  @override
+  String get applicationStatus_EXPIRED => 'منتهي';
+
+  @override
+  String get applicationStatus_ACCEPTED => 'تم القبول';
+
+  @override
+  String get agreementStatus_DRAFT => 'مسودة اتفاق';
+
+  @override
+  String get agreementStatus_AWAITING_APPROVALS => 'بانتظار موافقة الطرفين';
+
+  @override
+  String get agreementStatus_AWAITING_VERIFICATION =>
+      'بانتظار مطابقة الصورة الحية';
+
+  @override
+  String get agreementStatus_READY_TO_CONFIRM => 'جاهز للتأكيد النهائي';
+
+  @override
+  String get agreementStatus_CONFIRMED => 'اتفاق مؤكد';
+
+  @override
+  String get agreementStatus_CANCELLED => 'اتفاق ملغى';
+
+  @override
+  String get agreementStatus_DISPUTED => 'قيد المراجعة';
+
+  @override
+  String get sessionStatus_SCHEDULED => 'جلسة مجدولة';
+
+  @override
+  String get sessionStatus_SESSION_COMPLETED => 'جلسة مكتملة';
+
+  @override
+  String get sessionStatus_CANCELLED => 'جلسة ملغاة';
+
+  @override
+  String get fulfillmentStatus_OPEN => 'مفتوح';
+
+  @override
+  String get fulfillmentStatus_DELIVERY_PENDING => 'بانتظار التسليم';
+
+  @override
+  String get fulfillmentStatus_FULFILLED => 'تم التنفيذ';
+
+  @override
+  String get fulfillmentStatus_DISPUTED => 'محل نزاع';
+
+  @override
+  String get fulfillmentStatus_CLOSED_BY_RESOLUTION => 'مغلق بقرار';
+
+  @override
+  String get paymentStatus_NOT_APPLICABLE => 'لا ينطبق';
+
+  @override
+  String get paymentStatus_AWAITING_PAYMENT => 'بانتظار إرسال المقابل';
+
+  @override
+  String get paymentStatus_MARKED_SENT =>
+      'أشار الدافع للإرسال (بانتظار المستلم)';
+
+  @override
+  String get paymentStatus_RECEIVED_CONFIRMED => 'تم إقرار استلام المستحقات';
+
+  @override
+  String get paymentStatus_DISPUTED => 'المقابل محل نزاع';
+
+  @override
+  String get paymentStatus_REFUND_PENDING => 'استرداد قيد التسوية';
+
+  @override
+  String get paymentStatus_REFUNDED => 'تم استرداد المقابل';
+
+  @override
+  String get deliverableStatus_AWAITING_DELIVERY => 'بانتظار رفع المخرجات';
+
+  @override
+  String get deliverableStatus_LINK_SUBMITTED => 'تم إرسال الرابط للاستلام';
+
+  @override
+  String get deliverableStatus_RECEIVED => 'تم تأكيد استلام الصور';
+
+  @override
+  String get deliverableStatus_REVISION_REQUESTED => 'مطلوب تعديل مخرجات';
+
+  @override
+  String get deliverableStatus_DISPUTED => 'مخرجات محل نزاع';
+
+  @override
+  String get deliverableStatus_WAIVED => 'تم التنازل عن المخرجات';
+
+  @override
+  String get disputeStatus_NONE => 'لا يوجد نزاع';
+
+  @override
+  String get disputeStatus_OPEN => 'نزاع مفتوح';
+
+  @override
+  String get disputeStatus_UNDER_REVIEW => 'نزاع قيد المراجعة';
+
+  @override
+  String get disputeStatus_RESOLVED => 'تم حل النزاع';
+
+  @override
+  String get disputeStatus_REJECTED => 'تم رفض النزاع';
+
+  @override
+  String get rightsScope_PORTFOLIO => 'معرض أعمال';
+
+  @override
+  String get rightsScope_SOCIAL_MEDIA => 'وسائل التواصل الاجتماعي';
+
+  @override
+  String get rightsScope_PAID_ADVERTISING => 'إعلانات مدفوعة';
+
+  @override
+  String get rightsScope_OTHER_COMMERCIAL => 'استخدام تجاري آخر';
+
+  @override
+  String get compensationType_PAID => 'مقابل مادي';
+
+  @override
+  String get compensationType_TFP => 'تبادل فني TFP (مقابل صور)';
+
+  @override
+  String get compensationType_NEGOTIABLE => 'قابل للتفاوض';
+
+  @override
+  String get modelEligibilityState_PENDING_REVIEW => 'قيد مراجعة الأهلية';
+
+  @override
+  String get modelEligibilityState_ADDITIONAL_EVIDENCE_REQUIRED =>
+      'مطلوب مستند أهلية إضافي';
+
+  @override
+  String get modelEligibilityState_ELIGIBLE => 'مؤهلة لإبرام الاتفاق';
+
+  @override
+  String get modelEligibilityState_INELIGIBLE => 'غير مستوفية لشروط التعاقد';
+
+  @override
+  String get brandStatus_DRAFT => 'مسودة';
+
+  @override
+  String get brandStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get brandStatus_PAUSED => 'متوقف مؤقتاً';
+
+  @override
+  String get brandStatus_RESTRICTED => 'مقيّد';
+
+  @override
+  String get adminStaffRole_OWNER_SUPERADMIN => 'المالك (مدير أعلى)';
+
+  @override
+  String get adminStaffRole_TRUST_SAFETY => 'الثقة والسلامة';
+
+  @override
+  String get brandType_MAKEUP_ARTIST => 'خبيرة مكياج';
+
+  @override
+  String get brandType_BEAUTY_CENTER => 'بيوتي سنتر';
+
+  @override
+  String get brandTrustStatus_NOT_REQUESTED => 'لم يُطلب بعد';
+
+  @override
+  String get brandTrustStatus_AUTO_CHECKS_PENDING =>
+      'بانتظار الفحوصات التلقائية';
+
+  @override
+  String get brandTrustStatus_PENDING_REVIEW => 'بانتظار المراجعة';
+
+  @override
+  String get brandTrustStatus_ACTIVE => 'مفعّل';
+
+  @override
+  String get brandTrustStatus_RESTRICTED => 'مقيّد';
+
+  @override
+  String get brandTrustStatus_REVOKED => 'مسحوب';
+
+  @override
+  String get memberRole_OWNER => 'مالك';
+
+  @override
+  String get memberRole_MANAGER => 'مدير';
+
+  @override
+  String get membershipStatus_INVITED => 'مدعو';
+
+  @override
+  String get membershipStatus_ACTIVE => 'نشط';
+
+  @override
+  String get membershipStatus_REVOKED => 'تم سحب العضوية';
+
+  @override
+  String get brandPermission_BOOKINGS_VIEW => 'عرض الحجوزات';
+
+  @override
+  String get brandPermission_BOOKINGS_MANAGE => 'إدارة الحجوزات';
+
+  @override
+  String get brandPermission_MANUAL_BOOKING_CREATE => 'إنشاء حجز يدوي';
+
+  @override
+  String get brandPermission_DEPOSITS_VERIFY => 'تأكيد العربون';
+
+  @override
+  String get brandPermission_SERVICES_MANAGE => 'إدارة الخدمات';
+
+  @override
+  String get brandPermission_PRICING_MANAGE => 'إدارة الأسعار';
+
+  @override
+  String get brandPermission_RESOURCES_MANAGE => 'إدارة الموارد';
+
+  @override
+  String get brandPermission_MEDIA_MANAGE => 'إدارة الوسائط';
+
+  @override
+  String get brandPermission_CRM_VIEW => 'عرض سجل العملاء';
+
+  @override
+  String get brandPermission_CRM_CONTACT_VIEW => 'عرض بيانات تواصل العملاء';
+
+  @override
+  String get brandPermission_REVIEWS_REPLY => 'الرد على التقييمات';
+
+  @override
+  String get brandPermission_COLLAB_DIRECTORY_VIEW => 'عرض دليل الموديل';
+
+  @override
+  String get brandPermission_COLLAB_CASTING_WRITE => 'إنشاء وإدارة الكاستينغ';
+
+  @override
+  String get brandPermission_SIGN_COLLABORATION => 'توقيع اتفاقيات التعاون';
+
+  @override
+  String get brandPermission_COLLAB_FINANCE_ACK => 'إقرار مستحقات التعاون';
+
+  @override
+  String get brandPermission_COLLAB_CONTACT_VIEW => 'عرض بيانات تواصل الموديل';
+
+  @override
+  String get resourceType_PERSON => 'فرد';
+
+  @override
+  String get resourceType_ROOM => 'غرفة';
+
+  @override
+  String get resourceType_CHAIR => 'كرسي';
+
+  @override
+  String get resourceType_STUDIO => 'استوديو';
+
+  @override
+  String get resourceType_STATION => 'محطة عمل';
+
+  @override
+  String get resourceType_AGGREGATE => 'مجموعة موارد';
+
+  @override
+  String get locationMode_IN_BRANCH => 'في الفرع';
+
+  @override
+  String get locationMode_CLIENT_HOME => 'منزل العميلة';
+
+  @override
+  String get depositMode_NONE => 'بدون عربون';
+
+  @override
+  String get depositMode_FIXED => 'عربون ثابت';
+
+  @override
+  String get depositMode_PERCENT => 'عربون بنسبة مئوية';
+
+  @override
+  String get holdPolicy_NONE => 'بدون حجز مؤقت';
+
+  @override
+  String get holdPolicy_HOLD_ON_DEPOSIT => 'حجز مؤقت حتى العربون';
+
+  @override
+  String get castingVisibility_PUBLIC_PROFESSIONAL => 'عام للمحترفات';
+
+  @override
+  String get castingVisibility_INVITE_ONLY => 'بالدعوة فقط';
+
+  @override
+  String get castingReviewState_NOT_REQUIRED => 'لا تتطلب مراجعة';
+
+  @override
+  String get castingReviewState_PENDING => 'بانتظار المراجعة';
+
+  @override
+  String get castingReviewState_CHANGES_REQUESTED => 'مطلوب تعديلات';
+
+  @override
+  String get castingReviewState_APPROVED => 'تمت الموافقة';
+
+  @override
+  String get castingReviewState_REJECTED => 'تم الرفض';
+
+  @override
+  String get venueType_STUDIO => 'استوديو';
+
+  @override
+  String get venueType_SALON_PREMISES => 'صالون';
+
+  @override
+  String get venueType_PROFESSIONAL_VENUE => 'مكان مهني';
+
+  @override
+  String get applicationOrigin_APPLIED => 'تقديم';
+
+  @override
+  String get applicationOrigin_INVITED => 'دعوة';
+
+  @override
+  String get verificationResult_PENDING => 'قيد الانتظار';
+
+  @override
+  String get verificationResult_PASSED => 'نجح التحقق';
+
+  @override
+  String get verificationResult_FAILED => 'فشل التحقق';
+
+  @override
+  String get verificationResult_EXPIRED => 'انتهت صلاحيته';
+
+  @override
+  String get verificationResult_CANCELLED => 'تم الإلغاء';
+
+  @override
+  String get verificationMethod_LIVENESS_FACE_MATCH => 'مطابقة الصورة الحية';
+
+  @override
+  String get verificationMethod_APPROVED_ALTERNATIVE => 'طريقة بديلة معتمدة';
+
+  @override
+  String get moderationCategory_FIRST_CASTING_REVIEW => 'مراجعة أول كاستينغ';
+
+  @override
+  String get moderationCategory_BRAND_TRUST_REVIEW => 'مراجعة توثيق البراند';
+
+  @override
+  String get moderationCategory_REPORT => 'بلاغ';
+
+  @override
+  String get moderationCategory_RIGHTS => 'حقوق المحتوى';
+
+  @override
+  String get moderationCategory_IMPERSONATION => 'انتحال صفة';
+
+  @override
+  String get moderationCategory_PRIVACY => 'خصوصية';
+
+  @override
+  String get moderationCategory_HOME_VISIT_SAFETY => 'سلامة الزيارة المنزلية';
+
+  @override
+  String get moderationCategory_APPEAL => 'اعتراض';
+
+  @override
+  String get moderationCategory_OWNERSHIP_RECOVERY => 'استعادة ملكية الحساب';
+
+  @override
+  String get moderationCaseStatus_OPEN => 'مفتوح';
+
+  @override
+  String get moderationCaseStatus_IN_REVIEW => 'قيد المراجعة';
+
+  @override
+  String get moderationCaseStatus_CHANGES_REQUESTED => 'مطلوب تعديلات';
+
+  @override
+  String get moderationCaseStatus_PENDING_SECOND_REVIEW =>
+      'بانتظار المراجعة الثانية';
+
+  @override
+  String get moderationCaseStatus_DECIDED => 'تم البت';
+
+  @override
+  String get moderationCaseStatus_CLOSED => 'مغلق';
+
+  @override
+  String get reportStatus_SUBMITTED => 'تم الإرسال';
+
+  @override
+  String get reportStatus_LINKED_TO_CASE => 'مرتبط بملف قائم';
+
+  @override
+  String get reportStatus_CLOSED => 'مغلق';
+
+  @override
+  String get severity_CRITICAL => 'حرج';
+
+  @override
+  String get severity_HIGH => 'عالٍ';
+
+  @override
+  String get severity_MEDIUM => 'متوسط';
+
+  @override
+  String get severity_NORMAL => 'عادي';
+
+  @override
+  String get portfolioPublishStatus_DRAFT => 'مسودة';
+
+  @override
+  String get portfolioPublishStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get portfolioPublishStatus_HIDDEN => 'مخفي';
+
+  @override
+  String get portfolioPublishStatus_REMOVED_BY_MODERATION =>
+      'أزيل بقرار الإشراف';
+
+  @override
+  String get mediaStatus_UPLOADING => 'جارٍ الرفع';
+
+  @override
+  String get mediaStatus_READY => 'جاهز';
+
+  @override
+  String get mediaStatus_REJECTED => 'مرفوض';
+
+  @override
+  String get mediaStatus_DELETED => 'محذوف';
+
+  @override
+  String get serviceReviewStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get serviceReviewStatus_HIDDEN_BY_MODERATION => 'أخفاه الإشراف';
+
+  @override
+  String get collabReviewStatus_SUBMITTED_HIDDEN => 'مرسل وغير ظاهر';
+
+  @override
+  String get collabReviewStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get collabReviewStatus_FROZEN_BY_DISPUTE => 'مجمّد بسبب نزاع';
+
+  @override
+  String get collabReviewStatus_HIDDEN_BY_MODERATION => 'أخفاه الإشراف';
+
+  @override
+  String get grantStatus_ACTIVE => 'منحة مجانية نشطة';
+
+  @override
+  String get grantStatus_EXPIRED => 'منتهية • السجلات محفوظة بالكامل';
+
+  @override
+  String get grantStatus_REVOKED => 'مسحوبة بقرار إداري موثق';
+
+  @override
+  String get inviteStatus_ACTIVE => 'نشطة';
+
+  @override
+  String get inviteStatus_EXHAUSTED => 'استُنفدت';
+
+  @override
+  String get inviteStatus_EXPIRED => 'منتهية';
+
+  @override
+  String get inviteStatus_REVOKED => 'تم إلغاؤها';
+
+  @override
+  String get subscriptionState_FREE => 'الباقة الأساسية المجانية';
+
+  @override
+  String get subscriptionState_TRIAL_ACTIVE => 'فترة تجريبية مجانية نشطة';
+
+  @override
+  String get subscriptionState_TRIAL_EXPIRED =>
+      'انتهت التجربة • السجلات محفوظة';
+
+  @override
+  String get subscriptionState_PAID_ACTIVE => 'باقة Pro مدفوعة نشطة';
+
+  @override
+  String get subscriptionState_PAID_CANCEL_SCHEDULED => 'إلغاء التجديد مجدول';
+
+  @override
+  String get subscriptionState_PAID_EXPIRED => 'انتهت الباقة المدفوعة';
+
+  @override
+  String get benefitBundleStatus_DRAFT => 'مسودة';
+
+  @override
+  String get benefitBundleStatus_APPROVED => 'معتمد';
+
+  @override
+  String get benefitBundleStatus_RETIRED => 'موقف';
+
+  @override
+  String get cmsStatus_DRAFT => 'مسودة';
+
+  @override
+  String get cmsStatus_PUBLISHED => 'منشور';
+
+  @override
+  String get cmsStatus_ARCHIVED => 'مؤرشف';
+
+  @override
+  String get cmsStatus_IN_REVIEW => 'قيد المراجعة';
+
+  @override
+  String get cmsStatus_SCHEDULED => 'مجدول';
+
+  @override
+  String get accountStatus_ACTIVE => 'نشط';
+
+  @override
+  String get accountStatus_RESTRICTED => 'مقيّد';
+
+  @override
+  String get accountStatus_SUSPENDED => 'معلّق';
+
+  @override
+  String get accountStatus_DELETION_PENDING => 'حذف قيد التنفيذ';
+
+  @override
+  String get restrictionScope_ACCOUNT => 'الحساب بالكامل';
+
+  @override
+  String get restrictionScope_BOOKING_CREATE => 'إنشاء الحجوزات';
+
+  @override
+  String get restrictionScope_MODEL_DIRECTORY => 'دليل الموديل';
+
+  @override
+  String get restrictionScope_CASTING_PUBLISH => 'نشر الكاستينغ';
+
+  @override
+  String get restrictionScope_CONTENT_PUBLISH => 'نشر المحتوى';
+
+  @override
+  String get restrictionScope_COLLAB_CONFIRM => 'تأكيد التعاونات';
+
+  @override
+  String get notificationCategory_BOOKING => 'الحجوزات';
+
+  @override
+  String get notificationCategory_COLLABORATION => 'التعاونات';
+
+  @override
+  String get notificationCategory_VERIFICATION => 'التحقق';
+
+  @override
+  String get notificationCategory_REVIEW => 'التقييمات';
+
+  @override
+  String get notificationCategory_SAFETY => 'السلامة';
+
+  @override
+  String get notificationCategory_ACCOUNT => 'الحساب';
+
+  @override
+  String get notificationCategory_MARKETING => 'العروض';
+
+  @override
+  String get legalDocType_TERMS => 'شروط الاستخدام';
+
+  @override
+  String get legalDocType_PRIVACY => 'سياسة الخصوصية';
+
+  @override
+  String get legalDocType_CONTENT_POLICY => 'سياسة المحتوى';
+
+  @override
+  String get legalDocType_COLLABORATION_TERMS => 'شروط التعاون';
+
+  @override
+  String get legalDocType_HOME_VISIT_SAFETY => 'إرشادات الزيارة المنزلية';
+
+  @override
+  String get legalDocType_RIGHTS_DECLARATION => 'إقرار الحقوق';
+
+  @override
+  String get consentType_TERMS => 'الموافقة على شروط الاستخدام';
+
+  @override
+  String get consentType_PRIVACY => 'الموافقة على سياسة الخصوصية';
+
+  @override
+  String get consentType_ADULT_DECLARATION => 'إقرار بلوغ السن القانونية';
+
+  @override
+  String get consentType_MARKETING => 'استقبال العروض التسويقية';
+
+  @override
+  String get consentType_ANALYTICS => 'المشاركة في تحسين التجربة (تحليلات)';
+
+  @override
+  String get consentType_RIGHTS_DECLARATION => 'إقرار حقوق المحتوى';
+
+  @override
+  String get attributionConfidence_HIGH => 'مؤكد';
+
+  @override
+  String get attributionConfidence_MEDIUM => 'مرجّح';
+
+  @override
+  String get attributionConfidence_LOW => 'ضعيف';
+
+  @override
+  String get attributionConfidence_NONE => 'غير منسوب';
 }

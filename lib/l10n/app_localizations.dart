@@ -101,6 +101,1506 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بيوتي'**
   String get appTitle;
+
+  /// No description provided for @bookingStatus_REQUESTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار موافقة البراند'**
+  String get bookingStatus_REQUESTED;
+
+  /// No description provided for @bookingStatus_AWAITING_DEPOSIT.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار تأكيد العربون'**
+  String get bookingStatus_AWAITING_DEPOSIT;
+
+  /// No description provided for @bookingStatus_CONFIRMED.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز مؤكد'**
+  String get bookingStatus_CONFIRMED;
+
+  /// No description provided for @bookingStatus_COMPLETED.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد مكتمل'**
+  String get bookingStatus_COMPLETED;
+
+  /// No description provided for @bookingStatus_REJECTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاعتذار'**
+  String get bookingStatus_REJECTED;
+
+  /// No description provided for @bookingStatus_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت المهلة'**
+  String get bookingStatus_EXPIRED;
+
+  /// No description provided for @bookingStatus_CANCELLED_BY_CLIENT.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى من العميلة'**
+  String get bookingStatus_CANCELLED_BY_CLIENT;
+
+  /// No description provided for @bookingStatus_CANCELLED_BY_BUSINESS.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى من البراند'**
+  String get bookingStatus_CANCELLED_BY_BUSINESS;
+
+  /// No description provided for @bookingStatus_NO_SHOW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم حضور'**
+  String get bookingStatus_NO_SHOW;
+
+  /// No description provided for @depositStatus_NOT_REQUIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون عربون مسبق'**
+  String get depositStatus_NOT_REQUIRED;
+
+  /// No description provided for @depositStatus_REQUIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربون مطلوب خارجياً'**
+  String get depositStatus_REQUIRED;
+
+  /// No description provided for @depositStatus_INSTRUCTIONS_SHOWN.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم عرض تعليمات العربون'**
+  String get depositStatus_INSTRUCTIONS_SHOWN;
+
+  /// No description provided for @depositStatus_MARKED_SENT.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشارت العميلة للإرسال (بانتظار الفحص)'**
+  String get depositStatus_MARKED_SENT;
+
+  /// No description provided for @depositStatus_VERIFIED_MANUALLY.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد استلام العربون'**
+  String get depositStatus_VERIFIED_MANUALLY;
+
+  /// No description provided for @depositStatus_FAILED_OR_DISPUTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربون فاشل أو محل نزاع'**
+  String get depositStatus_FAILED_OR_DISPUTED;
+
+  /// No description provided for @depositStatus_REFUND_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد قيد التسوية'**
+  String get depositStatus_REFUND_PENDING;
+
+  /// No description provided for @depositStatus_REFUNDED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استرداد العربون'**
+  String get depositStatus_REFUNDED;
+
+  /// No description provided for @reservationKind_TEMP_HOLD.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز مؤقت'**
+  String get reservationKind_TEMP_HOLD;
+
+  /// No description provided for @reservationKind_CONFIRMED_BOOKING.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز مؤكد'**
+  String get reservationKind_CONFIRMED_BOOKING;
+
+  /// No description provided for @reservationKind_CONFIRMED_SESSION.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مؤكدة'**
+  String get reservationKind_CONFIRMED_SESSION;
+
+  /// No description provided for @reservationStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get reservationStatus_ACTIVE;
+
+  /// No description provided for @reservationStatus_RELEASED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإفراج عنه'**
+  String get reservationStatus_RELEASED;
+
+  /// No description provided for @reservationStatus_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهي'**
+  String get reservationStatus_EXPIRED;
+
+  /// No description provided for @reservationStatus_CONSUMED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استخدامه'**
+  String get reservationStatus_CONSUMED;
+
+  /// No description provided for @bookingOrigin_MARKETPLACE_DISCOVERY.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشاف المنصة'**
+  String get bookingOrigin_MARKETPLACE_DISCOVERY;
+
+  /// No description provided for @bookingOrigin_BRAND_SHARE_LINK.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط مشاركة البراند'**
+  String get bookingOrigin_BRAND_SHARE_LINK;
+
+  /// No description provided for @bookingOrigin_MANUAL_EXTERNAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز خارجي (واتساب/هاتف)'**
+  String get bookingOrigin_MANUAL_EXTERNAL;
+
+  /// No description provided for @bookingOrigin_UNKNOWN.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر غير معروف'**
+  String get bookingOrigin_UNKNOWN;
+
+  /// No description provided for @externalChannel_WHATSAPP.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get externalChannel_WHATSAPP;
+
+  /// No description provided for @externalChannel_PHONE.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاتف'**
+  String get externalChannel_PHONE;
+
+  /// No description provided for @externalChannel_WALK_IN.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة مباشرة'**
+  String get externalChannel_WALK_IN;
+
+  /// No description provided for @externalChannel_OTHER.
+  ///
+  /// In ar, this message translates to:
+  /// **'قناة أخرى'**
+  String get externalChannel_OTHER;
+
+  /// No description provided for @customerRelationship_NEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عميلة جديدة'**
+  String get customerRelationship_NEW;
+
+  /// No description provided for @customerRelationship_RETURNING.
+  ///
+  /// In ar, this message translates to:
+  /// **'عميلة عائدة'**
+  String get customerRelationship_RETURNING;
+
+  /// No description provided for @customerRelationship_UNKNOWN.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معروف'**
+  String get customerRelationship_UNKNOWN;
+
+  /// No description provided for @executionMode_SEQUENTIAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات متتالية'**
+  String get executionMode_SEQUENTIAL;
+
+  /// No description provided for @executionMode_PARALLEL.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات متوازية'**
+  String get executionMode_PARALLEL;
+
+  /// No description provided for @castingStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get castingStatus_DRAFT;
+
+  /// No description provided for @castingStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get castingStatus_PUBLISHED;
+
+  /// No description provided for @castingStatus_CLOSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get castingStatus_CLOSED;
+
+  /// No description provided for @castingStatus_CANCELLED.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get castingStatus_CANCELLED;
+
+  /// No description provided for @applicationStatus_SUBMITTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التقديم'**
+  String get applicationStatus_SUBMITTED;
+
+  /// No description provided for @applicationStatus_SHORTLISTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'في القائمة المختصرة'**
+  String get applicationStatus_SHORTLISTED;
+
+  /// No description provided for @applicationStatus_OFFERED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال عرض'**
+  String get applicationStatus_OFFERED;
+
+  /// No description provided for @applicationStatus_COUNTER_PROPOSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اقتراح تعديل العرض'**
+  String get applicationStatus_COUNTER_PROPOSED;
+
+  /// No description provided for @applicationStatus_DECLINED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الرفض'**
+  String get applicationStatus_DECLINED;
+
+  /// No description provided for @applicationStatus_WITHDRAWN.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم سحب الطلب'**
+  String get applicationStatus_WITHDRAWN;
+
+  /// No description provided for @applicationStatus_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهي'**
+  String get applicationStatus_EXPIRED;
+
+  /// No description provided for @applicationStatus_ACCEPTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم القبول'**
+  String get applicationStatus_ACCEPTED;
+
+  /// No description provided for @agreementStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة اتفاق'**
+  String get agreementStatus_DRAFT;
+
+  /// No description provided for @agreementStatus_AWAITING_APPROVALS.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار موافقة الطرفين'**
+  String get agreementStatus_AWAITING_APPROVALS;
+
+  /// No description provided for @agreementStatus_AWAITING_VERIFICATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار مطابقة الصورة الحية'**
+  String get agreementStatus_AWAITING_VERIFICATION;
+
+  /// No description provided for @agreementStatus_READY_TO_CONFIRM.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للتأكيد النهائي'**
+  String get agreementStatus_READY_TO_CONFIRM;
+
+  /// No description provided for @agreementStatus_CONFIRMED.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفاق مؤكد'**
+  String get agreementStatus_CONFIRMED;
+
+  /// No description provided for @agreementStatus_CANCELLED.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفاق ملغى'**
+  String get agreementStatus_CANCELLED;
+
+  /// No description provided for @agreementStatus_DISPUTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get agreementStatus_DISPUTED;
+
+  /// No description provided for @sessionStatus_SCHEDULED.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مجدولة'**
+  String get sessionStatus_SCHEDULED;
+
+  /// No description provided for @sessionStatus_SESSION_COMPLETED.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مكتملة'**
+  String get sessionStatus_SESSION_COMPLETED;
+
+  /// No description provided for @sessionStatus_CANCELLED.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة ملغاة'**
+  String get sessionStatus_CANCELLED;
+
+  /// No description provided for @fulfillmentStatus_OPEN.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get fulfillmentStatus_OPEN;
+
+  /// No description provided for @fulfillmentStatus_DELIVERY_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار التسليم'**
+  String get fulfillmentStatus_DELIVERY_PENDING;
+
+  /// No description provided for @fulfillmentStatus_FULFILLED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التنفيذ'**
+  String get fulfillmentStatus_FULFILLED;
+
+  /// No description provided for @fulfillmentStatus_DISPUTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'محل نزاع'**
+  String get fulfillmentStatus_DISPUTED;
+
+  /// No description provided for @fulfillmentStatus_CLOSED_BY_RESOLUTION.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق بقرار'**
+  String get fulfillmentStatus_CLOSED_BY_RESOLUTION;
+
+  /// No description provided for @paymentStatus_NOT_APPLICABLE.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ينطبق'**
+  String get paymentStatus_NOT_APPLICABLE;
+
+  /// No description provided for @paymentStatus_AWAITING_PAYMENT.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار إرسال المقابل'**
+  String get paymentStatus_AWAITING_PAYMENT;
+
+  /// No description provided for @paymentStatus_MARKED_SENT.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشار الدافع للإرسال (بانتظار المستلم)'**
+  String get paymentStatus_MARKED_SENT;
+
+  /// No description provided for @paymentStatus_RECEIVED_CONFIRMED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إقرار استلام المستحقات'**
+  String get paymentStatus_RECEIVED_CONFIRMED;
+
+  /// No description provided for @paymentStatus_DISPUTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقابل محل نزاع'**
+  String get paymentStatus_DISPUTED;
+
+  /// No description provided for @paymentStatus_REFUND_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد قيد التسوية'**
+  String get paymentStatus_REFUND_PENDING;
+
+  /// No description provided for @paymentStatus_REFUNDED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استرداد المقابل'**
+  String get paymentStatus_REFUNDED;
+
+  /// No description provided for @deliverableStatus_AWAITING_DELIVERY.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار رفع المخرجات'**
+  String get deliverableStatus_AWAITING_DELIVERY;
+
+  /// No description provided for @deliverableStatus_LINK_SUBMITTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الرابط للاستلام'**
+  String get deliverableStatus_LINK_SUBMITTED;
+
+  /// No description provided for @deliverableStatus_RECEIVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد استلام الصور'**
+  String get deliverableStatus_RECEIVED;
+
+  /// No description provided for @deliverableStatus_REVISION_REQUESTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب تعديل مخرجات'**
+  String get deliverableStatus_REVISION_REQUESTED;
+
+  /// No description provided for @deliverableStatus_DISPUTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخرجات محل نزاع'**
+  String get deliverableStatus_DISPUTED;
+
+  /// No description provided for @deliverableStatus_WAIVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التنازل عن المخرجات'**
+  String get deliverableStatus_WAIVED;
+
+  /// No description provided for @disputeStatus_NONE.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد نزاع'**
+  String get disputeStatus_NONE;
+
+  /// No description provided for @disputeStatus_OPEN.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزاع مفتوح'**
+  String get disputeStatus_OPEN;
+
+  /// No description provided for @disputeStatus_UNDER_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزاع قيد المراجعة'**
+  String get disputeStatus_UNDER_REVIEW;
+
+  /// No description provided for @disputeStatus_RESOLVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حل النزاع'**
+  String get disputeStatus_RESOLVED;
+
+  /// No description provided for @disputeStatus_REJECTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض النزاع'**
+  String get disputeStatus_REJECTED;
+
+  /// No description provided for @rightsScope_PORTFOLIO.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض أعمال'**
+  String get rightsScope_PORTFOLIO;
+
+  /// No description provided for @rightsScope_SOCIAL_MEDIA.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسائل التواصل الاجتماعي'**
+  String get rightsScope_SOCIAL_MEDIA;
+
+  /// No description provided for @rightsScope_PAID_ADVERTISING.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات مدفوعة'**
+  String get rightsScope_PAID_ADVERTISING;
+
+  /// No description provided for @rightsScope_OTHER_COMMERCIAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام تجاري آخر'**
+  String get rightsScope_OTHER_COMMERCIAL;
+
+  /// No description provided for @compensationType_PAID.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابل مادي'**
+  String get compensationType_PAID;
+
+  /// No description provided for @compensationType_TFP.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل فني TFP (مقابل صور)'**
+  String get compensationType_TFP;
+
+  /// No description provided for @compensationType_NEGOTIABLE.
+  ///
+  /// In ar, this message translates to:
+  /// **'قابل للتفاوض'**
+  String get compensationType_NEGOTIABLE;
+
+  /// No description provided for @modelEligibilityState_PENDING_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد مراجعة الأهلية'**
+  String get modelEligibilityState_PENDING_REVIEW;
+
+  /// No description provided for @modelEligibilityState_ADDITIONAL_EVIDENCE_REQUIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب مستند أهلية إضافي'**
+  String get modelEligibilityState_ADDITIONAL_EVIDENCE_REQUIRED;
+
+  /// No description provided for @modelEligibilityState_ELIGIBLE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤهلة لإبرام الاتفاق'**
+  String get modelEligibilityState_ELIGIBLE;
+
+  /// No description provided for @modelEligibilityState_INELIGIBLE.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مستوفية لشروط التعاقد'**
+  String get modelEligibilityState_INELIGIBLE;
+
+  /// No description provided for @brandStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get brandStatus_DRAFT;
+
+  /// No description provided for @brandStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get brandStatus_PUBLISHED;
+
+  /// No description provided for @brandStatus_PAUSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتاً'**
+  String get brandStatus_PAUSED;
+
+  /// No description provided for @brandStatus_RESTRICTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقيّد'**
+  String get brandStatus_RESTRICTED;
+
+  /// No description provided for @adminStaffRole_OWNER_SUPERADMIN.
+  ///
+  /// In ar, this message translates to:
+  /// **'المالك (مدير أعلى)'**
+  String get adminStaffRole_OWNER_SUPERADMIN;
+
+  /// No description provided for @adminStaffRole_TRUST_SAFETY.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثقة والسلامة'**
+  String get adminStaffRole_TRUST_SAFETY;
+
+  /// No description provided for @brandType_MAKEUP_ARTIST.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبيرة مكياج'**
+  String get brandType_MAKEUP_ARTIST;
+
+  /// No description provided for @brandType_BEAUTY_CENTER.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيوتي سنتر'**
+  String get brandType_BEAUTY_CENTER;
+
+  /// No description provided for @brandTrustStatus_NOT_REQUESTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُطلب بعد'**
+  String get brandTrustStatus_NOT_REQUESTED;
+
+  /// No description provided for @brandTrustStatus_AUTO_CHECKS_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الفحوصات التلقائية'**
+  String get brandTrustStatus_AUTO_CHECKS_PENDING;
+
+  /// No description provided for @brandTrustStatus_PENDING_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار المراجعة'**
+  String get brandTrustStatus_PENDING_REVIEW;
+
+  /// No description provided for @brandTrustStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّل'**
+  String get brandTrustStatus_ACTIVE;
+
+  /// No description provided for @brandTrustStatus_RESTRICTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقيّد'**
+  String get brandTrustStatus_RESTRICTED;
+
+  /// No description provided for @brandTrustStatus_REVOKED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسحوب'**
+  String get brandTrustStatus_REVOKED;
+
+  /// No description provided for @memberRole_OWNER.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالك'**
+  String get memberRole_OWNER;
+
+  /// No description provided for @memberRole_MANAGER.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدير'**
+  String get memberRole_MANAGER;
+
+  /// No description provided for @membershipStatus_INVITED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدعو'**
+  String get membershipStatus_INVITED;
+
+  /// No description provided for @membershipStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get membershipStatus_ACTIVE;
+
+  /// No description provided for @membershipStatus_REVOKED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم سحب العضوية'**
+  String get membershipStatus_REVOKED;
+
+  /// No description provided for @brandPermission_BOOKINGS_VIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الحجوزات'**
+  String get brandPermission_BOOKINGS_VIEW;
+
+  /// No description provided for @brandPermission_BOOKINGS_MANAGE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الحجوزات'**
+  String get brandPermission_BOOKINGS_MANAGE;
+
+  /// No description provided for @brandPermission_MANUAL_BOOKING_CREATE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حجز يدوي'**
+  String get brandPermission_MANUAL_BOOKING_CREATE;
+
+  /// No description provided for @brandPermission_DEPOSITS_VERIFY.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد العربون'**
+  String get brandPermission_DEPOSITS_VERIFY;
+
+  /// No description provided for @brandPermission_SERVICES_MANAGE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الخدمات'**
+  String get brandPermission_SERVICES_MANAGE;
+
+  /// No description provided for @brandPermission_PRICING_MANAGE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الأسعار'**
+  String get brandPermission_PRICING_MANAGE;
+
+  /// No description provided for @brandPermission_RESOURCES_MANAGE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الموارد'**
+  String get brandPermission_RESOURCES_MANAGE;
+
+  /// No description provided for @brandPermission_MEDIA_MANAGE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الوسائط'**
+  String get brandPermission_MEDIA_MANAGE;
+
+  /// No description provided for @brandPermission_CRM_VIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض سجل العملاء'**
+  String get brandPermission_CRM_VIEW;
+
+  /// No description provided for @brandPermission_CRM_CONTACT_VIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض بيانات تواصل العملاء'**
+  String get brandPermission_CRM_CONTACT_VIEW;
+
+  /// No description provided for @brandPermission_REVIEWS_REPLY.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرد على التقييمات'**
+  String get brandPermission_REVIEWS_REPLY;
+
+  /// No description provided for @brandPermission_COLLAB_DIRECTORY_VIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض دليل الموديل'**
+  String get brandPermission_COLLAB_DIRECTORY_VIEW;
+
+  /// No description provided for @brandPermission_COLLAB_CASTING_WRITE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء وإدارة الكاستينغ'**
+  String get brandPermission_COLLAB_CASTING_WRITE;
+
+  /// No description provided for @brandPermission_SIGN_COLLABORATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقيع اتفاقيات التعاون'**
+  String get brandPermission_SIGN_COLLABORATION;
+
+  /// No description provided for @brandPermission_COLLAB_FINANCE_ACK.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار مستحقات التعاون'**
+  String get brandPermission_COLLAB_FINANCE_ACK;
+
+  /// No description provided for @brandPermission_COLLAB_CONTACT_VIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض بيانات تواصل الموديل'**
+  String get brandPermission_COLLAB_CONTACT_VIEW;
+
+  /// No description provided for @resourceType_PERSON.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرد'**
+  String get resourceType_PERSON;
+
+  /// No description provided for @resourceType_ROOM.
+  ///
+  /// In ar, this message translates to:
+  /// **'غرفة'**
+  String get resourceType_ROOM;
+
+  /// No description provided for @resourceType_CHAIR.
+  ///
+  /// In ar, this message translates to:
+  /// **'كرسي'**
+  String get resourceType_CHAIR;
+
+  /// No description provided for @resourceType_STUDIO.
+  ///
+  /// In ar, this message translates to:
+  /// **'استوديو'**
+  String get resourceType_STUDIO;
+
+  /// No description provided for @resourceType_STATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'محطة عمل'**
+  String get resourceType_STATION;
+
+  /// No description provided for @resourceType_AGGREGATE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة موارد'**
+  String get resourceType_AGGREGATE;
+
+  /// No description provided for @locationMode_IN_BRANCH.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الفرع'**
+  String get locationMode_IN_BRANCH;
+
+  /// No description provided for @locationMode_CLIENT_HOME.
+  ///
+  /// In ar, this message translates to:
+  /// **'منزل العميلة'**
+  String get locationMode_CLIENT_HOME;
+
+  /// No description provided for @depositMode_NONE.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون عربون'**
+  String get depositMode_NONE;
+
+  /// No description provided for @depositMode_FIXED.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربون ثابت'**
+  String get depositMode_FIXED;
+
+  /// No description provided for @depositMode_PERCENT.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربون بنسبة مئوية'**
+  String get depositMode_PERCENT;
+
+  /// No description provided for @holdPolicy_NONE.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون حجز مؤقت'**
+  String get holdPolicy_NONE;
+
+  /// No description provided for @holdPolicy_HOLD_ON_DEPOSIT.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز مؤقت حتى العربون'**
+  String get holdPolicy_HOLD_ON_DEPOSIT;
+
+  /// No description provided for @castingVisibility_PUBLIC_PROFESSIONAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'عام للمحترفات'**
+  String get castingVisibility_PUBLIC_PROFESSIONAL;
+
+  /// No description provided for @castingVisibility_INVITE_ONLY.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالدعوة فقط'**
+  String get castingVisibility_INVITE_ONLY;
+
+  /// No description provided for @castingReviewState_NOT_REQUIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تتطلب مراجعة'**
+  String get castingReviewState_NOT_REQUIRED;
+
+  /// No description provided for @castingReviewState_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار المراجعة'**
+  String get castingReviewState_PENDING;
+
+  /// No description provided for @castingReviewState_CHANGES_REQUESTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب تعديلات'**
+  String get castingReviewState_CHANGES_REQUESTED;
+
+  /// No description provided for @castingReviewState_APPROVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت الموافقة'**
+  String get castingReviewState_APPROVED;
+
+  /// No description provided for @castingReviewState_REJECTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الرفض'**
+  String get castingReviewState_REJECTED;
+
+  /// No description provided for @venueType_STUDIO.
+  ///
+  /// In ar, this message translates to:
+  /// **'استوديو'**
+  String get venueType_STUDIO;
+
+  /// No description provided for @venueType_SALON_PREMISES.
+  ///
+  /// In ar, this message translates to:
+  /// **'صالون'**
+  String get venueType_SALON_PREMISES;
+
+  /// No description provided for @venueType_PROFESSIONAL_VENUE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان مهني'**
+  String get venueType_PROFESSIONAL_VENUE;
+
+  /// No description provided for @applicationOrigin_APPLIED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديم'**
+  String get applicationOrigin_APPLIED;
+
+  /// No description provided for @applicationOrigin_INVITED.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة'**
+  String get applicationOrigin_INVITED;
+
+  /// No description provided for @verificationResult_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الانتظار'**
+  String get verificationResult_PENDING;
+
+  /// No description provided for @verificationResult_PASSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجح التحقق'**
+  String get verificationResult_PASSED;
+
+  /// No description provided for @verificationResult_FAILED.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل التحقق'**
+  String get verificationResult_FAILED;
+
+  /// No description provided for @verificationResult_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحيته'**
+  String get verificationResult_EXPIRED;
+
+  /// No description provided for @verificationResult_CANCELLED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإلغاء'**
+  String get verificationResult_CANCELLED;
+
+  /// No description provided for @verificationMethod_LIVENESS_FACE_MATCH.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة الصورة الحية'**
+  String get verificationMethod_LIVENESS_FACE_MATCH;
+
+  /// No description provided for @verificationMethod_APPROVED_ALTERNATIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة بديلة معتمدة'**
+  String get verificationMethod_APPROVED_ALTERNATIVE;
+
+  /// No description provided for @moderationCategory_FIRST_CASTING_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة أول كاستينغ'**
+  String get moderationCategory_FIRST_CASTING_REVIEW;
+
+  /// No description provided for @moderationCategory_BRAND_TRUST_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة توثيق البراند'**
+  String get moderationCategory_BRAND_TRUST_REVIEW;
+
+  /// No description provided for @moderationCategory_REPORT.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ'**
+  String get moderationCategory_REPORT;
+
+  /// No description provided for @moderationCategory_RIGHTS.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقوق المحتوى'**
+  String get moderationCategory_RIGHTS;
+
+  /// No description provided for @moderationCategory_IMPERSONATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتحال صفة'**
+  String get moderationCategory_IMPERSONATION;
+
+  /// No description provided for @moderationCategory_PRIVACY.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصوصية'**
+  String get moderationCategory_PRIVACY;
+
+  /// No description provided for @moderationCategory_HOME_VISIT_SAFETY.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلامة الزيارة المنزلية'**
+  String get moderationCategory_HOME_VISIT_SAFETY;
+
+  /// No description provided for @moderationCategory_APPEAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتراض'**
+  String get moderationCategory_APPEAL;
+
+  /// No description provided for @moderationCategory_OWNERSHIP_RECOVERY.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة ملكية الحساب'**
+  String get moderationCategory_OWNERSHIP_RECOVERY;
+
+  /// No description provided for @moderationCaseStatus_OPEN.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get moderationCaseStatus_OPEN;
+
+  /// No description provided for @moderationCaseStatus_IN_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get moderationCaseStatus_IN_REVIEW;
+
+  /// No description provided for @moderationCaseStatus_CHANGES_REQUESTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب تعديلات'**
+  String get moderationCaseStatus_CHANGES_REQUESTED;
+
+  /// No description provided for @moderationCaseStatus_PENDING_SECOND_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار المراجعة الثانية'**
+  String get moderationCaseStatus_PENDING_SECOND_REVIEW;
+
+  /// No description provided for @moderationCaseStatus_DECIDED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم البت'**
+  String get moderationCaseStatus_DECIDED;
+
+  /// No description provided for @moderationCaseStatus_CLOSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get moderationCaseStatus_CLOSED;
+
+  /// No description provided for @reportStatus_SUBMITTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإرسال'**
+  String get reportStatus_SUBMITTED;
+
+  /// No description provided for @reportStatus_LINKED_TO_CASE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بملف قائم'**
+  String get reportStatus_LINKED_TO_CASE;
+
+  /// No description provided for @reportStatus_CLOSED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get reportStatus_CLOSED;
+
+  /// No description provided for @severity_CRITICAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرج'**
+  String get severity_CRITICAL;
+
+  /// No description provided for @severity_HIGH.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالٍ'**
+  String get severity_HIGH;
+
+  /// No description provided for @severity_MEDIUM.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get severity_MEDIUM;
+
+  /// No description provided for @severity_NORMAL.
+  ///
+  /// In ar, this message translates to:
+  /// **'عادي'**
+  String get severity_NORMAL;
+
+  /// No description provided for @portfolioPublishStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get portfolioPublishStatus_DRAFT;
+
+  /// No description provided for @portfolioPublishStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get portfolioPublishStatus_PUBLISHED;
+
+  /// No description provided for @portfolioPublishStatus_HIDDEN.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفي'**
+  String get portfolioPublishStatus_HIDDEN;
+
+  /// No description provided for @portfolioPublishStatus_REMOVED_BY_MODERATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزيل بقرار الإشراف'**
+  String get portfolioPublishStatus_REMOVED_BY_MODERATION;
+
+  /// No description provided for @mediaStatus_UPLOADING.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الرفع'**
+  String get mediaStatus_UPLOADING;
+
+  /// No description provided for @mediaStatus_READY.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز'**
+  String get mediaStatus_READY;
+
+  /// No description provided for @mediaStatus_REJECTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get mediaStatus_REJECTED;
+
+  /// No description provided for @mediaStatus_DELETED.
+  ///
+  /// In ar, this message translates to:
+  /// **'محذوف'**
+  String get mediaStatus_DELETED;
+
+  /// No description provided for @serviceReviewStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get serviceReviewStatus_PUBLISHED;
+
+  /// No description provided for @serviceReviewStatus_HIDDEN_BY_MODERATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخفاه الإشراف'**
+  String get serviceReviewStatus_HIDDEN_BY_MODERATION;
+
+  /// No description provided for @collabReviewStatus_SUBMITTED_HIDDEN.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرسل وغير ظاهر'**
+  String get collabReviewStatus_SUBMITTED_HIDDEN;
+
+  /// No description provided for @collabReviewStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get collabReviewStatus_PUBLISHED;
+
+  /// No description provided for @collabReviewStatus_FROZEN_BY_DISPUTE.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجمّد بسبب نزاع'**
+  String get collabReviewStatus_FROZEN_BY_DISPUTE;
+
+  /// No description provided for @collabReviewStatus_HIDDEN_BY_MODERATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخفاه الإشراف'**
+  String get collabReviewStatus_HIDDEN_BY_MODERATION;
+
+  /// No description provided for @grantStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'منحة مجانية نشطة'**
+  String get grantStatus_ACTIVE;
+
+  /// No description provided for @grantStatus_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهية • السجلات محفوظة بالكامل'**
+  String get grantStatus_EXPIRED;
+
+  /// No description provided for @grantStatus_REVOKED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسحوبة بقرار إداري موثق'**
+  String get grantStatus_REVOKED;
+
+  /// No description provided for @inviteStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطة'**
+  String get inviteStatus_ACTIVE;
+
+  /// No description provided for @inviteStatus_EXHAUSTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُنفدت'**
+  String get inviteStatus_EXHAUSTED;
+
+  /// No description provided for @inviteStatus_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهية'**
+  String get inviteStatus_EXPIRED;
+
+  /// No description provided for @inviteStatus_REVOKED.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاؤها'**
+  String get inviteStatus_REVOKED;
+
+  /// No description provided for @subscriptionState_FREE.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباقة الأساسية المجانية'**
+  String get subscriptionState_FREE;
+
+  /// No description provided for @subscriptionState_TRIAL_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة تجريبية مجانية نشطة'**
+  String get subscriptionState_TRIAL_ACTIVE;
+
+  /// No description provided for @subscriptionState_TRIAL_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت التجربة • السجلات محفوظة'**
+  String get subscriptionState_TRIAL_EXPIRED;
+
+  /// No description provided for @subscriptionState_PAID_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقة Pro مدفوعة نشطة'**
+  String get subscriptionState_PAID_ACTIVE;
+
+  /// No description provided for @subscriptionState_PAID_CANCEL_SCHEDULED.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التجديد مجدول'**
+  String get subscriptionState_PAID_CANCEL_SCHEDULED;
+
+  /// No description provided for @subscriptionState_PAID_EXPIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت الباقة المدفوعة'**
+  String get subscriptionState_PAID_EXPIRED;
+
+  /// No description provided for @benefitBundleStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get benefitBundleStatus_DRAFT;
+
+  /// No description provided for @benefitBundleStatus_APPROVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get benefitBundleStatus_APPROVED;
+
+  /// No description provided for @benefitBundleStatus_RETIRED.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقف'**
+  String get benefitBundleStatus_RETIRED;
+
+  /// No description provided for @cmsStatus_DRAFT.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get cmsStatus_DRAFT;
+
+  /// No description provided for @cmsStatus_PUBLISHED.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get cmsStatus_PUBLISHED;
+
+  /// No description provided for @cmsStatus_ARCHIVED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤرشف'**
+  String get cmsStatus_ARCHIVED;
+
+  /// No description provided for @cmsStatus_IN_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get cmsStatus_IN_REVIEW;
+
+  /// No description provided for @cmsStatus_SCHEDULED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجدول'**
+  String get cmsStatus_SCHEDULED;
+
+  /// No description provided for @accountStatus_ACTIVE.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get accountStatus_ACTIVE;
+
+  /// No description provided for @accountStatus_RESTRICTED.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقيّد'**
+  String get accountStatus_RESTRICTED;
+
+  /// No description provided for @accountStatus_SUSPENDED.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلّق'**
+  String get accountStatus_SUSPENDED;
+
+  /// No description provided for @accountStatus_DELETION_PENDING.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف قيد التنفيذ'**
+  String get accountStatus_DELETION_PENDING;
+
+  /// No description provided for @restrictionScope_ACCOUNT.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب بالكامل'**
+  String get restrictionScope_ACCOUNT;
+
+  /// No description provided for @restrictionScope_BOOKING_CREATE.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء الحجوزات'**
+  String get restrictionScope_BOOKING_CREATE;
+
+  /// No description provided for @restrictionScope_MODEL_DIRECTORY.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل الموديل'**
+  String get restrictionScope_MODEL_DIRECTORY;
+
+  /// No description provided for @restrictionScope_CASTING_PUBLISH.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر الكاستينغ'**
+  String get restrictionScope_CASTING_PUBLISH;
+
+  /// No description provided for @restrictionScope_CONTENT_PUBLISH.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر المحتوى'**
+  String get restrictionScope_CONTENT_PUBLISH;
+
+  /// No description provided for @restrictionScope_COLLAB_CONFIRM.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد التعاونات'**
+  String get restrictionScope_COLLAB_CONFIRM;
+
+  /// No description provided for @notificationCategory_BOOKING.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجوزات'**
+  String get notificationCategory_BOOKING;
+
+  /// No description provided for @notificationCategory_COLLABORATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get notificationCategory_COLLABORATION;
+
+  /// No description provided for @notificationCategory_VERIFICATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق'**
+  String get notificationCategory_VERIFICATION;
+
+  /// No description provided for @notificationCategory_REVIEW.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get notificationCategory_REVIEW;
+
+  /// No description provided for @notificationCategory_SAFETY.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلامة'**
+  String get notificationCategory_SAFETY;
+
+  /// No description provided for @notificationCategory_ACCOUNT.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get notificationCategory_ACCOUNT;
+
+  /// No description provided for @notificationCategory_MARKETING.
+  ///
+  /// In ar, this message translates to:
+  /// **'العروض'**
+  String get notificationCategory_MARKETING;
+
+  /// No description provided for @legalDocType_TERMS.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الاستخدام'**
+  String get legalDocType_TERMS;
+
+  /// No description provided for @legalDocType_PRIVACY.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get legalDocType_PRIVACY;
+
+  /// No description provided for @legalDocType_CONTENT_POLICY.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة المحتوى'**
+  String get legalDocType_CONTENT_POLICY;
+
+  /// No description provided for @legalDocType_COLLABORATION_TERMS.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط التعاون'**
+  String get legalDocType_COLLABORATION_TERMS;
+
+  /// No description provided for @legalDocType_HOME_VISIT_SAFETY.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرشادات الزيارة المنزلية'**
+  String get legalDocType_HOME_VISIT_SAFETY;
+
+  /// No description provided for @legalDocType_RIGHTS_DECLARATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار الحقوق'**
+  String get legalDocType_RIGHTS_DECLARATION;
+
+  /// No description provided for @consentType_TERMS.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة على شروط الاستخدام'**
+  String get consentType_TERMS;
+
+  /// No description provided for @consentType_PRIVACY.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة على سياسة الخصوصية'**
+  String get consentType_PRIVACY;
+
+  /// No description provided for @consentType_ADULT_DECLARATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار بلوغ السن القانونية'**
+  String get consentType_ADULT_DECLARATION;
+
+  /// No description provided for @consentType_MARKETING.
+  ///
+  /// In ar, this message translates to:
+  /// **'استقبال العروض التسويقية'**
+  String get consentType_MARKETING;
+
+  /// No description provided for @consentType_ANALYTICS.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاركة في تحسين التجربة (تحليلات)'**
+  String get consentType_ANALYTICS;
+
+  /// No description provided for @consentType_RIGHTS_DECLARATION.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار حقوق المحتوى'**
+  String get consentType_RIGHTS_DECLARATION;
+
+  /// No description provided for @attributionConfidence_HIGH.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get attributionConfidence_HIGH;
+
+  /// No description provided for @attributionConfidence_MEDIUM.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجّح'**
+  String get attributionConfidence_MEDIUM;
+
+  /// No description provided for @attributionConfidence_LOW.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضعيف'**
+  String get attributionConfidence_LOW;
+
+  /// No description provided for @attributionConfidence_NONE.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير منسوب'**
+  String get attributionConfidence_NONE;
 }
 
 class _AppLocalizationsDelegate

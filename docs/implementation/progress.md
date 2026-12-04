@@ -16,8 +16,8 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 8 | M0-08 | Edge Functions shared library skeleton | GATED | 2026-12-04 | Deno 2.9.8 formatting, lint, and type checks passed. Ten tests passed for envelopes, error mapping, request IDs, CORS, and log redaction. The Deno loopback server returned HTTP 200 for `GET /health` with `ok: true` and version `1.0.0`, and HTTP 405 for POST. Deployment and the hosted health check await an isolated Supabase test target. |
 | 9 | M0-09 | Contracts package | DONE | 2026-12-04 | The locked Deno checker compiled the four draft 2020-12 schemas and matched 55 dictionary enums and 22 Edge error codes. Isolated fixtures accepted one request and both response variants, and rejected nine invalid payload, response, reference, enum, and filename cases. Deno formatting, lint, and type checks passed. |
 | 10 | M0-10 | Admin SPA skeleton | DONE | 2026-12-04 | The Arabic RTL shell includes eight P0 placeholder routes. Type checking, production build, ESLint, Vitest, and Playwright passed. Chrome verified all eight routes, both self-hosted Arabic fonts, and all navigation links visible at 390 px. |
-| 11 | M0-11 | Flutter design tokens, theme, fonts, localization | READY | | M0-05 and M0-09 are complete. Canonical enum values are available in `contracts/schemas/enums.json`. |
-| 12 | M0-12 | CI pipeline scripts and reference workflow | TODO | | CI host OD-18 |
+| 11 | M0-11 | Flutter design tokens, theme, fonts, localization | DONE | 2026-12-04 | `flutter analyze --no-pub` reported zero issues and `flutter test --no-pub` passed 66 tests. Bundled IBM Plex Sans Arabic 400–700, Amiri 400/700 and Cormorant Garamond 600 with their OFL texts and SHA-256 values under `assets/fonts/`; tests load them through the asset bundle. `AppTheme.light()` maps every §1–4 token to `ColorScheme`, `TextTheme`, button and input themes (48dp minimum) and the `BeautyTokens`, `BeautyRadii`, `BeautyMotion`, `BeautySpacing` extensions; `BeautyMotion.of(context)` returns zero durations when animations are disabled. 250 ARB labels named `<camelCaseEnum>_<VALUE>` cover all 55 dictionary enums and are checked against `contracts/schemas/enums.json`. Contrast: every text pair is at least 4.5:1 and `outline` is at least 3:1 on `surface`, `surfaceCard` and `surfaceAccent`. The RTL token-sheet golden was generated on Windows. Notes: `outline` on `surfaceMuted` measures 2.95:1, so keep input borders and outline buttons off `surfaceMuted`. `AppTheme.light()` is not yet attached to `MaterialApp` in `lib/app/app.dart`, which is outside this task's files; attach it in M1-09. Goldens depend on the host renderer; regenerate them on the CI image in M0-12. |
+| 12 | M0-12 | CI pipeline scripts and reference workflow | READY | | CI host OD-18. M0-05, M0-09, M0-10 and M0-11 are `DONE`. M0-07 and M0-08 are `GATED`: their local interfaces are verified (the pgTAP suite passed 25 assertions on embedded PostgreSQL and `health` answered on the Deno loopback server), while hosted replay and deployment evidence remain pending. |
 | 13 | M0-13 | AT coverage reporter | TODO | | |
 | 14 | M1-01 | Reference data, legal documents, app config, flags | TODO | | |
 | 15 | M1-02 | Profiles and identity tables | TODO | | |
@@ -26,8 +26,8 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 18 | M1-05 | Admin staff tables and admin authorization helpers | TODO | | |
 | 19 | M1-06 | Phone OTP via Send-SMS hook | TODO | | approved staging delivery before G3 (OD-03) |
 | 20 | M1-07 | `account-command` | TODO | | |
-| 21 | M1-08 | Flutter core | TODO | | |
-| 22 | M1-09 | Flutter design-system components | TODO | | |
+| 21 | M1-08 | Flutter core | READY | | M0-05, M0-09 and M0-11 are `DONE`. M0-11 provides `AppTheme.light()` and the ARB enum labels. |
+| 22 | M1-09 | Flutter design-system components | READY | | M0-11 is `DONE`. Attach `theme: AppTheme.light()` to `MaterialApp` in `lib/app/app.dart` when registering the dev catalog. `test/design_system/tokens_golden_test.dart` shows how widget tests load the bundled fonts. |
 | 23 | M1-10 | Flutter authentication & onboarding entry | TODO | | |
 | 24 | M1-11 | Router, shells, role switcher | TODO | | |
 | 25 | M1-12 | Feature flags and config consumption | TODO | | |
