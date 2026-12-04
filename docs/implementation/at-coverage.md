@@ -61,7 +61,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-55 | P0+P1 | — | P0 missing |
 | AT-56 | P1 | — | missing |
 | AT-57 | P0 | — | P0 missing |
-| AT-58 | P0 | — | P0 missing |
+| AT-58 | P0 | pgTAP: `supabase/tests/database/core/m1_01_reference_config.test.sql` | tagged |
 | AT-59 | P0 | — | P0 missing |
 | AT-60 | P0 | — | P0 missing |
 | AT-61 | P0+P1 | — | P0 missing |
