@@ -1,0 +1,163 @@
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/amiri/arabic-400.css";
+@import "@fontsource/amiri/arabic-700.css";
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-on-surface: var(--on-surface);
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 var(--size-body)/1.6 var(--font-sans);
+}
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 3px solid var(--champagne);
+  outline-offset: 3px;
+}
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.sidebar {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-32) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+.brand {
+  padding-inline: var(--space-8);
+}
+.brand-name {
+  display: block;
+  font: 700 var(--size-heading)/1.3 var(--font-display);
+  color: var(--champagne);
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 48px;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  background: var(--primary-container);
+}
+.nav-link[aria-current="page"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: var(--champagne);
+  border-radius: 50%;
+}
+.nav-link:not([aria-current="page"])::before {
+  content: "";
+  width: 6px;
+  flex: 0 0 6px;
+}
+.workspace {
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  padding: var(--space-16) var(--space-32);
+  border-bottom: 1px solid var(--divider);
+  color: var(--on-surface-variant);
+}
+.content {
+  max-width: 1100px;
+  padding: var(--space-32);
+}
+h1 {
+  font: 700 var(--size-heading)/1.3 var(--font-display);
+  margin: var(--space-8) 0 var(--space-12);
+}
+.intro {
+  margin: 0;
+  color: var(--on-surface-variant);
+}
+.placeholder {
+  margin-top: var(--space-32);
+  padding: var(--space-32);
+  min-height: 220px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+.placeholder-mark {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--bronze-text);
+  margin-bottom: var(--space-20);
+}
+.placeholder p {
+  margin: 0;
+  font-size: var(--size-title);
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .app-shell {
+    display: block;
+  }
+  .sidebar {
+    gap: var(--space-16);
+    padding: var(--space-16);
+  }
+  .brand-name {
+    font-size: var(--size-title);
+  }
+  .nav-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topbar {
+    min-height: 56px;
+    padding: var(--space-12) var(--space-16);
+  }
+  .content {
+    padding: var(--space-24) var(--space-16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
