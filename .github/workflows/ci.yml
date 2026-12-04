@@ -1,0 +1,162 @@
+name: Beauty CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Keep the setup actions in sync with tool/versions.json.
+  FLUTTER_VERSION: '3.50.1'
+  DENO_VERSION: '2.9.8'
+  NODE_VERSION: '24.15.0'
+  JAVA_VERSION: '21.0.10'
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    # The reference Flutter golden was rendered on Windows.
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2.0.3
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: ./tool/ci/verify.ps1
+        shell: pwsh
+
+  backend:
+    if: >-
+      vars.BEAUTY_BACKEND_CI == 'true' &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    environment: ci-backend
+    concurrency:
+      group: ci-backend-hosted
+      cancel-in-progress: false
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2.0.3
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client libtap-parser-sourcehandler-pgtap-perl
+      - run: bash tool/ci/backend.sh
+        env:
+          CI_PROTECTED_PROJECT_REFS: ${{ vars.CI_PROTECTED_PROJECT_REFS }}
+          CI_TEST_DISPOSABLE_PROJECT_REF: ${{ vars.CI_TEST_DISPOSABLE_PROJECT_REF }}
+          CI_TEST_DATABASE_URL: ${{ secrets.CI_TEST_DATABASE_URL }}
+          CI_TEST_SUPABASE_URL: ${{ vars.CI_TEST_SUPABASE_URL }}
+          CI_TEST_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.CI_TEST_SUPABASE_PUBLISHABLE_KEY }}
+
+  e2e:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.base_ref == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm ci
+        working-directory: admin
+      - run: npx --no-install playwright install --with-deps chromium
+        working-directory: admin
+      - if: hashFiles('integration_test/**/*_test.dart') == ''
+        run: bash tool/ci/e2e.sh
+      - if: hashFiles('integration_test/**/*_test.dart') != ''
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - if: hashFiles('integration_test/**/*_test.dart') != ''
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - if: hashFiles('integration_test/**/*_test.dart') != ''
+        name: Write isolated mobile test configuration
+        env:
+          CI_E2E_DART_DEFINES_JSON: ${{ vars.CI_E2E_DART_DEFINES_JSON }}
+        run: |
+          node --input-type=module <<'JS'
+          import { mkdirSync, writeFileSync } from 'node:fs';
+          if (!process.env.CI_E2E_DART_DEFINES_JSON) {
+            throw new Error('Configure the isolated Supabase target in CI_E2E_DART_DEFINES_JSON');
+          }
+          mkdirSync('.dart_tool', { recursive: true });
+          writeFileSync('.dart_tool/ci-e2e-defines.json', process.env.CI_E2E_DART_DEFINES_JSON);
+          JS
+      - if: hashFiles('integration_test/**/*_test.dart') != ''
+        name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - if: hashFiles('integration_test/**/*_test.dart') != ''
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          CI_E2E_DART_DEFINES_FILE: .dart_tool/ci-e2e-defines.json
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          script: bash tool/ci/e2e.sh
+
+  build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2.0.3
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: sdkmanager 'platforms;android-36'
+      - run: bash tool/ci/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: beauty-ci-staging-sample
+          path: |
+            build/app/outputs/flutter-apk/app-staging-release.apk
+            build/app/outputs/bundle/stagingRelease/app-staging-release.aab
+            admin/dist/
+          if-no-files-found: error
