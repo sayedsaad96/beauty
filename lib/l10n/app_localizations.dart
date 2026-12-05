@@ -102,6 +102,408 @@ abstract class AppLocalizations {
   /// **'بيوتي'**
   String get appTitle;
 
+  /// No description provided for @designStatusUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالة غير معروفة'**
+  String get designStatusUnknown;
+
+  /// No description provided for @designCastingFilled.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل العدد'**
+  String get designCastingFilled;
+
+  /// No description provided for @designTrustPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهاتف مؤكد'**
+  String get designTrustPhone;
+
+  /// No description provided for @designTrustPhoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد رقم الهاتف لهذا الحساب.'**
+  String get designTrustPhoneBody;
+
+  /// No description provided for @designTrustPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة موثقة'**
+  String get designTrustPhoto;
+
+  /// No description provided for @designTrustPhotoBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت مطابقة الصورة لهذا الحساب.'**
+  String get designTrustPhotoBody;
+
+  /// No description provided for @designTrustPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة قيد المراجعة'**
+  String get designTrustPending;
+
+  /// No description provided for @designTrustPendingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب مطابقة الصورة قيد المراجعة.'**
+  String get designTrustPendingBody;
+
+  /// No description provided for @designTrustProfessional.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصول مهني'**
+  String get designTrustProfessional;
+
+  /// No description provided for @designTrustProfessionalBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحساب مؤهل للوصول إلى الأدوات المهنية.'**
+  String get designTrustProfessionalBody;
+
+  /// No description provided for @designLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل'**
+  String get designLoading;
+
+  /// No description provided for @designEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج'**
+  String get designEmpty;
+
+  /// No description provided for @designError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التحميل'**
+  String get designError;
+
+  /// No description provided for @designErrorMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدَث خطأ أثناء تحميل البيانات.'**
+  String get designErrorMessage;
+
+  /// No description provided for @designRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاولي مرة أخرى'**
+  String get designRetry;
+
+  /// No description provided for @designOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال بالإنترنت غير متاح'**
+  String get designOffline;
+
+  /// No description provided for @designAuthExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلسة الدخول'**
+  String get designAuthExpired;
+
+  /// No description provided for @designSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get designSignIn;
+
+  /// No description provided for @designForbidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لديك صلاحية الوصول'**
+  String get designForbidden;
+
+  /// No description provided for @designNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحتوى غير متاح'**
+  String get designNotFound;
+
+  /// No description provided for @designNotAllowed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الإجراء غير متاح لكِ'**
+  String get designNotAllowed;
+
+  /// No description provided for @designSignInRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلي الدخول للمتابعة'**
+  String get designSignInRequired;
+
+  /// No description provided for @designCatalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتالوج المكوّنات'**
+  String get designCatalog;
+
+  /// No description provided for @designActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأزرار'**
+  String get designActions;
+
+  /// No description provided for @designFields.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقول الإدخال'**
+  String get designFields;
+
+  /// No description provided for @designSelections.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيارات'**
+  String get designSelections;
+
+  /// No description provided for @designStatuses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالات والشارات'**
+  String get designStatuses;
+
+  /// No description provided for @designCards.
+  ///
+  /// In ar, this message translates to:
+  /// **'البطاقات'**
+  String get designCards;
+
+  /// No description provided for @designNavigation.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنقّل والنوافذ'**
+  String get designNavigation;
+
+  /// No description provided for @designFeedback.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالات العرض والتنبيهات'**
+  String get designFeedback;
+
+  /// No description provided for @designBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'عناصر الحجز'**
+  String get designBooking;
+
+  /// No description provided for @designDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنسيق والعناصر البصرية'**
+  String get designDetails;
+
+  /// No description provided for @designDemoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد العناية'**
+  String get designDemoTitle;
+
+  /// No description provided for @designDemoDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختاري الفرع والموعد المناسب لكِ.'**
+  String get designDemoDescription;
+
+  /// No description provided for @designSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get designSave;
+
+  /// No description provided for @designCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get designCancel;
+
+  /// No description provided for @designBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get designBack;
+
+  /// No description provided for @designClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get designClose;
+
+  /// No description provided for @designName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get designName;
+
+  /// No description provided for @designNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get designNotes;
+
+  /// No description provided for @designPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل'**
+  String get designPhone;
+
+  /// No description provided for @designOtp.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز التأكيد'**
+  String get designOtp;
+
+  /// No description provided for @designBranch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع'**
+  String get designBranch;
+
+  /// No description provided for @designBranchCairo.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاهرة'**
+  String get designBranchCairo;
+
+  /// No description provided for @designBranchGiza.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجيزة'**
+  String get designBranchGiza;
+
+  /// No description provided for @designDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get designDate;
+
+  /// No description provided for @designTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get designTime;
+
+  /// No description provided for @designReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب'**
+  String get designReason;
+
+  /// No description provided for @designRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get designRequired;
+
+  /// No description provided for @designDemoConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحجز'**
+  String get designDemoConfirm;
+
+  /// No description provided for @designDemoService.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة عناية'**
+  String get designDemoService;
+
+  /// No description provided for @designDemoLook.
+  ///
+  /// In ar, this message translates to:
+  /// **'إطلالة هادئة'**
+  String get designDemoLook;
+
+  /// No description provided for @designDemoSheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض التفاصيل'**
+  String get designDemoSheet;
+
+  /// No description provided for @designDemoLightbox.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكبير الصورة'**
+  String get designDemoLightbox;
+
+  /// No description provided for @designDemoToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار التنبيه'**
+  String get designDemoToast;
+
+  /// No description provided for @designDemoSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get designDemoSaved;
+
+  /// No description provided for @designHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get designHome;
+
+  /// No description provided for @designExplore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشاف'**
+  String get designExplore;
+
+  /// No description provided for @designBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجوزات'**
+  String get designBookings;
+
+  /// No description provided for @designSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظات'**
+  String get designSaved;
+
+  /// No description provided for @designProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get designProfile;
+
+  /// No description provided for @designNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get designNotifications;
+
+  /// No description provided for @designSelectionAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get designSelectionAll;
+
+  /// No description provided for @designUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متاح'**
+  String get designUnavailable;
+
+  /// No description provided for @designDemoDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get designDemoDelete;
+
+  /// No description provided for @designDemoMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get designDemoMore;
+
+  /// No description provided for @designTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get designTotal;
+
   /// No description provided for @bookingStatus_REQUESTED.
   ///
   /// In ar, this message translates to:

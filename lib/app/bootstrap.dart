@@ -4,7 +4,10 @@ import 'package:beauty/core/time/cairo_time.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-Future<void> bootstrap({required String flavor}) async {
+Future<void> bootstrap({
+  required String flavor,
+  Map<String, WidgetBuilder> devRoutes = const {},
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
   final env = Env.fromEnvironment(expectedFlavor: flavor);
   await initializeTimeFormatting();
@@ -12,5 +15,5 @@ Future<void> bootstrap({required String flavor}) async {
     url: env.supabaseUrl,
     publishableKey: env.supabasePublishableKey,
   );
-  runApp(App(env: env));
+  runApp(App(env: env, devRoutes: devRoutes));
 }

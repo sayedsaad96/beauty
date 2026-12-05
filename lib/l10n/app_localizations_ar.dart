@@ -15,6 +15,208 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'بيوتي';
 
   @override
+  String get designStatusUnknown => 'الحالة غير معروفة';
+
+  @override
+  String get designCastingFilled => 'اكتمل العدد';
+
+  @override
+  String get designTrustPhone => 'الهاتف مؤكد';
+
+  @override
+  String get designTrustPhoneBody => 'تم تأكيد رقم الهاتف لهذا الحساب.';
+
+  @override
+  String get designTrustPhoto => 'الصورة موثقة';
+
+  @override
+  String get designTrustPhotoBody => 'اكتملت مطابقة الصورة لهذا الحساب.';
+
+  @override
+  String get designTrustPending => 'الصورة قيد المراجعة';
+
+  @override
+  String get designTrustPendingBody => 'طلب مطابقة الصورة قيد المراجعة.';
+
+  @override
+  String get designTrustProfessional => 'وصول مهني';
+
+  @override
+  String get designTrustProfessionalBody =>
+      'هذا الحساب مؤهل للوصول إلى الأدوات المهنية.';
+
+  @override
+  String get designLoading => 'جارٍ التحميل';
+
+  @override
+  String get designEmpty => 'لا توجد نتائج';
+
+  @override
+  String get designError => 'تعذّر التحميل';
+
+  @override
+  String get designErrorMessage => 'حدَث خطأ أثناء تحميل البيانات.';
+
+  @override
+  String get designRetry => 'حاولي مرة أخرى';
+
+  @override
+  String get designOffline => 'الاتصال بالإنترنت غير متاح';
+
+  @override
+  String get designAuthExpired => 'انتهت جلسة الدخول';
+
+  @override
+  String get designSignIn => 'تسجيل الدخول';
+
+  @override
+  String get designForbidden => 'ليس لديك صلاحية الوصول';
+
+  @override
+  String get designNotFound => 'المحتوى غير متاح';
+
+  @override
+  String get designNotAllowed => 'هذا الإجراء غير متاح لكِ';
+
+  @override
+  String get designSignInRequired => 'سجّلي الدخول للمتابعة';
+
+  @override
+  String get designCatalog => 'كتالوج المكوّنات';
+
+  @override
+  String get designActions => 'الأزرار';
+
+  @override
+  String get designFields => 'حقول الإدخال';
+
+  @override
+  String get designSelections => 'الاختيارات';
+
+  @override
+  String get designStatuses => 'الحالات والشارات';
+
+  @override
+  String get designCards => 'البطاقات';
+
+  @override
+  String get designNavigation => 'التنقّل والنوافذ';
+
+  @override
+  String get designFeedback => 'حالات العرض والتنبيهات';
+
+  @override
+  String get designBooking => 'عناصر الحجز';
+
+  @override
+  String get designDetails => 'التنسيق والعناصر البصرية';
+
+  @override
+  String get designDemoTitle => 'موعد العناية';
+
+  @override
+  String get designDemoDescription => 'اختاري الفرع والموعد المناسب لكِ.';
+
+  @override
+  String get designSave => 'حفظ';
+
+  @override
+  String get designCancel => 'إلغاء';
+
+  @override
+  String get designBack => 'رجوع';
+
+  @override
+  String get designClose => 'إغلاق';
+
+  @override
+  String get designName => 'الاسم';
+
+  @override
+  String get designNotes => 'ملاحظات';
+
+  @override
+  String get designPhone => 'رقم الموبايل';
+
+  @override
+  String get designOtp => 'رمز التأكيد';
+
+  @override
+  String get designBranch => 'الفرع';
+
+  @override
+  String get designBranchCairo => 'القاهرة';
+
+  @override
+  String get designBranchGiza => 'الجيزة';
+
+  @override
+  String get designDate => 'اليوم';
+
+  @override
+  String get designTime => 'الوقت';
+
+  @override
+  String get designReason => 'السبب';
+
+  @override
+  String get designRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get designDemoConfirm => 'تأكيد الحجز';
+
+  @override
+  String get designDemoService => 'جلسة عناية';
+
+  @override
+  String get designDemoLook => 'إطلالة هادئة';
+
+  @override
+  String get designDemoSheet => 'عرض التفاصيل';
+
+  @override
+  String get designDemoLightbox => 'تكبير الصورة';
+
+  @override
+  String get designDemoToast => 'إظهار التنبيه';
+
+  @override
+  String get designDemoSaved => 'تم الحفظ';
+
+  @override
+  String get designHome => 'الرئيسية';
+
+  @override
+  String get designExplore => 'استكشاف';
+
+  @override
+  String get designBookings => 'الحجوزات';
+
+  @override
+  String get designSaved => 'المحفوظات';
+
+  @override
+  String get designProfile => 'حسابي';
+
+  @override
+  String get designNotifications => 'الإشعارات';
+
+  @override
+  String get designSelectionAll => 'الكل';
+
+  @override
+  String get designUnavailable => 'غير متاح';
+
+  @override
+  String get designDemoDelete => 'حذف';
+
+  @override
+  String get designDemoMore => 'المزيد';
+
+  @override
+  String get designTotal => 'الإجمالي';
+
+  @override
   String get bookingStatus_REQUESTED => 'بانتظار موافقة البراند';
 
   @override
