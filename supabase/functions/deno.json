@@ -1,7 +1,7 @@
 {
   "compilerOptions": { "strict": true },
   "tasks": {
-    "test": "deno test _shared/tests system-command/tests auth-sms-hook/tests",
-    "check": "deno check health/index.ts system-command/index.ts auth-sms-hook/index.ts _template/index.ts _shared/*.ts"
+    "test": "deno test _shared/tests system-command/tests auth-sms-hook/tests account-command/tests",
+    "check": "deno check health/index.ts system-command/index.ts auth-sms-hook/index.ts account-command/index.ts _template/index.ts _shared/*.ts"
   }
 }

@@ -43,7 +43,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-37 | P0 | — | P0 missing |
 | AT-38 | P0 | — | P0 missing |
 | AT-39 | P0 | — | P0 missing |
-| AT-40 | P0 | — | P0 missing |
+| AT-40 | P0 | pgTAP: `supabase/tests/database/identity/m1_07_account_commands.test.sql`<br>Edge: `supabase/functions/account-command/tests/crypto.test.ts`<br>Edge: `supabase/functions/account-command/tests/postgres.test.ts` | tagged |
 | AT-41 | P0 | — | P0 missing |
 | AT-42 | P0 | pgTAP: `supabase/tests/database/auth/m1_06_otp_quotas.test.sql`<br>pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql`<br>Edge: `supabase/functions/auth-sms-hook/tests/postgres.test.ts` | tagged |
 | AT-43 | P0 | — | P0 missing |

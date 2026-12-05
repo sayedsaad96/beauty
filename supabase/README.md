@@ -16,6 +16,12 @@ On an isolated hosted target, replay the migrations before deploying with `supab
 
 Run the PostgreSQL-backed suite over a direct or session-pooler connection from `supabase/functions` with `deno test --frozen --allow-env --allow-net=127.0.0.1,<test-db-host> system-command/tests/postgres.test.ts`. Substitute the disposable database hostname in the network allowlist.
 
+## Account commands
+
+`account-command` uses the shared Edge database login and an authenticated user session. Set `PUSH_TOKEN_KEY` in Edge secrets to 32 random bytes encoded as 64 hex characters. Device registration stores a version byte (`1`), a 12-byte nonce, and the AES-GCM ciphertext with its tag. The SHA-256 token fingerprint is the authenticated additional data. Reuse the client idempotency key for retries. A registration returns the device ID needed to unregister before sign-out.
+
+Consent documents are checked against the latest published version for their type and locale. An adult declaration records an affirmative consent timestamp with no document. An account deletion request marks the account pending and queues the event used by the later deletion workflow.
+
 ## Local admin fixtures
 
 The optional `seed/admin_staff_local.sql` fixture creates `owner@beauty-admin.example` and `safety@beauty-admin.example` on a disposable local database. Run it in a transaction after setting `beauty.seed_environment` to `local` and supplying your fixture password through `beauty.local_admin_seed_password`. The script checks for a local connection and leaves existing fixtures and revoked grants intact. The fixtures have email and password credentials. Admin access requires TOTP.
