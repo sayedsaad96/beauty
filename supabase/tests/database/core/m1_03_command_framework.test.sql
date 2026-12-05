@@ -1,6 +1,14 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public, pg_catalog;
+-- On hosted PostgreSQL the role creator can have ADMIN without SET.
+do $$
+begin
+  if not pg_has_role(current_user, 'edge_command', 'SET') then
+    grant edge_command to current_user with set true;
+  end if;
+end;
+$$;
 select no_plan();
 
 -- Switch roles only inside the probe so pgTAP itself retains its privileges.
