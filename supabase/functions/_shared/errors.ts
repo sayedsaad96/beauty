@@ -49,3 +49,13 @@ export function errorStatus(code: ErrorCode): number {
 export function isRetryable(code: ErrorCode): boolean {
   return code === "CONFLICT_RETRY";
 }
+
+export class CommandError extends Error {
+  constructor(
+    readonly code: ErrorCode,
+    readonly messageKey: string,
+    readonly status = errorStatus(code),
+  ) {
+    super(messageKey);
+  }
+}

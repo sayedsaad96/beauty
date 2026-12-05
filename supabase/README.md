@@ -6,6 +6,16 @@ Store database migrations under `supabase/migrations/`. Create migration files w
 
 Verify Data API exposure, Auth signup and JWT lifetime, and the required Realtime and Storage settings before exercising the corresponding backend features. Keep application tables in the `public` Data API schema and command and authorization schemas private. Use synthetic phone numbers and fixed OTPs only on the isolated test target. The identity and Admin Auth tasks own SMS provider and TOTP verification.
 
+## Edge command gateway
+
+`system-command` accepts POST requests with a Supabase user bearer and the [`system.ping` envelope](../contracts/commands/system.ping.request.json). It verifies the bearer against that project's Auth user endpoint. The function configuration delegates authentication to the handler so the handler can return the shared error envelope. For an ambiguous timeout, send the same command and inputs with the original idempotency key. A stored response preserves its original request and audit IDs.
+
+Provision the dedicated `edge_command` login for each approved database. Set `EDGE_COMMAND_DB_URL` only in Edge secrets using its password and the hosted PostgreSQL pooler address. The gateway checks TLS for remote connections. For browser callers, set `EDGE_COMMAND_ALLOWED_ORIGINS` to a comma-separated list of exact origins. Hosted Supabase supplies the project URL and publishable keys. [Edge environment variables](https://supabase.com/docs/guides/functions/secrets)
+
+On an isolated hosted target, replay the migrations before deploying with `supabase functions deploy system-command --project-ref <test-ref> --use-api`. The PostgreSQL-backed Deno test takes `TEST_EDGE_COMMAND_DB_URL` for a disposable test database with the dedicated login and synthetic active Auth profiles `10400000-0000-4000-8000-000000000041` and `10400000-0000-4000-8000-000000000042`. It starts an HTTP listener on loopback and exercises the command transaction with those fixtures.
+
+Run the PostgreSQL-backed suite over a direct or session-pooler connection from `supabase/functions` with `deno test --frozen --allow-env --allow-net=127.0.0.1,<test-db-host> system-command/tests/postgres.test.ts`. Substitute the disposable database hostname in the network allowlist.
+
 ## Reference data seeds
 
 After replaying the migrations on an isolated test database, use `psql` with its connection configured for that database. Set the target seed environment in the same transaction as the SQL files:

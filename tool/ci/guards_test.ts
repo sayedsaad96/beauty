@@ -99,6 +99,39 @@ Deno.test("secret scan inspects compressed APK entries", () =>
       "archive finding expected",
     );
   }));
+Deno.test("AT-57: Edge database login is rejected in client source and APK entries", () =>
+  fixture(async (dir) => {
+    const syntheticUri =
+      "postgres://edge_command.example:fixture@database.example:6543/postgres";
+    await Deno.mkdir(`${dir}/admin/src`, { recursive: true });
+    await Deno.writeTextFile(
+      `${dir}/admin/src/test.ts`,
+      `export const url = '${syntheticUri}';`,
+    );
+    const sourceResult = await runGuard(dir, "secret_scan.ts");
+    assert(
+      !sourceResult.success,
+      "client source containing the Edge login must fail",
+    );
+    await Deno.writeTextFile(
+      `${dir}/admin/src/test.ts`,
+      "export const url = 'https://example.invalid';",
+    );
+    await Deno.mkdir(`${dir}/build/app/outputs`, { recursive: true });
+    await Deno.writeFile(
+      `${dir}/build/app/outputs/test.apk`,
+      await compressedZip("assets/test", syntheticUri),
+    );
+    const artifactResult = await runGuard(dir, "secret_scan.ts");
+    assert(
+      !artifactResult.success,
+      "an APK containing the Edge login must fail",
+    );
+    assert(
+      !new TextDecoder().decode(artifactResult.stderr).includes(syntheticUri),
+      "findings must omit the credential",
+    );
+  }));
 Deno.test("compiled Flutter entries distinguish SDK labels from key material", () =>
   fixture(async (dir) => {
     const output = `${dir}/build/app/outputs`;

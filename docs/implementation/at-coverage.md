@@ -53,14 +53,14 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-47 | P1 | — | missing |
 | AT-48 | P1 | — | missing |
 | AT-49 | P0 | pgTAP: `supabase/tests/database/identity/m1_02_identity.test.sql` | tagged |
-| AT-50 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql` | tagged |
+| AT-50 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql`<br>Edge: `supabase/functions/system-command/tests/ping.test.ts`<br>Edge: `supabase/functions/system-command/tests/postgres.test.ts` | tagged |
 | AT-51 | P0 | — | P0 missing |
 | AT-52 | P0 | — | P0 missing |
 | AT-53 | P0 | — | P0 missing |
 | AT-54 | P0 | — | P0 missing |
 | AT-55 | P0+P1 | — | P0 missing |
 | AT-56 | P1 | — | missing |
-| AT-57 | P0 | — | P0 missing |
+| AT-57 | P0 | Edge: `supabase/functions/system-command/tests/ping.test.ts` | tagged |
 | AT-58 | P0 | pgTAP: `supabase/tests/database/core/m1_01_reference_config.test.sql` | tagged |
 | AT-59 | P0 | — | P0 missing |
 | AT-60 | P0 | — | P0 missing |

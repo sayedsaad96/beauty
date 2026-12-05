@@ -7,6 +7,7 @@ const credentialPatterns = [
   new RegExp(`${secretPrefix}[A-Za-z0-9_-]{20,}`, "i"),
   new RegExp(`${privateKeyHeader}(?:\\s|\\\\[rn])+[A-Za-z0-9+/=]{20,}`),
   new RegExp(["EDGE", "COMMAND", "DB", "URL="].join("_"), "i"),
+  /postgres(?:ql)?:\/\/edge_command(?:\.[a-z0-9]+)?:[^@\s"'`]+@/i,
   /eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/,
 ];
 const sourcePatterns = [

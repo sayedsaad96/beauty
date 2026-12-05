@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/system.ping.request.json",
+  "allOf": [
+    { "$ref": "https://beauty.invalid/contracts/envelope.request.json" }
+  ],
+  "type": "object",
+  "properties": {
+    "command": { "const": "system.ping" },
+    "expected_version": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 2147483647
+    }
+  }
+}

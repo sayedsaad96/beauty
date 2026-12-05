@@ -1,0 +1,5 @@
+project_id = "beauty"
+
+[functions.system-command]
+# The function verifies the exact bearer with the configured Supabase Auth project.
+verify_jwt = false
