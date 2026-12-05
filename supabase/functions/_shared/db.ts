@@ -21,13 +21,21 @@ function databaseUrl(value: string): URL {
   return url;
 }
 
-export function connectCommandDatabase(connectionString: string) {
+export function connectCommandDatabase(
+  connectionString: string,
+  rootCertificateBase64?: string,
+) {
   const url = databaseUrl(connectionString);
   const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
   // The URI supplies the endpoint and login. Keep pool and TLS options here.
   url.search = "";
   return postgres(url.toString(), {
-    ssl: loopback ? false : { rejectUnauthorized: true },
+    ssl: loopback ? false : {
+      rejectUnauthorized: true,
+      ca: rootCertificateBase64 === undefined
+        ? undefined
+        : atob(rootCertificateBase64),
+    },
     prepare: false,
     max: 1,
     max_pipeline: 1,

@@ -36,7 +36,10 @@ function configuredHandler() {
       template: Deno.env.get("SMS_OTP_MESSAGE_AR"),
       provider,
       reserve: provider && databaseUrl
-        ? createOtpReservation(connectCommandDatabase(databaseUrl))
+        ? createOtpReservation(connectCommandDatabase(
+          databaseUrl,
+          Deno.env.get("EDGE_COMMAND_DB_CA_BASE64"),
+        ))
         : undefined,
     });
   } catch {

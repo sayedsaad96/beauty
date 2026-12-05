@@ -19,7 +19,10 @@ const authenticate = createSupabaseAuthenticator({
     : requiredEnv("SUPABASE_ANON_KEY"),
 });
 const callCommand = createAccountCommandCaller(
-  connectCommandDatabase(requiredEnv("EDGE_COMMAND_DB_URL")),
+  connectCommandDatabase(
+    requiredEnv("EDGE_COMMAND_DB_URL"),
+    Deno.env.get("EDGE_COMMAND_DB_CA_BASE64"),
+  ),
 );
 const allowedOrigins = (Deno.env.get("EDGE_COMMAND_ALLOWED_ORIGINS") ?? "")
   .split(",")

@@ -23,7 +23,10 @@ const authenticate = createSupabaseAuthenticator({
   projectUrl: requiredEnv("SUPABASE_URL"),
   publishableKey: publishableKey(),
 });
-const sql = connectCommandDatabase(requiredEnv("EDGE_COMMAND_DB_URL"));
+const sql = connectCommandDatabase(
+  requiredEnv("EDGE_COMMAND_DB_URL"),
+  Deno.env.get("EDGE_COMMAND_DB_CA_BASE64"),
+);
 const allowedOrigins = (Deno.env.get("EDGE_COMMAND_ALLOWED_ORIGINS") ?? "")
   .split(",").map((origin) => origin.trim()).filter(Boolean);
 
