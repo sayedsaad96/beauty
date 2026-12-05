@@ -20,7 +20,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-14 | P0 | — | P0 missing |
 | AT-15 | P0 | — | P0 missing |
 | AT-16 | P0 | — | P0 missing |
-| AT-17 | P0 | — | P0 missing |
+| AT-17 | P0 | Flutter: `test/core/time/cairo_time_test.dart` | tagged |
 | AT-18 | P0 | — | P0 missing |
 | AT-19 | P1 | — | missing |
 | AT-20 | P0 | — | P0 missing |
@@ -53,7 +53,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-47 | P1 | — | missing |
 | AT-48 | P1 | — | missing |
 | AT-49 | P0 | pgTAP: `supabase/tests/database/identity/m1_02_identity.test.sql` | tagged |
-| AT-50 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql`<br>Edge: `supabase/functions/system-command/tests/ping.test.ts`<br>Edge: `supabase/functions/system-command/tests/postgres.test.ts` | tagged |
+| AT-50 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql`<br>Edge: `supabase/functions/system-command/tests/ping.test.ts`<br>Edge: `supabase/functions/system-command/tests/postgres.test.ts`<br>Flutter: `test/core/command/command_client_test.dart`<br>Flutter: `test/core/supabase/supabase_provider_test.dart` | tagged |
 | AT-51 | P0 | — | P0 missing |
 | AT-52 | P0 | — | P0 missing |
 | AT-53 | P0 | — | P0 missing |
