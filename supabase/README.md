@@ -16,6 +16,10 @@ On an isolated hosted target, replay the migrations before deploying with `supab
 
 Run the PostgreSQL-backed suite over a direct or session-pooler connection from `supabase/functions` with `deno test --frozen --allow-env --allow-net=127.0.0.1,<test-db-host> system-command/tests/postgres.test.ts`. Substitute the disposable database hostname in the network allowlist.
 
+## Local admin fixtures
+
+The optional `seed/admin_staff_local.sql` fixture creates `owner@beauty-admin.example` and `safety@beauty-admin.example` on a disposable local database. Run it in a transaction after setting `beauty.seed_environment` to `local` and supplying your fixture password through `beauty.local_admin_seed_password`. The script checks for a local connection and leaves existing fixtures and revoked grants intact. The fixtures have email and password credentials. Admin access requires TOTP.
+
 ## Reference data seeds
 
 After replaying the migrations on an isolated test database, use `psql` with its connection configured for that database. Set the target seed environment in the same transaction as the SQL files:

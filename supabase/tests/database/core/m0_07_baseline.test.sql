@@ -17,7 +17,11 @@ select is(public.ar_normalize(null), null::text, 'null remains null');
 select ok((select provolatile = 'i' and proisstrict and not prosecdef and proconfig @> array['search_path=""'] from pg_proc where oid = 'public.ar_normalize(text)'::regprocedure), 'normalizer is immutable, strict, invoker, with empty search_path');
 select ok(not has_schema_privilege('anon', 'command', 'usage') and not has_schema_privilege('authenticated', 'command', 'usage'), 'clients lack command schema usage');
 select ok(not has_schema_privilege('anon', 'private', 'usage') and not has_schema_privilege('authenticated', 'private', 'usage'), 'clients lack private schema usage');
-select ok(not has_schema_privilege('anon', 'authz', 'usage') and not has_schema_privilege('authenticated', 'authz', 'usage'), 'clients lack authz schema usage');
+select ok(not has_schema_privilege('anon', 'authz', 'usage')
+  and not has_schema_privilege('authenticated', 'authz', 'create')
+  and has_schema_privilege('authenticated', 'authz', 'usage') = coalesce(
+    has_function_privilege('authenticated', to_regprocedure('authz.auth_admin_can(text)'), 'execute'), false),
+  'authenticated authz usage is paired with the caller-scoped RLS helper when installed');
 select ok(has_schema_privilege('edge_command', 'command', 'usage') and not has_schema_privilege('edge_command', 'command', 'create'), 'edge role has only command schema usage');
 select ok(not has_schema_privilege('edge_command', 'private', 'usage') and not has_schema_privilege('edge_command', 'authz', 'usage'), 'edge role lacks private and authz usage');
 select ok((select not rolcanlogin and not rolinherit from pg_roles where rolname = 'edge_command'), 'edge role is NOLOGIN NOINHERIT');
