@@ -1,4 +1,4 @@
-import postgres from "npm:postgres@4.2.0";
+import postgres, { type TransactionSql } from "npm:postgres@4.2.0";
 import type { CallCommand, CommandContext } from "./command.ts";
 import { CommandError } from "./errors.ts";
 import { retryWithSameKey } from "./idempotency.ts";
@@ -77,6 +77,32 @@ function commandDatabaseError(error: unknown): unknown {
   return retryWithSameKey(error.code) ?? error;
 }
 
+export async function runCommandTransaction<T>(
+  sql: ReturnType<typeof connectCommandDatabase>,
+  context: CommandContext,
+  run: (tx: TransactionSql) => Promise<T>,
+  statementTimeoutMs = 5000,
+) {
+  try {
+    return await sql.begin(async (tx) => {
+      // Bind serialized JSON as text so the driver's JSON codec cannot encode it again.
+      const serialized = JSON.stringify(commandContext(context));
+      await tx`
+        select set_config('statement_timeout', ${
+        String(statementTimeoutMs)
+      }, true),
+          set_config('beauty.command_context',
+            (${serialized}::text::jsonb || jsonb_build_object('transaction_id', pg_current_xact_id()::text))::text,
+            true)
+      `;
+      return await run(tx);
+    });
+  } catch (error) {
+    // begin resolves after COMMIT and rejects after the connection rolls back.
+    throw commandDatabaseError(error);
+  }
+}
+
 export function createCommandCaller(
   sql: ReturnType<typeof connectCommandDatabase>,
 ): CallCommand {
@@ -87,26 +113,13 @@ export function createCommandCaller(
     ) {
       throw new CommandError("FORBIDDEN_SCOPE", "COMMAND_ROUTE_NOT_ALLOWED");
     }
-    try {
-      return await sql.begin(async (tx) => {
-        // Bind serialized JSON as text so the driver's JSON codec cannot encode it again.
-        const serialized = JSON.stringify(commandContext(context));
-        await tx`
-          select set_config('statement_timeout', '5000', true),
-            set_config('beauty.command_context',
-              (${serialized}::text::jsonb || jsonb_build_object('transaction_id', pg_current_xact_id()::text))::text,
-              true)
-        `;
-        const [row] = await tx<{ response: unknown }[]>`
-          select command.system_ping(${
-          JSON.stringify(request)
-        }::text::jsonb) as response
-        `;
-        return validateResponse(row?.response);
-      });
-    } catch (error) {
-      // begin resolves after COMMIT and rejects after the connection rolls back.
-      throw commandDatabaseError(error);
-    }
+    return await runCommandTransaction(sql, context, async (tx) => {
+      const [row] = await tx<{ response: unknown }[]>`
+        select command.system_ping(${
+        JSON.stringify(request)
+      }::text::jsonb) as response
+      `;
+      return validateResponse(row?.response);
+    });
   };
 }

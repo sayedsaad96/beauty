@@ -45,7 +45,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-39 | P0 | — | P0 missing |
 | AT-40 | P0 | — | P0 missing |
 | AT-41 | P0 | — | P0 missing |
-| AT-42 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql` | tagged |
+| AT-42 | P0 | pgTAP: `supabase/tests/database/auth/m1_06_otp_quotas.test.sql`<br>pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql`<br>Edge: `supabase/functions/auth-sms-hook/tests/postgres.test.ts` | tagged |
 | AT-43 | P0 | — | P0 missing |
 | AT-44 | P0 | — | P0 missing |
 | AT-45 | P1 | — | missing |

@@ -14,6 +14,7 @@ import type {
   CommandSuccess,
 } from "./envelope.ts";
 import { CommandError, type ErrorCode } from "./errors.ts";
+import { readJsonText } from "./http_body.ts";
 
 export type RequestBody = CommandRequest<Record<string, unknown>>;
 export type CommandResponse = CommandSuccess | CommandFailure;
@@ -41,40 +42,11 @@ export function validateResponse(value: unknown): CommandResponse {
   return value;
 }
 
-const MAX_JSON_BYTES = 64 * 1024;
-
 export async function readCommandJson(request: Request): Promise<unknown> {
-  const contentType = request.headers.get("content-type")?.split(";", 1)[0]
-    .trim().toLowerCase();
-  if (contentType !== "application/json" || !request.body) {
-    throw new CommandError("VALIDATION_ERROR", "INVALID_COMMAND_JSON");
-  }
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder("utf-8", { fatal: true });
-  let size = 0;
-  let body = "";
+  const body = await readJsonText(request);
   try {
-    for (
-      let chunk = await reader.read();
-      !chunk.done;
-      chunk = await reader.read()
-    ) {
-      size += chunk.value.byteLength;
-      if (size > MAX_JSON_BYTES) {
-        throw new CommandError(
-          "VALIDATION_ERROR",
-          "COMMAND_BODY_TOO_LARGE",
-          413,
-        );
-      }
-      body += decoder.decode(chunk.value, { stream: true });
-    }
-    return JSON.parse(body + decoder.decode());
-  } catch (error) {
-    await reader.cancel().catch(() => {});
-    if (error instanceof CommandError) throw error;
+    return JSON.parse(body.replace(/^\uFEFF/, ""));
+  } catch {
     throw new CommandError("VALIDATION_ERROR", "INVALID_COMMAND_JSON");
-  } finally {
-    reader.releaseLock();
   }
 }
