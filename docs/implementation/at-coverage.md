@@ -45,7 +45,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-39 | P0 | — | P0 missing |
 | AT-40 | P0 | — | P0 missing |
 | AT-41 | P0 | — | P0 missing |
-| AT-42 | P0 | — | P0 missing |
+| AT-42 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql` | tagged |
 | AT-43 | P0 | — | P0 missing |
 | AT-44 | P0 | — | P0 missing |
 | AT-45 | P1 | — | missing |
@@ -53,7 +53,7 @@ Source tags identify intended coverage only; they are not release evidence.
 | AT-47 | P1 | — | missing |
 | AT-48 | P1 | — | missing |
 | AT-49 | P0 | pgTAP: `supabase/tests/database/identity/m1_02_identity.test.sql` | tagged |
-| AT-50 | P0 | — | P0 missing |
+| AT-50 | P0 | pgTAP: `supabase/tests/database/core/m1_03_command_framework.test.sql` | tagged |
 | AT-51 | P0 | — | P0 missing |
 | AT-52 | P0 | — | P0 missing |
 | AT-53 | P0 | — | P0 missing |
