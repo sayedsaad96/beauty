@@ -13,6 +13,8 @@ class MemoryStore implements IdempotencyStore {
   @override
   Future<String?> read(String key) async => values[key];
   @override
+  Future<Map<String, String>> readAll() async => Map.of(values);
+  @override
   Future<void> write(String key, String value) async {
     values[key] = value;
   }
@@ -237,20 +239,85 @@ void main() {
     },
   );
 
-  test('explicit key without intent is recovered and cleared', () async {
+  test('explicit key is recovered and cleared', () async {
     final store = MemoryStore();
-    var attempt = 0;
+    final keys = <String>[];
     final client = CommandClient(
       scope: 'user',
       idempotencyStore: store,
       transport: (e) async {
-        if (attempt++ == 0) throw Exception();
+        keys.add(e.idempotencyKey);
+        if (keys.length == 1) throw Exception();
         return success(e.requestId);
       },
     );
-    await client.send('test.command', {}, idempotencyKey: 'explicit');
-    await client.send('test.command', {}, idempotencyKey: 'explicit');
+    await client.send(
+      'test.command',
+      {},
+      intentId: 'intent',
+      idempotencyKey: 'explicit',
+    );
+    await client.send(
+      'test.command',
+      {},
+      intentId: 'intent',
+      idempotencyKey: 'explicit',
+    );
+    expect(keys, ['explicit', 'explicit']);
     expect(store.values, isEmpty);
+  });
+
+  test(
+    'purge removes abandoned and legacy keys but keeps recent ones',
+    () async {
+      final store = MemoryStore();
+      var now = DateTime.utc(2026, 12, 1);
+      final client = CommandClient(
+        scope: 'user',
+        idempotencyStore: store,
+        now: () => now,
+        transport: (_) async => throw Exception(),
+      );
+      await client.send('test.command', {}, intentId: 'abandoned');
+      now = DateTime.utc(2026, 12, 9);
+      await client.send('test.command', {}, intentId: 'recent');
+      store.values['beauty.command.legacy'] = jsonEncode({'key': 'k'});
+      store.values['other.key'] = 'kept';
+
+      await client.purgeStale();
+
+      expect(store.values, hasLength(2));
+      expect(store.values['other.key'], 'kept');
+      final remaining = store.values.entries
+          .singleWhere((entry) => entry.key != 'other.key')
+          .value;
+      expect(jsonDecode(remaining)['created_at'], '2026-12-09T00:00:00.000Z');
+    },
+  );
+
+  test('purge keeps the key of an in-flight intent', () async {
+    final store = MemoryStore();
+    final response = Completer<Map<String, dynamic>>();
+    var now = DateTime.utc(2026, 12, 1);
+    late CommandEnvelope sent;
+    final client = CommandClient(
+      scope: 'user',
+      idempotencyStore: store,
+      now: () => now,
+      transport: (envelope) {
+        sent = envelope;
+        return response.future;
+      },
+    );
+    final pending = client.send('test.command', {}, intentId: 'intent');
+    await Future<void>.delayed(Duration.zero);
+    now = DateTime.utc(2026, 12, 30);
+
+    await client.purgeStale();
+
+    expect(store.values, hasLength(1));
+    response.complete(success(sent.requestId));
+    expect((await pending).isSuccess, isTrue);
   });
 
   test('malformed error preserves the key', () async {

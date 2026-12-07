@@ -18,6 +18,9 @@ class _Store implements IdempotencyStore {
   Future<String?> read(String key) async => values[key];
 
   @override
+  Future<Map<String, String>> readAll() async => Map.of(values);
+
+  @override
   Future<void> write(String key, String value) async {
     values[key] = value;
   }

@@ -35,14 +35,18 @@ class CommandClient {
     required this._scope,
     String Function()? newId,
     Future<void> Function(Duration)? delay,
+    DateTime Function()? now,
   }) : _newId = newId ?? const Uuid().v4,
-       _delay = delay ?? Future<void>.delayed;
+       _delay = delay ?? Future<void>.delayed,
+       _now = now ?? DateTime.now;
 
   final CommandTransport _transport;
   final IdempotencyStore _idempotencyStore;
   final String _scope;
   final String Function() _newId;
   final Future<void> Function(Duration) _delay;
+  final DateTime Function() _now;
+  static const _storagePrefix = 'beauty.command.';
   static const _retryDelays = [
     Duration(seconds: 1),
     Duration(seconds: 2),
@@ -51,17 +55,18 @@ class CommandClient {
   final _inFlight =
       <String, (String, Future<Result<CommandResponse, CommandError>>)>{};
 
-  /// Reuse an intent ID or explicit key to resume a command after interruption.
+  /// [intentId] identifies one user action. Send the same ID when the user
+  /// retries that action so an ambiguous earlier attempt reuses its key.
   Future<Result<CommandResponse, CommandError>> send(
     String command,
     Map<String, dynamic> payload, {
+    required String intentId,
     String? aggregateId,
     int? expectedVersion,
     String? idempotencyKey,
-    String? intentId,
   }) {
-    final intent = intentId ?? idempotencyKey ?? _newId();
-    final storageKey = 'beauty.command.${_hashJson([_scope, command, intent])}';
+    final storageKey =
+        '$_storagePrefix${_hashJson([_scope, command, intentId])}';
     final snapshot =
         jsonDecode(jsonEncode(_normalize(payload))) as Map<String, dynamic>;
     final fingerprint = _hashJson([snapshot, aggregateId, expectedVersion]);
@@ -95,6 +100,30 @@ class CommandClient {
     );
   }
 
+  /// Deletes pending keys of intents the user abandoned more than [maxAge] ago.
+  Future<void> purgeStale({Duration maxAge = const Duration(days: 7)}) async {
+    final Map<String, String> entries;
+    try {
+      entries = await _idempotencyStore.readAll();
+    } catch (_) {
+      return;
+    }
+    final cutoff = _now().toUtc().subtract(maxAge);
+    for (final MapEntry(:key, :value) in entries.entries) {
+      if (!key.startsWith(_storagePrefix) || _inFlight.containsKey(key)) {
+        continue;
+      }
+      DateTime? createdAt;
+      try {
+        final entry = jsonDecode(value) as Map<String, dynamic>;
+        createdAt = DateTime.tryParse(entry['created_at'] as String? ?? '');
+      } catch (_) {
+        createdAt = null;
+      }
+      if (createdAt == null || createdAt.isBefore(cutoff)) await _clear(key);
+    }
+  }
+
   Future<void> _clear(String storageKey) async {
     try {
       await _idempotencyStore.delete(storageKey);
@@ -125,7 +154,11 @@ class CommandClient {
       key = idempotencyKey ?? _newId();
       await _idempotencyStore.write(
         storageKey,
-        jsonEncode({'key': key, 'fingerprint': fingerprint}),
+        jsonEncode({
+          'key': key,
+          'fingerprint': fingerprint,
+          'created_at': _now().toUtc().toIso8601String(),
+        }),
       );
     }
     for (var attempt = 0; ; attempt++) {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:beauty/core/command/command_client.dart';
 import 'package:beauty/core/command/command_envelope.dart';
 import 'package:beauty/core/command/idempotency_store.dart';
@@ -25,11 +27,13 @@ final commandIdempotencyStoreProvider = Provider<IdempotencyStore>(
 final commandClientProvider = Provider<CommandClient>((ref) {
   final client = ref.watch(supabaseClientProvider);
   final actorId = ref.watch(_commandActorProvider);
-  return CommandClient(
+  final commandClient = CommandClient(
     scope: actorId ?? 'guest',
     idempotencyStore: ref.watch(commandIdempotencyStoreProvider),
     transport: (envelope) => _invokeCommand(client, actorId, envelope),
   );
+  unawaited(commandClient.purgeStale());
+  return commandClient;
 });
 
 Future<Map<String, dynamic>> _invokeCommand(
@@ -86,6 +90,9 @@ final class _SecureIdempotencyStore implements IdempotencyStore {
 
   @override
   Future<String?> read(String key) => _storage.read(key: key);
+
+  @override
+  Future<Map<String, String>> readAll() => _storage.readAll();
 
   @override
   Future<void> write(String key, String value) =>
