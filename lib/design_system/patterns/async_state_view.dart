@@ -5,6 +5,7 @@ import 'package:beauty/design_system/tokens/motion.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/l10n/app_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AsyncViewStatus {
@@ -55,7 +56,7 @@ class AsyncStateView<T> extends StatelessWidget {
       ),
       AsyncViewStatus.notFound => _StatePanel(
         title: l10n.designNotFound,
-        artwork: const Icon(Icons.search_off_rounded),
+        artwork: const Icon(LucideIcons.searchX),
       ),
     };
   }
@@ -188,7 +189,7 @@ class ErrorState extends StatelessWidget {
     return _StatePanel(
       title: l10n.designError,
       message: message,
-      artwork: const Icon(Icons.error_outline_rounded),
+      artwork: const Icon(LucideIcons.circleAlert),
       action: onRetry == null
           ? null
           : AppButton(label: l10n.designRetry, onPressed: onRetry),
@@ -216,7 +217,7 @@ class OfflineBanner extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             ExcludeSemantics(
-              child: Icon(Icons.wifi_off_rounded, color: colors.warning),
+              child: Icon(LucideIcons.wifiOff, color: colors.warning),
             ),
             Text(l10n.designOffline, style: TextStyle(color: colors.warning)),
             if (onReconnect != null)
@@ -240,7 +241,7 @@ class AuthExpiredView extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return _StatePanel(
       title: l10n.designAuthExpired,
-      artwork: const Icon(Icons.lock_outline_rounded),
+      artwork: const Icon(LucideIcons.lock),
       action: onSignIn == null
           ? null
           : AppButton(label: l10n.designSignIn, onPressed: onSignIn),
@@ -264,7 +265,7 @@ class RestrictedView extends StatelessWidget {
         RestrictedVariant.notAllowed => l10n.designNotAllowed,
         RestrictedVariant.signIn => l10n.designSignInRequired,
       },
-      artwork: const Icon(Icons.shield_outlined),
+      artwork: const Icon(LucideIcons.shieldAlert),
       action: variant == RestrictedVariant.signIn && onSignIn != null
           ? AppButton(label: l10n.designSignIn, onPressed: onSignIn)
           : null,

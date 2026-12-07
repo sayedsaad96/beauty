@@ -23,6 +23,7 @@ Future<void> _loadFonts() async {
       'IBMPlexSansArabic-Bold.ttf',
     ],
     'Amiri': ['Amiri-Regular.ttf', 'Amiri-Bold.ttf'],
+    'CormorantGaramond': ['CormorantGaramond-SemiBold.ttf'],
   };
   for (final entry in fonts.entries) {
     final loader = FontLoader(entry.key);
@@ -34,6 +35,11 @@ Future<void> _loadFonts() async {
   final icons = FontLoader('MaterialIcons')
     ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
   await icons.load();
+  final lucide = FontLoader('packages/lucide_icons_flutter/Lucide')
+    ..addFont(
+      rootBundle.load('packages/lucide_icons_flutter/assets/lucide.ttf'),
+    );
+  await lucide.load();
 }
 
 Future<void> _render(

@@ -3,6 +3,7 @@ import 'package:beauty/design_system/components/form_fields.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppBottomSheet extends StatelessWidget {
@@ -187,7 +188,7 @@ class Lightbox extends StatelessWidget {
             data: IconThemeData(color: BeautyTokens.of(context).onPrimary),
             child: AppIconButton(
               semanticLabel: closeLabel,
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(LucideIcons.x),
               onPressed: () => Navigator.pop(context),
             ),
           ),

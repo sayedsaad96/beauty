@@ -6,6 +6,7 @@ import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/elevation.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
@@ -41,7 +42,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
           ? null
           : AppIconButton(
               semanticLabel: backLabel!,
-              icon: const Icon(Icons.arrow_back_rounded),
+              icon: const Icon(LucideIcons.arrowLeftDir),
               onPressed: onBack ?? () => Navigator.maybePop(context),
             ),
     );

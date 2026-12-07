@@ -3,6 +3,7 @@ import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/l10n/app_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum TrustBadgeVariant {
@@ -24,22 +25,22 @@ class TrustBadge extends StatelessWidget {
       TrustBadgeVariant.phoneVerified => (
         l10n.designTrustPhone,
         l10n.designTrustPhoneBody,
-        Icons.phone_iphone_rounded,
+        LucideIcons.circleCheck,
       ),
       TrustBadgeVariant.photoVerified => (
         l10n.designTrustPhoto,
         l10n.designTrustPhotoBody,
-        Icons.verified_user_outlined,
+        LucideIcons.shieldCheck,
       ),
       TrustBadgeVariant.photoPending => (
         l10n.designTrustPending,
         l10n.designTrustPendingBody,
-        Icons.schedule_rounded,
+        LucideIcons.clock,
       ),
       TrustBadgeVariant.professionalAccess => (
         l10n.designTrustProfessional,
         l10n.designTrustProfessionalBody,
-        Icons.workspace_premium_outlined,
+        LucideIcons.sparkles,
       ),
     };
     final pending = variant == TrustBadgeVariant.photoPending;

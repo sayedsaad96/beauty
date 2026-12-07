@@ -3,6 +3,7 @@ import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/elevation.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppCard extends StatelessWidget {
@@ -157,11 +158,7 @@ class ConversionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppCard(
     onPressed: onPressed,
-    child: _CardCopy(
-      title: title,
-      subtitle: service,
-      icon: Icons.link_outlined,
-    ),
+    child: _CardCopy(title: title, subtitle: service, icon: LucideIcons.link),
   );
 }
 

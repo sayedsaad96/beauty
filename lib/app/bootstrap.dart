@@ -3,6 +3,7 @@ import 'package:beauty/core/env/env.dart';
 import 'package:beauty/core/supabase/secure_session_storage.dart';
 import 'package:beauty/core/time/cairo_time.dart';
 import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> bootstrap({
@@ -10,6 +11,7 @@ Future<void> bootstrap({
   Map<String, WidgetBuilder> devRoutes = const {},
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
+  LucideIcons.forceCompileTimeTreeShaking();
   final env = Env.fromEnvironment(expectedFlavor: flavor);
   await initializeTimeFormatting();
   await Supabase.initialize(

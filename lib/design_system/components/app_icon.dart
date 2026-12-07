@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AppIconName {
@@ -25,19 +26,19 @@ class AppIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = switch (name) {
-      AppIconName.back => Icons.arrow_back_rounded,
-      AppIconName.forward => Icons.arrow_forward_rounded,
-      AppIconName.chevron => Icons.chevron_right_rounded,
-      AppIconName.close => Icons.close_rounded,
-      AppIconName.home => Icons.home_outlined,
-      AppIconName.search => Icons.search_rounded,
-      AppIconName.calendar => Icons.calendar_month_outlined,
-      AppIconName.person => Icons.person_outline_rounded,
-      AppIconName.check => Icons.check_rounded,
-      AppIconName.heart => Icons.favorite_border_rounded,
-      AppIconName.bell => Icons.notifications_none_rounded,
-      AppIconName.info => Icons.info_outline_rounded,
-      AppIconName.warning => Icons.warning_amber_rounded,
+      AppIconName.back => LucideIcons.arrowLeftDir,
+      AppIconName.forward => LucideIcons.arrowRightDir,
+      AppIconName.chevron => LucideIcons.chevronRightDir,
+      AppIconName.close => LucideIcons.x,
+      AppIconName.home => LucideIcons.house,
+      AppIconName.search => LucideIcons.search,
+      AppIconName.calendar => LucideIcons.calendar,
+      AppIconName.person => LucideIcons.user,
+      AppIconName.check => LucideIcons.check,
+      AppIconName.heart => LucideIcons.heart,
+      AppIconName.bell => LucideIcons.bell,
+      AppIconName.info => LucideIcons.info,
+      AppIconName.warning => LucideIcons.triangleAlert,
     };
     return Icon(icon, size: size, semanticLabel: semanticLabel);
   }

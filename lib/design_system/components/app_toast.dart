@@ -4,6 +4,7 @@ import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:flutter/semantics.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AppToastTone { success, warning, danger, neutral }
@@ -48,22 +49,22 @@ class AppToast extends StatelessWidget {
       AppToastTone.success => (
         colors.successContainer,
         colors.success,
-        Icons.check_circle_outline_rounded,
+        LucideIcons.circleCheck,
       ),
       AppToastTone.warning => (
         colors.warningContainer,
         colors.warning,
-        Icons.warning_amber_rounded,
+        LucideIcons.triangleAlert,
       ),
       AppToastTone.danger => (
         colors.dangerContainer,
         colors.danger,
-        Icons.error_outline_rounded,
+        LucideIcons.circleAlert,
       ),
       AppToastTone.neutral => (
         colors.plumDeep,
         colors.onPrimary,
-        Icons.info_outline_rounded,
+        LucideIcons.info,
       ),
     };
     return DecoratedBox(

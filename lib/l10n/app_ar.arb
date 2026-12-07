@@ -1,6 +1,10 @@
 {
   "@@locale": "ar",
   "appTitle": "بيوتي",
+  "wordmark": "BEAUTY STUDIO",
+  "@wordmark": {
+    "description": "Temporary Latin wordmark from the Figma prototype; decorative and never read aloud."
+  },
   "designStatusUnknown": "الحالة غير معروفة",
   "designCastingFilled": "اكتمل العدد",
   "designTrustPhone": "الهاتف مؤكد",

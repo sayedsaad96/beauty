@@ -15,6 +15,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'بيوتي';
 
   @override
+  String get wordmark => 'BEAUTY STUDIO';
+
+  @override
   String get designStatusUnknown => 'الحالة غير معروفة';
 
   @override

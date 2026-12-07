@@ -102,6 +102,12 @@ abstract class AppLocalizations {
   /// **'بيوتي'**
   String get appTitle;
 
+  /// Temporary Latin wordmark from the Figma prototype; decorative and never read aloud.
+  ///
+  /// In ar, this message translates to:
+  /// **'BEAUTY STUDIO'**
+  String get wordmark;
+
   /// No description provided for @designStatusUnknown.
   ///
   /// In ar, this message translates to:

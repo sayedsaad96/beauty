@@ -17,6 +17,7 @@ import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/l10n/app_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum CatalogSection {
@@ -276,7 +277,7 @@ class _CatalogSectionViewState extends State<CatalogSectionView> {
     StatTile(label: l10n.designBookings, value: '٢٤'),
     QuickActionTile(
       label: l10n.designDemoConfirm,
-      icon: Icons.calendar_month_outlined,
+      icon: LucideIcons.calendar,
       onPressed: _showDetails,
     ),
   ];
@@ -301,23 +302,20 @@ class _CatalogSectionViewState extends State<CatalogSectionView> {
           onBack: () => AppToast.show(context, l10n.designBack),
         ),
         items: [
-          AppNavigationItem(label: l10n.designHome, icon: Icons.home_outlined),
+          AppNavigationItem(label: l10n.designHome, icon: LucideIcons.house),
           AppNavigationItem(
             label: l10n.designExplore,
-            icon: Icons.search_rounded,
+            icon: LucideIcons.search,
           ),
           AppNavigationItem(
             label: l10n.designBookings,
-            icon: Icons.calendar_month_outlined,
+            icon: LucideIcons.calendar,
           ),
           AppNavigationItem(
             label: l10n.designSaved,
-            icon: Icons.favorite_border_rounded,
+            icon: LucideIcons.bookmark,
           ),
-          AppNavigationItem(
-            label: l10n.designProfile,
-            icon: Icons.person_outline_rounded,
-          ),
+          AppNavigationItem(label: l10n.designProfile, icon: LucideIcons.user),
         ],
         selectedIndex: _destination,
         onChanged: (value) => setState(() => _destination = value),
@@ -406,7 +404,9 @@ class _CatalogSectionViewState extends State<CatalogSectionView> {
   ];
 
   List<Widget> _details() => [
+    const Wordmark(size: WordmarkSize.sm),
     const Wordmark(),
+    const Wordmark(size: WordmarkSize.lg, foil: true),
     const Sparkle(),
     const HairlineGold(),
     const Ornament(),

@@ -1,20 +1,51 @@
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/design_system/tokens/typography.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+enum WordmarkSize {
+  sm(BeautyTypography.wordmarkSm),
+  md(BeautyTypography.wordmarkMd),
+  lg(BeautyTypography.wordmarkLg);
+
+  const WordmarkSize(this.fontSize);
+  final double fontSize;
+}
+
 class Wordmark extends StatelessWidget {
-  const Wordmark({this.inverse = false, super.key});
+  const Wordmark({
+    this.size = WordmarkSize.md,
+    this.foil = false,
+    this.inverse = false,
+    super.key,
+  });
+  final WordmarkSize size;
+  final bool foil;
   final bool inverse;
   @override
   Widget build(BuildContext context) {
     final colors = BeautyTokens.of(context);
+    final text = Text(
+      AppLocalizations.of(context)!.wordmark,
+      textDirection: TextDirection.ltr,
+      softWrap: false,
+      style: BeautyTypography.wordmark(
+        size.fontSize,
+        color: foil || inverse ? colors.onPrimary : colors.primary,
+      ),
+    );
     return ExcludeSemantics(
-      child: Text(
-        AppLocalizations.of(context)!.appTitle,
-        style: Theme.of(context).textTheme.headlineSmall
-            ?.copyWith(color: inverse ? colors.champagne : colors.primary),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: foil
+            ? ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: colors.foil.createShader,
+                child: text,
+              )
+            : text,
       ),
     );
   }

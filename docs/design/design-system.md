@@ -88,10 +88,10 @@ No letter-spacing on Arabic text. Text must remain usable at 200% system font sc
 | `StickyActionBar` (price + CTA, gesture insets) | — | ClientScreens `:1117` |
 | `StepperBars` (n steps) | — | ClientScreens `:2084` |
 | `BranchSelector` (shared) | — | ClientScreens `:979` |
-| `Wordmark` (temporary name from l10n), `Sparkle`, `HairlineGold`, `Ornament`, `ArchImage` | decorative = excluded from semantics | `:58-121` |
+| `Wordmark` (temporary Latin name from the l10n key `wordmark`; sizes sm/md/lg; optional foil), `Sparkle`, `HairlineGold`, `Ornament`, `ArchImage` | decorative = excluded from semantics | `:58-121` |
 | `AppToast` | success / warning / danger / neutral; announced to TalkBack | `App.tsx:432` |
 | `MoneyText`, `DateTimeText` (branch timezone), `PhoneText` (masked variants) | — | ADR-27, ADR-32 |
-| `AppIcon(name, semanticLabel)` over the chosen Lucide-style set; `matchTextDirection` for arrows/chevrons | — | §6 extraction |
+| `AppIcon(name, semanticLabel)` over Lucide (`lucide_icons_flutter`, regular weight, as in the prototype); `*Dir` variants with `matchTextDirection` for arrows/chevrons | — | §6 extraction |
 
 ## 6. Admin (web) mapping
 
