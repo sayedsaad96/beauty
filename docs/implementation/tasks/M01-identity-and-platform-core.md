@@ -118,6 +118,7 @@ Goal: secure sign-in (Phone OTP for app, email + TOTP for admin), the Edge→SQL
 ### M1-10 — Flutter authentication & onboarding entry
 - **Depends on:** M1-07, M1-08, M1-09 · **Requirements:** §4.1, PD-05, NFR-04, NFR-07, NFR-15 · **AT:** AT-01 (guest browse precondition), AT-42 · **UI reference:** AU-01 Splash, AU-02 Welcome, AU-04 Phone, AU-05 OTP, AU-06 Client profile; NS-01
 - **Files:** `lib/features/auth/**`, `lib/features/onboarding/**`, `lib/features/legal/**`, tests `test/features/auth/**`, `integration_test/auth/otp_sign_in_test.dart`
+- **Prerequisite (hosted, before step 2):** on the hosted development project enable the Phone provider and register synthetic Supabase test phone numbers with fixed codes. The Send SMS hook stays disabled and `LogOnly` refuses hosted requests until OD-03 is resolved (M1-06, `runbooks/otp-provider.md`). Record the test numbers only in the private ops record, never in the repo.
 - **Steps:**
   1. Splash (arch motif, foil wordmark, reduced-motion aware) → Welcome: "browse as guest" (default) / "sign in or create account".
   2. Phone screen (`PhoneField`, +20) → OTP screen (6 digits per Supabase; resend timer; errors: invalid number, send failed, wrong code, expired, too many attempts/lockout from `RATE_LIMITED`).
@@ -126,7 +127,7 @@ Goal: secure sign-in (Phone OTP for app, email + TOTP for admin), the Edge→SQL
   5. Existing users skip onboarding; sign out in account menu.
   6. Do not show role cards with "demo" bypass (prototype tooling).
 - **Acceptance criteria:** guest can reach Home without account; test OTP number signs in on emulator; consents recorded with document versions.
-- **Tests:** widget tests per state (each OTP error); integration test against local stack with test OTP.
+- **Tests:** widget tests per state (each OTP error); integration test against the isolated hosted test target (ADR-29) with a test OTP number.
 - **DoD:** no PII printed in debug logs.
 
 ### M1-11 — Router, role-aware shells and membership-based role switcher

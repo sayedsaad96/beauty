@@ -47,7 +47,8 @@ Goal: a Makeup Artist or Beauty Center can create, configure and publish a brand
   1. Tables `media_assets`, `portfolio_items`, `portfolio_service_links` (trigger: branch_service must belong to the same brand), `rights_evidence`.
   2. Buckets per security model §5: `public-portfolio`, `public-platform` (public), `private-media`, `model-media` (private); size limit from config; allowed MIME `image/jpeg, image/webp` (video none).
   3. Storage policies: no direct client writes to public buckets; private buckets writable only via signed upload URLs (Edge) — deny direct `insert` from `authenticated` except to the path the signed URL authorizes.
-  4. `v_public_portfolio` over a transactionally maintained publishable-only projection (remove on unpublish or rights withdrawal): PUBLISHED items of PUBLISHED brands with `public_path`, linked services (id, name, branch ids) and a computed `bookable_now` flag (any linked branch_service active in an active branch).
+  4. `profiles.avatar_media_id` (directly writable since M1-02): add a foreign key to `media_assets` and a trigger that accepts only an asset owned by the same user and usable as an avatar; pgTAP deny test for another user's asset.
+  5. `v_public_portfolio` over a transactionally maintained publishable-only projection (remove on unpublish or rights withdrawal): PUBLISHED items of PUBLISHED brands with `public_path`, linked services (id, name, branch ids) and a computed `bookable_now` flag (any linked branch_service active in an active branch).
 - **Acceptance criteria:** anon cannot list private buckets; public view hides HIDDEN/REMOVED items.
 - **Tests:** pgTAP for views/RLS; storage policy tests using `storage.objects` as anon/other user.
 - **DoD:** no selfie-related bucket exists.
