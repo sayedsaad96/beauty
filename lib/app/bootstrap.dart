@@ -1,5 +1,6 @@
 import 'package:beauty/app/app.dart';
 import 'package:beauty/core/env/env.dart';
+import 'package:beauty/core/supabase/secure_session_storage.dart';
 import 'package:beauty/core/time/cairo_time.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -14,6 +15,9 @@ Future<void> bootstrap({
   await Supabase.initialize(
     url: env.supabaseUrl,
     publishableKey: env.supabasePublishableKey,
+    authOptions: FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage.forUrl(env.supabaseUrl),
+    ),
   );
   runApp(App(env: env, devRoutes: devRoutes));
 }
