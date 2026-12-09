@@ -1,4 +1,5 @@
 import 'package:beauty/app/app.dart';
+import 'package:beauty/app/router/routes.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/core/supabase/secure_session_storage.dart';
 import 'package:beauty/core/time/cairo_time.dart';
@@ -21,5 +22,12 @@ Future<void> bootstrap({
       localStorage: SecureSessionStorage.forUrl(env.supabaseUrl),
     ),
   );
-  runApp(App(env: env, devRoutes: devRoutes));
+  final hasSession = Supabase.instance.client.auth.currentSession != null;
+  runApp(
+    App(
+      env: env,
+      devRoutes: devRoutes,
+      initialLocation: hasSession ? AppRoutes.clientHome : AppRoutes.splash,
+    ),
+  );
 }

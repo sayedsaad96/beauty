@@ -1,0 +1,546 @@
+import 'package:beauty/app/router/guards.dart';
+import 'package:beauty/app/router/shells/business_shell.dart';
+import 'package:beauty/app/router/shells/client_shell.dart';
+import 'package:beauty/app/router/shells/model_shell.dart';
+import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
+import 'package:beauty/core/env/env.dart';
+import 'package:beauty/features/account/presentation/account_hub_screen.dart';
+import 'package:beauty/features/auth/domain/auth_models.dart';
+import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
+import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
+import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
+import 'package:beauty/features/onboarding/presentation/welcome_screen.dart';
+import 'package:beauty/features/role_switch/domain/capabilities.dart';
+import 'package:beauty/features/role_switch/presentation/capabilities_provider.dart';
+import 'package:beauty/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+abstract final class AppRoutes {
+  static const splash = '/splash';
+  static const welcome = '/welcome';
+  static const authPhone = '/auth/phone';
+  static const onboardingProfile = '/onboarding/profile';
+  static const onboardingBrand = '/onboarding/brand';
+  static const onboardingModel = '/onboarding/model';
+  static const restricted = '/restricted';
+  static const designSystem = '/design-system';
+
+  // Client / Guest shell
+  static const clientHome = '/home';
+  static const clientExplore = '/explore';
+  static const clientBookings = '/bookings';
+  static const clientSaves = '/saves';
+  static const clientAccount = '/account';
+
+  // Makeup Artist shell
+  static const muaHome = '/mua/home';
+  static const muaCalendar = '/mua/calendar';
+  static const muaPortfolio = '/mua/portfolio';
+  static const muaCollabs = '/mua/collabs';
+  static const muaMore = '/mua/more';
+
+  // Beauty Center shell
+  static const centerHome = '/center/home';
+  static const centerCalendar = '/center/calendar';
+  static const centerBranches = '/center/branches';
+  static const centerCollabs = '/center/collabs';
+  static const centerMore = '/center/more';
+
+  // Model shell
+  static const modelOpportunities = '/model/opportunities';
+  static const modelApplications = '/model/applications';
+  static const modelPortfolio = '/model/portfolio';
+  static const modelCollabs = '/model/collabs';
+  static const modelProfile = '/model/profile';
+
+  static String homeForExperience(AppExperience experience) =>
+      switch (experience) {
+        AppExperience.guest || AppExperience.client => clientHome,
+        AppExperience.makeupArtist => muaHome,
+        AppExperience.beautyCenter => centerHome,
+        AppExperience.model => modelOpportunities,
+      };
+}
+
+String _restrictedLocation(RouteGuardOutcome outcome, String returnTo) => Uri(
+  path: AppRoutes.restricted,
+  queryParameters: {'reason': outcome.name, 'returnTo': returnTo},
+).toString();
+
+RouteGuardOutcome _parseReason(String? name) {
+  for (final value in RouteGuardOutcome.values) {
+    if (value.name == name) return value;
+  }
+  return RouteGuardOutcome.restrictedNotAllowed;
+}
+
+GoRouter createAppRouter({
+  required Env env,
+  required WidgetRef ref,
+  Map<String, WidgetBuilder> devRoutes = const {},
+  String initialLocation = AppRoutes.clientHome,
+  VoidCallback? onSystemExit,
+}) {
+  final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+  final clientBranchKeys = List.generate(
+    5,
+    (i) => GlobalKey<NavigatorState>(debugLabel: 'client-tab-$i'),
+  );
+  final muaBranchKeys = List.generate(
+    5,
+    (i) => GlobalKey<NavigatorState>(debugLabel: 'mua-tab-$i'),
+  );
+  final centerBranchKeys = List.generate(
+    5,
+    (i) => GlobalKey<NavigatorState>(debugLabel: 'center-tab-$i'),
+  );
+  final modelBranchKeys = List.generate(
+    5,
+    (i) => GlobalKey<NavigatorState>(debugLabel: 'model-tab-$i'),
+  );
+
+  final allowDevCatalog =
+      env.flavor == 'dev' && devRoutes.containsKey(AppRoutes.designSystem);
+
+  Widget buildAccountHub(BuildContext context) => AccountHubScreen(
+    onSignIn: () => context.push(
+      Uri(
+        path: AppRoutes.authPhone,
+        queryParameters: {'returnTo': GoRouterState.of(context).uri.toString()},
+      ).toString(),
+    ),
+    onExperienceSelected: (selection) =>
+        context.go(AppRoutes.homeForExperience(selection.experience)),
+    onAddBrand: () => context.push(AppRoutes.onboardingBrand),
+    onAddModel: () => context.push(AppRoutes.onboardingModel),
+    onSignedOut: () => context.go(AppRoutes.clientHome),
+    onOpenDevCatalog: allowDevCatalog
+        ? () => context.push(AppRoutes.designSystem)
+        : null,
+  );
+
+  return GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: initialLocation,
+    redirect: (context, state) {
+      final location = state.uri.toString();
+      if (state.uri.path == AppRoutes.restricted) return null;
+      final capabilities =
+          ref.read(userCapabilitiesProvider).asData?.value ??
+          UserCapabilities.guest;
+      final decision = evaluateRouteGuard(location, capabilities);
+      if (decision != RouteGuardOutcome.allow) {
+        return _restrictedLocation(decision, location);
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) =>
+            SplashScreen(onContinue: () => context.go(AppRoutes.welcome)),
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => WelcomeScreen(
+          onBrowseAsGuest: () => context.go(AppRoutes.clientHome),
+          onSignIn: () => context.push(AppRoutes.authPhone),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.authPhone,
+        builder: (context, state) {
+          final returnTo = state.uri.queryParameters['returnTo'];
+          return PhoneAuthScreen(
+            returnTo: returnTo,
+            onBack: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.clientHome);
+              }
+            },
+            onExistingUserSignedIn: (target) {
+              ref.invalidate(userCapabilitiesProvider);
+              context.go(target ?? AppRoutes.clientHome);
+            },
+            onNeedsOnboarding: (status, target) {
+              final uri = Uri(
+                path: AppRoutes.onboardingProfile,
+                queryParameters: {'returnTo': ?target},
+              );
+              context.go(uri.toString(), extra: status);
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingProfile,
+        builder: (context, state) {
+          final status = state.extra is AccountOnboardingStatus
+              ? state.extra as AccountOnboardingStatus
+              : null;
+          final returnTo = state.uri.queryParameters['returnTo'];
+          return ClientProfileOnboardingScreen(
+            initialStatus: status,
+            returnTo: returnTo,
+            onCompleted: (target) {
+              ref.invalidate(userCapabilitiesProvider);
+              context.go(target ?? AppRoutes.clientHome);
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingBrand,
+        builder: (context, state) {
+          final l10n = AppLocalizations.of(context)!;
+          return TabPlaceholderScreen(
+            title: l10n.onboardingBrandPlaceholderTitle,
+            backLabel: l10n.designBack,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.clientHome),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingModel,
+        builder: (context, state) {
+          final l10n = AppLocalizations.of(context)!;
+          return TabPlaceholderScreen(
+            title: l10n.onboardingModelPlaceholderTitle,
+            backLabel: l10n.designBack,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.clientHome),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.restricted,
+        builder: (context, state) {
+          final outcome = _parseReason(state.uri.queryParameters['reason']);
+          final returnTo = state.uri.queryParameters['returnTo'];
+          return RestrictedRouteScreen(
+            outcome: outcome,
+            onBackHome: () => context.go(AppRoutes.clientHome),
+            onSignIn: () => context.go(
+              Uri(
+                path: AppRoutes.authPhone,
+                queryParameters: {'returnTo': ?returnTo},
+              ).toString(),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/models/:id',
+        builder: (context, state) => TabPlaceholderScreen(
+          title: AppLocalizations.of(context)!.roleExperienceModel,
+          backLabel: AppLocalizations.of(context)!.designBack,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: '/castings/:id',
+        builder: (context, state) => TabPlaceholderScreen(
+          title: AppLocalizations.of(context)!.navModelOpportunities,
+          backLabel: AppLocalizations.of(context)!.designBack,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: '/collabs/:id',
+        builder: (context, state) => TabPlaceholderScreen(
+          title: AppLocalizations.of(context)!.navBusinessCollabs,
+          backLabel: AppLocalizations.of(context)!.designBack,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      if (allowDevCatalog)
+        GoRoute(
+          path: AppRoutes.designSystem,
+          builder: (context, state) =>
+              devRoutes[AppRoutes.designSystem]!(context),
+        ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => ClientShell(
+          navigationShell: navigationShell,
+          branchNavigatorKeys: clientBranchKeys,
+          onSystemExit: onSystemExit,
+        ),
+        branches: [
+          StatefulShellBranch(
+            navigatorKey: clientBranchKeys[0],
+            routes: [
+              GoRoute(
+                path: AppRoutes.clientHome,
+                builder: (context, state) {
+                  final l10n = AppLocalizations.of(context)!;
+                  return TabPlaceholderScreen(
+                    title: l10n.appTitle,
+                    primaryActionLabel: allowDevCatalog
+                        ? l10n.designCatalog
+                        : null,
+                    onPrimaryAction: allowDevCatalog
+                        ? () => context.push(AppRoutes.designSystem)
+                        : null,
+                  );
+                },
+                routes: [
+                  GoRoute(
+                    path: 'detail/:id',
+                    builder: (context, state) => TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.designDetails,
+                      backLabel: AppLocalizations.of(context)!.designBack,
+                      onBack: () => context.pop(),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: clientBranchKeys[1],
+            routes: [
+              GoRoute(
+                path: AppRoutes.clientExplore,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navClientExplore,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: clientBranchKeys[2],
+            routes: [
+              GoRoute(
+                path: AppRoutes.clientBookings,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navClientBookings,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: clientBranchKeys[3],
+            routes: [
+              GoRoute(
+                path: AppRoutes.clientSaves,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navClientSaves,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: clientBranchKeys[4],
+            routes: [
+              GoRoute(
+                path: AppRoutes.clientAccount,
+                builder: (context, state) => buildAccountHub(context),
+              ),
+            ],
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => BusinessShell(
+          isBeautyCenter: false,
+          navigationShell: navigationShell,
+          branchNavigatorKeys: muaBranchKeys,
+          onSystemExit: onSystemExit,
+        ),
+        branches: [
+          StatefulShellBranch(
+            navigatorKey: muaBranchKeys[0],
+            routes: [
+              GoRoute(
+                path: AppRoutes.muaHome,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessOverview,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: muaBranchKeys[1],
+            routes: [
+              GoRoute(
+                path: AppRoutes.muaCalendar,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessCalendar,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: muaBranchKeys[2],
+            routes: [
+              GoRoute(
+                path: AppRoutes.muaPortfolio,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessPortfolio,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: muaBranchKeys[3],
+            routes: [
+              GoRoute(
+                path: AppRoutes.muaCollabs,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessCollabs,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: muaBranchKeys[4],
+            routes: [
+              GoRoute(
+                path: AppRoutes.muaMore,
+                builder: (context, state) => buildAccountHub(context),
+              ),
+            ],
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => BusinessShell(
+          isBeautyCenter: true,
+          navigationShell: navigationShell,
+          branchNavigatorKeys: centerBranchKeys,
+          onSystemExit: onSystemExit,
+        ),
+        branches: [
+          StatefulShellBranch(
+            navigatorKey: centerBranchKeys[0],
+            routes: [
+              GoRoute(
+                path: AppRoutes.centerHome,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessOverview,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: centerBranchKeys[1],
+            routes: [
+              GoRoute(
+                path: AppRoutes.centerCalendar,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessCalendar,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: centerBranchKeys[2],
+            routes: [
+              GoRoute(
+                path: AppRoutes.centerBranches,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessBranches,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: centerBranchKeys[3],
+            routes: [
+              GoRoute(
+                path: AppRoutes.centerCollabs,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navBusinessCollabs,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: centerBranchKeys[4],
+            routes: [
+              GoRoute(
+                path: AppRoutes.centerMore,
+                builder: (context, state) => buildAccountHub(context),
+              ),
+            ],
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => ModelShell(
+          navigationShell: navigationShell,
+          branchNavigatorKeys: modelBranchKeys,
+          onSystemExit: onSystemExit,
+        ),
+        branches: [
+          StatefulShellBranch(
+            navigatorKey: modelBranchKeys[0],
+            routes: [
+              GoRoute(
+                path: AppRoutes.modelOpportunities,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navModelOpportunities,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: modelBranchKeys[1],
+            routes: [
+              GoRoute(
+                path: AppRoutes.modelApplications,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navModelApplications,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: modelBranchKeys[2],
+            routes: [
+              GoRoute(
+                path: AppRoutes.modelPortfolio,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navModelPortfolio,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: modelBranchKeys[3],
+            routes: [
+              GoRoute(
+                path: AppRoutes.modelCollabs,
+                builder: (context, state) => TabPlaceholderScreen(
+                  title: AppLocalizations.of(context)!.navModelCollabs,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: modelBranchKeys[4],
+            routes: [
+              GoRoute(
+                path: AppRoutes.modelProfile,
+                builder: (context, state) => buildAccountHub(context),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}
