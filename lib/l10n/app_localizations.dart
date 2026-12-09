@@ -2633,6 +2633,282 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التسجيل كموديل'**
   String get onboardingModelPlaceholderTitle;
+
+  /// No description provided for @accountEditProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملف الشخصي'**
+  String get accountEditProfileTitle;
+
+  /// No description provided for @accountEditProfileSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّثي اسمكِ الظاهر في الحجوزات والتعاملات.'**
+  String get accountEditProfileSubtitle;
+
+  /// No description provided for @accountEditProfileSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث الاسم بنجاح.'**
+  String get accountEditProfileSaved;
+
+  /// No description provided for @accountEditProfileConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعديل الملف من جلسة أخرى. أعيدي التحميل وحاولي مجددًا.'**
+  String get accountEditProfileConflict;
+
+  /// No description provided for @accountPhoneChangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير رقم الهاتف'**
+  String get accountPhoneChangeTitle;
+
+  /// No description provided for @accountPhoneChangeCurrentLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم الحالي'**
+  String get accountPhoneChangeCurrentLabel;
+
+  /// No description provided for @accountPhoneChangeIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسل رمز تحقق من ٦ أرقام إلى رقمكِ الجديد لتأكيد ملكيته قبل استبدال الرقم الحالي.'**
+  String get accountPhoneChangeIntro;
+
+  /// No description provided for @accountPhoneChangeNewFieldLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل الجديد'**
+  String get accountPhoneChangeNewFieldLabel;
+
+  /// No description provided for @accountPhoneChangeSameNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم الجديد مطابق لرقمكِ الحالي.'**
+  String get accountPhoneChangeSameNumber;
+
+  /// No description provided for @accountPhoneChangeSendOtpCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رمز التحقق للرقم الجديد'**
+  String get accountPhoneChangeSendOtpCta;
+
+  /// No description provided for @accountPhoneChangeOtpHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رمز التحقق المرسل للرقم الجديد'**
+  String get accountPhoneChangeOtpHeading;
+
+  /// No description provided for @accountPhoneChangeConfirmCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد تغيير الرقم'**
+  String get accountPhoneChangeConfirmCta;
+
+  /// No description provided for @accountPhoneChangeSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث رقم هاتفكِ بنجاح.'**
+  String get accountPhoneChangeSuccess;
+
+  /// No description provided for @accountDeletionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get accountDeletionTitle;
+
+  /// No description provided for @accountDeletionHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل طلب حذف حسابكِ'**
+  String get accountDeletionHeading;
+
+  /// No description provided for @accountDeletionConsequence1.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم إخفاء هويتكِ الشخصية وإلغاء تفعيل الحساب بعد المراجعة.'**
+  String get accountDeletionConsequence1;
+
+  /// No description provided for @accountDeletionConsequence2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحفظ سجلات الحجوزات والاتفاقات المكتملة وفق السياسة القانونية والتنظيمية.'**
+  String get accountDeletionConsequence2;
+
+  /// No description provided for @accountDeletionConsequence3.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن التراجع عن الطلب بعد بدء المعالجة.'**
+  String get accountDeletionConsequence3;
+
+  /// No description provided for @accountDeletionRequestCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حذف الحساب'**
+  String get accountDeletionRequestCta;
+
+  /// No description provided for @accountDeletionConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد طلب حذف الحساب'**
+  String get accountDeletionConfirmTitle;
+
+  /// No description provided for @accountDeletionConfirmMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنتِ متأكدة من رغبتكِ في تسجيل طلب حذف الحساب؟'**
+  String get accountDeletionConfirmMessage;
+
+  /// No description provided for @accountDeletionPendingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حذف الحساب قيد المعالجة'**
+  String get accountDeletionPendingTitle;
+
+  /// No description provided for @accountDeletionPendingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل طلبكِ بالفعل. سيعالج فريق العمليات الطلب وفق سياسة الاحتفاظ بالبيانات.'**
+  String get accountDeletionPendingBody;
+
+  /// No description provided for @accountDeletionSubmitted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل طلب حذف الحساب.'**
+  String get accountDeletionSubmitted;
+
+  /// No description provided for @accountExportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير بياناتي'**
+  String get accountExportTitle;
+
+  /// No description provided for @accountExportHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب نسخة من بيانات حسابكِ'**
+  String get accountExportHeading;
+
+  /// No description provided for @accountExportDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنكِ طلب نسخة من بيانات حسابكِ الشخصية. في الإصدار الأول يُجهَّز الطلب يدويًا عبر فريق العمليات ويُرسل لكِ عبر قناة التواصل الموثقة.'**
+  String get accountExportDescription;
+
+  /// No description provided for @accountExportRequestCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب تصدير البيانات'**
+  String get accountExportRequestCta;
+
+  /// No description provided for @accountExportSubmittedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل طلب التصدير'**
+  String get accountExportSubmittedTitle;
+
+  /// No description provided for @accountExportSubmittedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتواصل معكِ فريق العمليات فور تجهيز نسخة بياناتكِ.'**
+  String get accountExportSubmittedBody;
+
+  /// No description provided for @accountExportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة طلب التصدير غير مفعّلة على الخادم بعد. يمكنكِ التواصل مع الدعم للمساعدة.'**
+  String get accountExportUnavailable;
+
+  /// No description provided for @accountHelpTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والدعم'**
+  String get accountHelpTitle;
+
+  /// No description provided for @accountHelpFaqHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسئلة الشائعة'**
+  String get accountHelpFaqHeading;
+
+  /// No description provided for @accountHelpFaqBookingQ.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف أؤكد موعد الحجز والعربون؟'**
+  String get accountHelpFaqBookingQ;
+
+  /// No description provided for @accountHelpFaqBookingA.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر تعليمات العربون والسياسة بوضوح داخل تفاصيل الحجز، ويتم التأكيد عبر التطبيق فقط لضمان حفظ حقوق الطرفين.'**
+  String get accountHelpFaqBookingA;
+
+  /// No description provided for @accountHelpFaqPhoneQ.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف أغيّر رقم هاتفي المسجل؟'**
+  String get accountHelpFaqPhoneQ;
+
+  /// No description provided for @accountHelpFaqPhoneA.
+  ///
+  /// In ar, this message translates to:
+  /// **'من شاشة حسابي اختاري تغيير رقم الهاتف وأدخلي الرقم الجديد لتأكيده برمز تحقق لمرة واحدة.'**
+  String get accountHelpFaqPhoneA;
+
+  /// No description provided for @accountHelpFaqPrivacyQ.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تظهر بيانات الموديلز للعميلات؟'**
+  String get accountHelpFaqPrivacyQ;
+
+  /// No description provided for @accountHelpFaqPrivacyA.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا؛ ملفات الموديلز وفرص التعاون معزولة تمامًا ومخصصة للجهات المهنية المصرح لها فقط.'**
+  String get accountHelpFaqPrivacyA;
+
+  /// No description provided for @accountHelpContactHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصلي مع الدعم'**
+  String get accountHelpContactHeading;
+
+  /// No description provided for @accountHelpContactNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد محادثة داخل التطبيق في هذا الإصدار؛ يمكنكِ مراسلتنا مباشرة عبر واتساب أو البريد الإلكتروني.'**
+  String get accountHelpContactNote;
+
+  /// No description provided for @accountHelpContactWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل عبر واتساب'**
+  String get accountHelpContactWhatsApp;
+
+  /// No description provided for @accountHelpContactEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراسلة عبر البريد الإلكتروني'**
+  String get accountHelpContactEmail;
+
+  /// No description provided for @accountHelpLaunchFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح تطبيق التواصل على هذا الجهاز.'**
+  String get accountHelpLaunchFailed;
+
+  /// No description provided for @accountLegalHubTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوثائق القانونية'**
+  String get accountLegalHubTitle;
+
+  /// No description provided for @accountLegalHubSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطّلعي على أحدث الإصدارات المنشورة للوثائق والسياسات.'**
+  String get accountLegalHubSubtitle;
 }
 
 class _AppLocalizationsDelegate

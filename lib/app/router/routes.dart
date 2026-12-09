@@ -4,7 +4,13 @@ import 'package:beauty/app/router/shells/client_shell.dart';
 import 'package:beauty/app/router/shells/model_shell.dart';
 import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
 import 'package:beauty/core/env/env.dart';
+import 'package:beauty/features/account/presentation/account_deletion_screen.dart';
 import 'package:beauty/features/account/presentation/account_hub_screen.dart';
+import 'package:beauty/features/account/presentation/data_export_screen.dart';
+import 'package:beauty/features/account/presentation/edit_profile_screen.dart';
+import 'package:beauty/features/account/presentation/help_support_screen.dart';
+import 'package:beauty/features/account/presentation/legal_documents_hub_screen.dart';
+import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
@@ -33,6 +39,12 @@ abstract final class AppRoutes {
   static const clientBookings = '/bookings';
   static const clientSaves = '/saves';
   static const clientAccount = '/account';
+  static const accountProfile = '/account/profile';
+  static const accountPhone = '/account/phone';
+  static const accountDeletion = '/account/deletion';
+  static const accountExport = '/account/export';
+  static const accountHelp = '/account/help';
+  static const accountLegal = '/account/legal';
 
   // Makeup Artist shell
   static const muaHome = '/mua/home';
@@ -116,6 +128,18 @@ GoRouter createAppRouter({
     onAddBrand: () => context.push(AppRoutes.onboardingBrand),
     onAddModel: () => context.push(AppRoutes.onboardingModel),
     onSignedOut: () => context.go(AppRoutes.clientHome),
+    onOpenSection: (section) {
+      final path = switch (section) {
+        'profile' => AppRoutes.accountProfile,
+        'phone' => AppRoutes.accountPhone,
+        'deletion' => AppRoutes.accountDeletion,
+        'export' => AppRoutes.accountExport,
+        'help' => AppRoutes.accountHelp,
+        'legal' => AppRoutes.accountLegal,
+        _ => null,
+      };
+      if (path != null) context.push(path);
+    },
     onOpenDevCatalog: allowDevCatalog
         ? () => context.push(AppRoutes.designSystem)
         : null,
@@ -264,6 +288,54 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountProfile,
+        builder: (context, state) => EditProfileScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountPhone,
+        builder: (context, state) => PhoneChangeScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountDeletion,
+        builder: (context, state) => AccountDeletionScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountExport,
+        builder: (context, state) => DataExportScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountHelp,
+        builder: (context, state) => HelpSupportScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.accountLegal,
+        builder: (context, state) => LegalDocumentsHubScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
         ),
       ),
       if (allowDevCatalog)

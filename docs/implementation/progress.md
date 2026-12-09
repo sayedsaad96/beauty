@@ -119,7 +119,7 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 111 | M8-05 | Flutter safety | TODO | | |
 | 112 | M8-06 | Home-visit safety | TODO | | |
 | 113 | M8-07 | Retention events | TODO | | |
-| 114 | M8-08 | Account management | TODO | | |
+| 114 | M8-08 | Account management | IN_PROGRESS | 2026-12-09 | Implemented the Flutter Account management UI (`EditProfileScreen`, `PhoneChangeScreen` with `OtpType.phoneChange` verification on the new number, `AccountDeletionScreen` with consequences + confirmation calling `account.requestDeletion`, `DataExportScreen`, `HelpSupportScreen` with FAQs and external WhatsApp/Email links, and `LegalDocumentsHubScreen`), wired guarded `/account/*` routes into `go_router` and `AccountHubScreen`. `dart format` clean, `flutter analyze` zero issues, 158 Flutter tests passed (including 7 account management unit/widget tests tagged AT-42 and 4 RTL goldens with 48dp touch-target and semantics checks). Added hosted integration test `integration_test/account/phone_change_test.dart`. Remaining backend work: migration `m8_08_account_requests.sql` (`account_request_data_export`) + pgTAP replay (requires Postgres tooling) and hosted emulator OTP phone-change run. |
 | 115 | M8-09 | Brand ownership recovery | TODO | | two staff needed in prod (OD-09) |
 | 116 | M9-01 | Admin shell & templates | TODO | | |
 | 117 | M9-02 | Owner overview | TODO | | |

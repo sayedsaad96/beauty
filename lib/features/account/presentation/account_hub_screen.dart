@@ -189,6 +189,18 @@ class AccountHubScreen extends ConsumerWidget {
                   children: [
                     if (isSignedIn) ...[
                       _AccountRow(
+                        label: l10n.accountEditProfileTitle,
+                        icon: LucideIcons.pencil,
+                        onPressed: () => onOpenSection?.call('profile'),
+                      ),
+                      const HairlineGold(),
+                      _AccountRow(
+                        label: l10n.accountPhoneChangeTitle,
+                        icon: LucideIcons.smartphone,
+                        onPressed: () => onOpenSection?.call('phone'),
+                      ),
+                      const HairlineGold(),
+                      _AccountRow(
                         label: l10n.accountHubNotifications,
                         icon: LucideIcons.bell,
                         onPressed: () => onOpenSection?.call('notifications'),
@@ -206,7 +218,25 @@ class AccountHubScreen extends ConsumerWidget {
                         onPressed: () => onOpenSection?.call('privacy'),
                       ),
                       const HairlineGold(),
+                      _AccountRow(
+                        label: l10n.accountExportTitle,
+                        icon: LucideIcons.download,
+                        onPressed: () => onOpenSection?.call('export'),
+                      ),
+                      const HairlineGold(),
+                      _AccountRow(
+                        label: l10n.accountDeletionTitle,
+                        icon: LucideIcons.trash2,
+                        onPressed: () => onOpenSection?.call('deletion'),
+                      ),
+                      const HairlineGold(),
                     ],
+                    _AccountRow(
+                      label: l10n.accountLegalHubTitle,
+                      icon: LucideIcons.scale,
+                      onPressed: () => onOpenSection?.call('legal'),
+                    ),
+                    const HairlineGold(),
                     _AccountRow(
                       label: l10n.accountHubLegalTerms,
                       icon: LucideIcons.fileText,

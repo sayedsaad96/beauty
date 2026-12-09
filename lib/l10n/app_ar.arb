@@ -515,5 +515,57 @@
 
   "placeholderFeatureSubtitle": "هذا القسم قيد البناء وسيتوفر في المرحلة القادمة.",
   "onboardingBrandPlaceholderTitle": "إنشاء ملف البراند",
-  "onboardingModelPlaceholderTitle": "التسجيل كموديل"
+  "onboardingModelPlaceholderTitle": "التسجيل كموديل",
+
+  "accountEditProfileTitle": "تعديل الملف الشخصي",
+  "accountEditProfileSubtitle": "حدّثي اسمكِ الظاهر في الحجوزات والتعاملات.",
+  "accountEditProfileSaved": "تم تحديث الاسم بنجاح.",
+  "accountEditProfileConflict": "تم تعديل الملف من جلسة أخرى. أعيدي التحميل وحاولي مجددًا.",
+
+  "accountPhoneChangeTitle": "تغيير رقم الهاتف",
+  "accountPhoneChangeCurrentLabel": "الرقم الحالي",
+  "accountPhoneChangeIntro": "سنرسل رمز تحقق من ٦ أرقام إلى رقمكِ الجديد لتأكيد ملكيته قبل استبدال الرقم الحالي.",
+  "accountPhoneChangeNewFieldLabel": "رقم الموبايل الجديد",
+  "accountPhoneChangeSameNumber": "الرقم الجديد مطابق لرقمكِ الحالي.",
+  "accountPhoneChangeSendOtpCta": "إرسال رمز التحقق للرقم الجديد",
+  "accountPhoneChangeOtpHeading": "أدخلي رمز التحقق المرسل للرقم الجديد",
+  "accountPhoneChangeConfirmCta": "تأكيد تغيير الرقم",
+  "accountPhoneChangeSuccess": "تم تحديث رقم هاتفكِ بنجاح.",
+
+  "accountDeletionTitle": "حذف الحساب",
+  "accountDeletionHeading": "قبل طلب حذف حسابكِ",
+  "accountDeletionConsequence1": "سيتم إخفاء هويتكِ الشخصية وإلغاء تفعيل الحساب بعد المراجعة.",
+  "accountDeletionConsequence2": "تُحفظ سجلات الحجوزات والاتفاقات المكتملة وفق السياسة القانونية والتنظيمية.",
+  "accountDeletionConsequence3": "لا يمكن التراجع عن الطلب بعد بدء المعالجة.",
+  "accountDeletionRequestCta": "طلب حذف الحساب",
+  "accountDeletionConfirmTitle": "تأكيد طلب حذف الحساب",
+  "accountDeletionConfirmMessage": "هل أنتِ متأكدة من رغبتكِ في تسجيل طلب حذف الحساب؟",
+  "accountDeletionPendingTitle": "طلب حذف الحساب قيد المعالجة",
+  "accountDeletionPendingBody": "تم تسجيل طلبكِ بالفعل. سيعالج فريق العمليات الطلب وفق سياسة الاحتفاظ بالبيانات.",
+  "accountDeletionSubmitted": "تم تسجيل طلب حذف الحساب.",
+
+  "accountExportTitle": "تصدير بياناتي",
+  "accountExportHeading": "طلب نسخة من بيانات حسابكِ",
+  "accountExportDescription": "يمكنكِ طلب نسخة من بيانات حسابكِ الشخصية. في الإصدار الأول يُجهَّز الطلب يدويًا عبر فريق العمليات ويُرسل لكِ عبر قناة التواصل الموثقة.",
+  "accountExportRequestCta": "إرسال طلب تصدير البيانات",
+  "accountExportSubmittedTitle": "تم تسجيل طلب التصدير",
+  "accountExportSubmittedBody": "سيتواصل معكِ فريق العمليات فور تجهيز نسخة بياناتكِ.",
+  "accountExportUnavailable": "خدمة طلب التصدير غير مفعّلة على الخادم بعد. يمكنكِ التواصل مع الدعم للمساعدة.",
+
+  "accountHelpTitle": "المساعدة والدعم",
+  "accountHelpFaqHeading": "الأسئلة الشائعة",
+  "accountHelpFaqBookingQ": "كيف أؤكد موعد الحجز والعربون؟",
+  "accountHelpFaqBookingA": "تظهر تعليمات العربون والسياسة بوضوح داخل تفاصيل الحجز، ويتم التأكيد عبر التطبيق فقط لضمان حفظ حقوق الطرفين.",
+  "accountHelpFaqPhoneQ": "كيف أغيّر رقم هاتفي المسجل؟",
+  "accountHelpFaqPhoneA": "من شاشة حسابي اختاري تغيير رقم الهاتف وأدخلي الرقم الجديد لتأكيده برمز تحقق لمرة واحدة.",
+  "accountHelpFaqPrivacyQ": "هل تظهر بيانات الموديلز للعميلات؟",
+  "accountHelpFaqPrivacyA": "لا؛ ملفات الموديلز وفرص التعاون معزولة تمامًا ومخصصة للجهات المهنية المصرح لها فقط.",
+  "accountHelpContactHeading": "تواصلي مع الدعم",
+  "accountHelpContactNote": "لا يوجد محادثة داخل التطبيق في هذا الإصدار؛ يمكنكِ مراسلتنا مباشرة عبر واتساب أو البريد الإلكتروني.",
+  "accountHelpContactWhatsApp": "تواصل عبر واتساب",
+  "accountHelpContactEmail": "مراسلة عبر البريد الإلكتروني",
+  "accountHelpLaunchFailed": "تعذّر فتح تطبيق التواصل على هذا الجهاز.",
+
+  "accountLegalHubTitle": "الوثائق القانونية",
+  "accountLegalHubSubtitle": "اطّلعي على أحدث الإصدارات المنشورة للوثائق والسياسات."
 }

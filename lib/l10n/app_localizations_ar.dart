@@ -1322,4 +1322,161 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingModelPlaceholderTitle => 'التسجيل كموديل';
+
+  @override
+  String get accountEditProfileTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get accountEditProfileSubtitle =>
+      'حدّثي اسمكِ الظاهر في الحجوزات والتعاملات.';
+
+  @override
+  String get accountEditProfileSaved => 'تم تحديث الاسم بنجاح.';
+
+  @override
+  String get accountEditProfileConflict =>
+      'تم تعديل الملف من جلسة أخرى. أعيدي التحميل وحاولي مجددًا.';
+
+  @override
+  String get accountPhoneChangeTitle => 'تغيير رقم الهاتف';
+
+  @override
+  String get accountPhoneChangeCurrentLabel => 'الرقم الحالي';
+
+  @override
+  String get accountPhoneChangeIntro =>
+      'سنرسل رمز تحقق من ٦ أرقام إلى رقمكِ الجديد لتأكيد ملكيته قبل استبدال الرقم الحالي.';
+
+  @override
+  String get accountPhoneChangeNewFieldLabel => 'رقم الموبايل الجديد';
+
+  @override
+  String get accountPhoneChangeSameNumber =>
+      'الرقم الجديد مطابق لرقمكِ الحالي.';
+
+  @override
+  String get accountPhoneChangeSendOtpCta => 'إرسال رمز التحقق للرقم الجديد';
+
+  @override
+  String get accountPhoneChangeOtpHeading =>
+      'أدخلي رمز التحقق المرسل للرقم الجديد';
+
+  @override
+  String get accountPhoneChangeConfirmCta => 'تأكيد تغيير الرقم';
+
+  @override
+  String get accountPhoneChangeSuccess => 'تم تحديث رقم هاتفكِ بنجاح.';
+
+  @override
+  String get accountDeletionTitle => 'حذف الحساب';
+
+  @override
+  String get accountDeletionHeading => 'قبل طلب حذف حسابكِ';
+
+  @override
+  String get accountDeletionConsequence1 =>
+      'سيتم إخفاء هويتكِ الشخصية وإلغاء تفعيل الحساب بعد المراجعة.';
+
+  @override
+  String get accountDeletionConsequence2 =>
+      'تُحفظ سجلات الحجوزات والاتفاقات المكتملة وفق السياسة القانونية والتنظيمية.';
+
+  @override
+  String get accountDeletionConsequence3 =>
+      'لا يمكن التراجع عن الطلب بعد بدء المعالجة.';
+
+  @override
+  String get accountDeletionRequestCta => 'طلب حذف الحساب';
+
+  @override
+  String get accountDeletionConfirmTitle => 'تأكيد طلب حذف الحساب';
+
+  @override
+  String get accountDeletionConfirmMessage =>
+      'هل أنتِ متأكدة من رغبتكِ في تسجيل طلب حذف الحساب؟';
+
+  @override
+  String get accountDeletionPendingTitle => 'طلب حذف الحساب قيد المعالجة';
+
+  @override
+  String get accountDeletionPendingBody =>
+      'تم تسجيل طلبكِ بالفعل. سيعالج فريق العمليات الطلب وفق سياسة الاحتفاظ بالبيانات.';
+
+  @override
+  String get accountDeletionSubmitted => 'تم تسجيل طلب حذف الحساب.';
+
+  @override
+  String get accountExportTitle => 'تصدير بياناتي';
+
+  @override
+  String get accountExportHeading => 'طلب نسخة من بيانات حسابكِ';
+
+  @override
+  String get accountExportDescription =>
+      'يمكنكِ طلب نسخة من بيانات حسابكِ الشخصية. في الإصدار الأول يُجهَّز الطلب يدويًا عبر فريق العمليات ويُرسل لكِ عبر قناة التواصل الموثقة.';
+
+  @override
+  String get accountExportRequestCta => 'إرسال طلب تصدير البيانات';
+
+  @override
+  String get accountExportSubmittedTitle => 'تم تسجيل طلب التصدير';
+
+  @override
+  String get accountExportSubmittedBody =>
+      'سيتواصل معكِ فريق العمليات فور تجهيز نسخة بياناتكِ.';
+
+  @override
+  String get accountExportUnavailable =>
+      'خدمة طلب التصدير غير مفعّلة على الخادم بعد. يمكنكِ التواصل مع الدعم للمساعدة.';
+
+  @override
+  String get accountHelpTitle => 'المساعدة والدعم';
+
+  @override
+  String get accountHelpFaqHeading => 'الأسئلة الشائعة';
+
+  @override
+  String get accountHelpFaqBookingQ => 'كيف أؤكد موعد الحجز والعربون؟';
+
+  @override
+  String get accountHelpFaqBookingA =>
+      'تظهر تعليمات العربون والسياسة بوضوح داخل تفاصيل الحجز، ويتم التأكيد عبر التطبيق فقط لضمان حفظ حقوق الطرفين.';
+
+  @override
+  String get accountHelpFaqPhoneQ => 'كيف أغيّر رقم هاتفي المسجل؟';
+
+  @override
+  String get accountHelpFaqPhoneA =>
+      'من شاشة حسابي اختاري تغيير رقم الهاتف وأدخلي الرقم الجديد لتأكيده برمز تحقق لمرة واحدة.';
+
+  @override
+  String get accountHelpFaqPrivacyQ => 'هل تظهر بيانات الموديلز للعميلات؟';
+
+  @override
+  String get accountHelpFaqPrivacyA =>
+      'لا؛ ملفات الموديلز وفرص التعاون معزولة تمامًا ومخصصة للجهات المهنية المصرح لها فقط.';
+
+  @override
+  String get accountHelpContactHeading => 'تواصلي مع الدعم';
+
+  @override
+  String get accountHelpContactNote =>
+      'لا يوجد محادثة داخل التطبيق في هذا الإصدار؛ يمكنكِ مراسلتنا مباشرة عبر واتساب أو البريد الإلكتروني.';
+
+  @override
+  String get accountHelpContactWhatsApp => 'تواصل عبر واتساب';
+
+  @override
+  String get accountHelpContactEmail => 'مراسلة عبر البريد الإلكتروني';
+
+  @override
+  String get accountHelpLaunchFailed =>
+      'تعذّر فتح تطبيق التواصل على هذا الجهاز.';
+
+  @override
+  String get accountLegalHubTitle => 'الوثائق القانونية';
+
+  @override
+  String get accountLegalHubSubtitle =>
+      'اطّلعي على أحدث الإصدارات المنشورة للوثائق والسياسات.';
 }
