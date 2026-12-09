@@ -68,7 +68,12 @@ RouteGuardOutcome evaluateRouteGuard(
         : RouteGuardOutcome.restrictedPermissionDenied;
   }
 
-  if (path == '/onboarding/brand' || path == '/onboarding/model') {
+  if (path == '/onboarding/brand' ||
+      path == '/onboarding/model' ||
+      path == '/account/profile' ||
+      path == '/account/phone' ||
+      path == '/account/deletion' ||
+      path == '/account/export') {
     if (!capabilities.isAuthenticated) {
       return RouteGuardOutcome.restrictedSignIn;
     }
