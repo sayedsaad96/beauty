@@ -1,4 +1,9 @@
 import { useRoutes } from "react-router-dom";
+import { ForbiddenPage } from "../features/auth/ForbiddenPage";
+import { LoginPage } from "../features/auth/LoginPage";
+import { MfaPage } from "../features/auth/MfaPage";
+import { SessionExpiredPage } from "../features/auth/SessionExpiredPage";
+import { AuthGuard } from "./AuthGuard";
 import { Layout } from "./Layout";
 
 const sections = [
@@ -35,14 +40,23 @@ function NotFound() {
 
 export function AppRoutes() {
   return useRoutes([
+    { path: "/login", element: <LoginPage /> },
+    { path: "/mfa", element: <MfaPage /> },
+    { path: "/403", element: <ForbiddenPage /> },
+    { path: "/session-expired", element: <SessionExpiredPage /> },
     {
-      element: <Layout sections={sections} />,
+      element: <AuthGuard />,
       children: [
-        ...sections.map(({ path, label }) => ({
-          path,
-          element: <Placeholder title={label} />,
-        })),
-        { path: "*", element: <NotFound /> },
+        {
+          element: <Layout sections={sections} />,
+          children: [
+            ...sections.map(({ path, label }) => ({
+              path,
+              element: <Placeholder title={label} />,
+            })),
+            { path: "*", element: <NotFound /> },
+          ],
+        },
       ],
     },
   ]);

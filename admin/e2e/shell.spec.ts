@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test("navigates the Arabic admin shell", async ({ page }) => {
-  await page.goto("/");
+test("unauthenticated admin shell redirects to Arabic RTL login without prefill", async ({
+  page,
+}) => {
+  await page.goto("/accounts");
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(
-    page.getByRole("navigation", { name: "التنقل الرئيسي" }).getByRole("link"),
-  ).toHaveCount(8);
-  await page.getByRole("link", { name: "الحسابات" }).click();
-  await expect(page.getByRole("heading", { name: "الحسابات" })).toBeVisible();
-  await expect(page.getByText("قريبًا")).toBeVisible();
+    page.getByRole("heading", { name: "دخول لوحة الإدارة الداخلية" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("البريد الإلكتروني")).toHaveValue("");
+  await expect(page.getByLabel("كلمة المرور")).toHaveValue("");
+  await expect(page.getByRole("combobox")).toHaveCount(0);
 });
