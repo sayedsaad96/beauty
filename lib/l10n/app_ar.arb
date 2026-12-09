@@ -376,5 +376,144 @@
   "attributionConfidence_HIGH": "مؤكد",
   "attributionConfidence_MEDIUM": "مرجّح",
   "attributionConfidence_LOW": "ضعيف",
-  "attributionConfidence_NONE": "غير منسوب"
+  "attributionConfidence_NONE": "غير منسوب",
+
+  "splashRegionTag": "القاهرة • الإسكندرية",
+  "splashHeadline": "حيث يلتقي جمالكِ بلمسة المحترفين",
+  "splashSubtitle": "إطلالات حقيقية، مواعيد بلا ارتباك، وتعاونات فنية موثّقة — في تطبيق واحد.",
+  "splashStartCta": "ابدئي الرحلة",
+
+  "welcomeBadge": "عرائس • سهرات • تصوير • تعاونات",
+  "welcomeHeadline": "جمالكِ يبدأ من هنا، وإبداعكِ يُرى باحتراف",
+  "welcomeSubtitle": "اكتشفي إطلالات حقيقية لأمهر الخبيرات والمراكز، أو أديري أعمالكِ وجلسات التصوير في تجربة واحدة راقية.",
+  "welcomeBrowseGuest": "استكشفي الخدمات كضيفة بدون تسجيل",
+  "welcomeSignInOrCreate": "تسجيل الدخول أو إنشاء حساب",
+  "welcomeSingleAccountNote": "حساب واحد لكل أدواركِ، مع خصوصية وصلاحيات منفصلة تماماً.",
+
+  "authPhoneScreenTitle": "تسجيل الدخول برقم الهاتف",
+  "authPhoneHeading": "أدخلي رقم الموبايل المصري",
+  "authPhoneDescription": "نرسل رمز تحقق لمرة واحدة عبر رسالة نصية لتأمين حسابكِ بدون كلمات مرور.",
+  "authPhoneFieldLabel": "رقم الهاتف",
+  "authPhoneFieldHelper": "مثال: 01012345678",
+  "authSendOtpCta": "إرسال رمز التحقق",
+  "authReturnContextBanner": "بعد تأكيد رقم هاتفكِ سنعيدكِ تلقائياً لمتابعة ما كنتِ تقومين به.",
+
+  "authOtpScreenTitle": "تأكيد رمز التحقق",
+  "authOtpHeading": "أدخلي رمز التحقق المكوّن من ٦ أرقام",
+  "authOtpSentTo": "تم إرسال الرمز إلى الرقم",
+  "authOtpFieldLabel": "رمز التحقق",
+  "authOtpVerifyCta": "تأكيد الرمز والمتابعة",
+  "authOtpChangePhone": "تعديل رقم الهاتف",
+  "authOtpResend": "إعادة إرسال الرمز",
+  "authOtpResendIn": "إعادة الإرسال خلال {seconds} ثانية",
+  "@authOtpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpLockoutTitle": "تم تقييد المحاولات مؤقتاً",
+  "authOtpErrorInvalidNumber": "أدخلي رقم موبايل مصري صحيح (يبدأ بـ 010 أو 011 أو 012 أو 015).",
+  "authOtpErrorSendFailed": "تعذّر إرسال رمز التحقق الآن. حاولي مرة أخرى بعد قليل.",
+  "authOtpErrorWrongCode": "رمز التحقق غير صحيح. تأكدي من الأرقام الستة وحاولي مجدداً.",
+  "authOtpErrorCodeIncomplete": "أدخلي رمز التحقق المكوّن من ٦ أرقام.",
+  "authOtpErrorExpired": "انتهت صلاحية رمز التحقق. اطلبي رمزاً جديداً للمتابعة.",
+  "authOtpErrorRateLimited": "تجاوزتِ الحد المسموح للمحاولات. يرجى الانتظار قليلاً قبل إعادة المحاولة.",
+  "authOtpErrorNetwork": "تعذّر الاتصال بالإنترنت. تحققي من الشبكة وحاولي مرة أخرى.",
+  "authOtpErrorUnknown": "حدث خطأ غير متوقع أثناء التحقق. حاولي مرة أخرى.",
+
+  "onboardingProfileTitle": "إكمال بياناتكِ",
+  "onboardingProfileHeading": "أهلاً بكِ في بيوتي",
+  "onboardingProfileSubtitle": "نكتفي باسمكِ وموافقتكِ على الشروط الآن لتسهيل الحجز، ويمكنكِ استكمال باقي تفضيلاتكِ لاحقاً.",
+  "onboardingNameLabel": "الاسم الكامل",
+  "onboardingNameHelper": "من حرفين إلى ٦٠ حرفاً",
+  "onboardingNameInvalid": "أدخلي اسماً صحيحاً بين حرفين و٦٠ حرفاً.",
+  "onboardingAcceptConsentsLabel": "أوافق على شروط الاستخدام وسياسة الخصوصية",
+  "onboardingAcceptConsentsRequired": "يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.",
+  "onboardingReadTerms": "قراءة شروط الاستخدام",
+  "onboardingReadPrivacy": "قراءة سياسة الخصوصية",
+  "onboardingSaveAndContinue": "حفظ ومتابعة",
+  "onboardingConsentsOutdated": "تم تحديث النصوص القانونية. يرجى مراجعة الإصدار الجديد ثم المحاولة مرة أخرى.",
+  "onboardingLegalDocsUnavailable": "تعذّر تحميل النصوص القانونية المنشورة الآن. حاولي إعادة التحميل.",
+  "onboardingSaveFailed": "تعذّر حفظ بياناتكِ الآن. حاولي مرة أخرى.",
+
+  "legalDocumentVersion": "الإصدار {version}",
+  "@legalDocumentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalDocumentPublishedAt": "تاريخ النشر: {date}",
+  "@legalDocumentPublishedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalDocumentEmpty": "النص القانوني غير متاح حالياً.",
+  "authSignOut": "تسجيل الخروج",
+  "authSignOutConfirmTitle": "تسجيل الخروج؟",
+  "authSignOutConfirmMessage": "يمكنكِ العودة في أي وقت باستخدام رقم هاتفكِ.",
+
+  "navClientHome": "اكتشفي",
+  "navClientExplore": "بحث",
+  "navClientBookings": "حجوزاتي",
+  "navClientSaves": "المحفوظات",
+  "navClientAccount": "حسابي",
+
+  "navBusinessOverview": "نظرة عامة",
+  "navBusinessCalendar": "التقويم",
+  "navBusinessPortfolio": "المعرض",
+  "navBusinessBranches": "الفروع",
+  "navBusinessCollabs": "التعاونات",
+  "navBusinessMore": "المزيد",
+
+  "navModelOpportunities": "الفرص",
+  "navModelApplications": "طلباتي",
+  "navModelPortfolio": "أعمالي",
+  "navModelCollabs": "تعاوناتي",
+  "navModelProfile": "ملفي",
+
+  "roleExperienceGuest": "زائرة",
+  "roleExperienceClient": "عميلة",
+  "roleExperienceMakeupArtist": "خبيرة مكياج",
+  "roleExperienceBeautyCenter": "بيوتي سنتر",
+  "roleExperienceModel": "موديل",
+
+  "roleSwitcherTitle": "تبديل التجربة المصرح بها",
+  "roleSwitcherSubtitle": "حساب واحد بهوية موحدة مع عزل كامل للبيانات والصلاحيات.",
+  "roleSwitcherCurrentLabel": "التجربة الحالية",
+  "roleSwitcherClientDesc": "تصفح الإطلالات وحجز خدمات التجميل.",
+  "roleSwitcherBusinessDesc": "إدارة الخدمات والمواعيد وفريق العمل للبراند.",
+  "roleSwitcherModelDesc": "استعراض فرص التعاون وإدارة الاتفاقات والأعمال.",
+  "roleSwitcherAddSectionTitle": "إضافة دور مهني",
+  "roleSwitcherAddBrand": "إنشاء ملف براند (خبيرة مكياج أو بيوتي سنتر)",
+  "roleSwitcherAddModel": "التسجيل كموديل (للبالغين فقط)",
+
+  "accountHubTitle": "حسابي",
+  "accountHubGuestTitle": "تصفح كزائرة",
+  "accountHubGuestSubtitle": "يمكنكِ التصفح بحرية، ويُطلب تسجيل الدخول عند الحجز أو الحفظ فقط.",
+  "accountHubSignInCta": "تسجيل الدخول برقم الهاتف",
+  "accountHubSwitchRoleCta": "تبديل التجربة",
+  "accountHubNotifications": "الإشعارات",
+  "accountHubSafety": "الأمان والبلاغات",
+  "accountHubPrivacy": "الخصوصية والتفضيلات",
+  "accountHubLegalTerms": "شروط الاستخدام",
+  "accountHubLegalPrivacy": "سياسة الخصوصية",
+  "accountHubHelp": "المساعدة والدعم",
+  "accountHubSignedOut": "تم تسجيل الخروج بنجاح.",
+
+  "restrictedRouteTitle": "وصول مقيّد",
+  "restrictedModelForClientBody": "ملفات الموديلز وفرص التعاون مخصصة للمهنيين المصرح لهم فقط، ولا يتم عرض أي بيانات للعميلات أو الزائرات.",
+  "restrictedUntrustedBrandBody": "الوصول إلى دليل الموديلز والتعاونات يتطلب استكمال متطلبات الثقة المهنية للبراند أولاً.",
+  "restrictedBranchBody": "هذا القسم خارج نطاق الفروع المصرح بها لحسابكِ.",
+  "restrictedBackHome": "العودة للرئيسية",
+
+  "placeholderFeatureSubtitle": "هذا القسم قيد البناء وسيتوفر في المرحلة القادمة.",
+  "onboardingBrandPlaceholderTitle": "إنشاء ملف البراند",
+  "onboardingModelPlaceholderTitle": "التسجيل كموديل"
 }

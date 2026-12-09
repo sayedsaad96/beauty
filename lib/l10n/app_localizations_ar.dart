@@ -976,4 +976,350 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attributionConfidence_NONE => 'غير منسوب';
+
+  @override
+  String get splashRegionTag => 'القاهرة • الإسكندرية';
+
+  @override
+  String get splashHeadline => 'حيث يلتقي جمالكِ بلمسة المحترفين';
+
+  @override
+  String get splashSubtitle =>
+      'إطلالات حقيقية، مواعيد بلا ارتباك، وتعاونات فنية موثّقة — في تطبيق واحد.';
+
+  @override
+  String get splashStartCta => 'ابدئي الرحلة';
+
+  @override
+  String get welcomeBadge => 'عرائس • سهرات • تصوير • تعاونات';
+
+  @override
+  String get welcomeHeadline => 'جمالكِ يبدأ من هنا، وإبداعكِ يُرى باحتراف';
+
+  @override
+  String get welcomeSubtitle =>
+      'اكتشفي إطلالات حقيقية لأمهر الخبيرات والمراكز، أو أديري أعمالكِ وجلسات التصوير في تجربة واحدة راقية.';
+
+  @override
+  String get welcomeBrowseGuest => 'استكشفي الخدمات كضيفة بدون تسجيل';
+
+  @override
+  String get welcomeSignInOrCreate => 'تسجيل الدخول أو إنشاء حساب';
+
+  @override
+  String get welcomeSingleAccountNote =>
+      'حساب واحد لكل أدواركِ، مع خصوصية وصلاحيات منفصلة تماماً.';
+
+  @override
+  String get authPhoneScreenTitle => 'تسجيل الدخول برقم الهاتف';
+
+  @override
+  String get authPhoneHeading => 'أدخلي رقم الموبايل المصري';
+
+  @override
+  String get authPhoneDescription =>
+      'نرسل رمز تحقق لمرة واحدة عبر رسالة نصية لتأمين حسابكِ بدون كلمات مرور.';
+
+  @override
+  String get authPhoneFieldLabel => 'رقم الهاتف';
+
+  @override
+  String get authPhoneFieldHelper => 'مثال: 01012345678';
+
+  @override
+  String get authSendOtpCta => 'إرسال رمز التحقق';
+
+  @override
+  String get authReturnContextBanner =>
+      'بعد تأكيد رقم هاتفكِ سنعيدكِ تلقائياً لمتابعة ما كنتِ تقومين به.';
+
+  @override
+  String get authOtpScreenTitle => 'تأكيد رمز التحقق';
+
+  @override
+  String get authOtpHeading => 'أدخلي رمز التحقق المكوّن من ٦ أرقام';
+
+  @override
+  String get authOtpSentTo => 'تم إرسال الرمز إلى الرقم';
+
+  @override
+  String get authOtpFieldLabel => 'رمز التحقق';
+
+  @override
+  String get authOtpVerifyCta => 'تأكيد الرمز والمتابعة';
+
+  @override
+  String get authOtpChangePhone => 'تعديل رقم الهاتف';
+
+  @override
+  String get authOtpResend => 'إعادة إرسال الرمز';
+
+  @override
+  String authOtpResendIn(String seconds) {
+    return 'إعادة الإرسال خلال $seconds ثانية';
+  }
+
+  @override
+  String get authOtpLockoutTitle => 'تم تقييد المحاولات مؤقتاً';
+
+  @override
+  String get authOtpErrorInvalidNumber =>
+      'أدخلي رقم موبايل مصري صحيح (يبدأ بـ 010 أو 011 أو 012 أو 015).';
+
+  @override
+  String get authOtpErrorSendFailed =>
+      'تعذّر إرسال رمز التحقق الآن. حاولي مرة أخرى بعد قليل.';
+
+  @override
+  String get authOtpErrorWrongCode =>
+      'رمز التحقق غير صحيح. تأكدي من الأرقام الستة وحاولي مجدداً.';
+
+  @override
+  String get authOtpErrorCodeIncomplete =>
+      'أدخلي رمز التحقق المكوّن من ٦ أرقام.';
+
+  @override
+  String get authOtpErrorExpired =>
+      'انتهت صلاحية رمز التحقق. اطلبي رمزاً جديداً للمتابعة.';
+
+  @override
+  String get authOtpErrorRateLimited =>
+      'تجاوزتِ الحد المسموح للمحاولات. يرجى الانتظار قليلاً قبل إعادة المحاولة.';
+
+  @override
+  String get authOtpErrorNetwork =>
+      'تعذّر الاتصال بالإنترنت. تحققي من الشبكة وحاولي مرة أخرى.';
+
+  @override
+  String get authOtpErrorUnknown =>
+      'حدث خطأ غير متوقع أثناء التحقق. حاولي مرة أخرى.';
+
+  @override
+  String get onboardingProfileTitle => 'إكمال بياناتكِ';
+
+  @override
+  String get onboardingProfileHeading => 'أهلاً بكِ في بيوتي';
+
+  @override
+  String get onboardingProfileSubtitle =>
+      'نكتفي باسمكِ وموافقتكِ على الشروط الآن لتسهيل الحجز، ويمكنكِ استكمال باقي تفضيلاتكِ لاحقاً.';
+
+  @override
+  String get onboardingNameLabel => 'الاسم الكامل';
+
+  @override
+  String get onboardingNameHelper => 'من حرفين إلى ٦٠ حرفاً';
+
+  @override
+  String get onboardingNameInvalid => 'أدخلي اسماً صحيحاً بين حرفين و٦٠ حرفاً.';
+
+  @override
+  String get onboardingAcceptConsentsLabel =>
+      'أوافق على شروط الاستخدام وسياسة الخصوصية';
+
+  @override
+  String get onboardingAcceptConsentsRequired =>
+      'يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.';
+
+  @override
+  String get onboardingReadTerms => 'قراءة شروط الاستخدام';
+
+  @override
+  String get onboardingReadPrivacy => 'قراءة سياسة الخصوصية';
+
+  @override
+  String get onboardingSaveAndContinue => 'حفظ ومتابعة';
+
+  @override
+  String get onboardingConsentsOutdated =>
+      'تم تحديث النصوص القانونية. يرجى مراجعة الإصدار الجديد ثم المحاولة مرة أخرى.';
+
+  @override
+  String get onboardingLegalDocsUnavailable =>
+      'تعذّر تحميل النصوص القانونية المنشورة الآن. حاولي إعادة التحميل.';
+
+  @override
+  String get onboardingSaveFailed => 'تعذّر حفظ بياناتكِ الآن. حاولي مرة أخرى.';
+
+  @override
+  String legalDocumentVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String legalDocumentPublishedAt(String date) {
+    return 'تاريخ النشر: $date';
+  }
+
+  @override
+  String get legalDocumentEmpty => 'النص القانوني غير متاح حالياً.';
+
+  @override
+  String get authSignOut => 'تسجيل الخروج';
+
+  @override
+  String get authSignOutConfirmTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get authSignOutConfirmMessage =>
+      'يمكنكِ العودة في أي وقت باستخدام رقم هاتفكِ.';
+
+  @override
+  String get navClientHome => 'اكتشفي';
+
+  @override
+  String get navClientExplore => 'بحث';
+
+  @override
+  String get navClientBookings => 'حجوزاتي';
+
+  @override
+  String get navClientSaves => 'المحفوظات';
+
+  @override
+  String get navClientAccount => 'حسابي';
+
+  @override
+  String get navBusinessOverview => 'نظرة عامة';
+
+  @override
+  String get navBusinessCalendar => 'التقويم';
+
+  @override
+  String get navBusinessPortfolio => 'المعرض';
+
+  @override
+  String get navBusinessBranches => 'الفروع';
+
+  @override
+  String get navBusinessCollabs => 'التعاونات';
+
+  @override
+  String get navBusinessMore => 'المزيد';
+
+  @override
+  String get navModelOpportunities => 'الفرص';
+
+  @override
+  String get navModelApplications => 'طلباتي';
+
+  @override
+  String get navModelPortfolio => 'أعمالي';
+
+  @override
+  String get navModelCollabs => 'تعاوناتي';
+
+  @override
+  String get navModelProfile => 'ملفي';
+
+  @override
+  String get roleExperienceGuest => 'زائرة';
+
+  @override
+  String get roleExperienceClient => 'عميلة';
+
+  @override
+  String get roleExperienceMakeupArtist => 'خبيرة مكياج';
+
+  @override
+  String get roleExperienceBeautyCenter => 'بيوتي سنتر';
+
+  @override
+  String get roleExperienceModel => 'موديل';
+
+  @override
+  String get roleSwitcherTitle => 'تبديل التجربة المصرح بها';
+
+  @override
+  String get roleSwitcherSubtitle =>
+      'حساب واحد بهوية موحدة مع عزل كامل للبيانات والصلاحيات.';
+
+  @override
+  String get roleSwitcherCurrentLabel => 'التجربة الحالية';
+
+  @override
+  String get roleSwitcherClientDesc => 'تصفح الإطلالات وحجز خدمات التجميل.';
+
+  @override
+  String get roleSwitcherBusinessDesc =>
+      'إدارة الخدمات والمواعيد وفريق العمل للبراند.';
+
+  @override
+  String get roleSwitcherModelDesc =>
+      'استعراض فرص التعاون وإدارة الاتفاقات والأعمال.';
+
+  @override
+  String get roleSwitcherAddSectionTitle => 'إضافة دور مهني';
+
+  @override
+  String get roleSwitcherAddBrand =>
+      'إنشاء ملف براند (خبيرة مكياج أو بيوتي سنتر)';
+
+  @override
+  String get roleSwitcherAddModel => 'التسجيل كموديل (للبالغين فقط)';
+
+  @override
+  String get accountHubTitle => 'حسابي';
+
+  @override
+  String get accountHubGuestTitle => 'تصفح كزائرة';
+
+  @override
+  String get accountHubGuestSubtitle =>
+      'يمكنكِ التصفح بحرية، ويُطلب تسجيل الدخول عند الحجز أو الحفظ فقط.';
+
+  @override
+  String get accountHubSignInCta => 'تسجيل الدخول برقم الهاتف';
+
+  @override
+  String get accountHubSwitchRoleCta => 'تبديل التجربة';
+
+  @override
+  String get accountHubNotifications => 'الإشعارات';
+
+  @override
+  String get accountHubSafety => 'الأمان والبلاغات';
+
+  @override
+  String get accountHubPrivacy => 'الخصوصية والتفضيلات';
+
+  @override
+  String get accountHubLegalTerms => 'شروط الاستخدام';
+
+  @override
+  String get accountHubLegalPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get accountHubHelp => 'المساعدة والدعم';
+
+  @override
+  String get accountHubSignedOut => 'تم تسجيل الخروج بنجاح.';
+
+  @override
+  String get restrictedRouteTitle => 'وصول مقيّد';
+
+  @override
+  String get restrictedModelForClientBody =>
+      'ملفات الموديلز وفرص التعاون مخصصة للمهنيين المصرح لهم فقط، ولا يتم عرض أي بيانات للعميلات أو الزائرات.';
+
+  @override
+  String get restrictedUntrustedBrandBody =>
+      'الوصول إلى دليل الموديلز والتعاونات يتطلب استكمال متطلبات الثقة المهنية للبراند أولاً.';
+
+  @override
+  String get restrictedBranchBody =>
+      'هذا القسم خارج نطاق الفروع المصرح بها لحسابكِ.';
+
+  @override
+  String get restrictedBackHome => 'العودة للرئيسية';
+
+  @override
+  String get placeholderFeatureSubtitle =>
+      'هذا القسم قيد البناء وسيتوفر في المرحلة القادمة.';
+
+  @override
+  String get onboardingBrandPlaceholderTitle => 'إنشاء ملف البراند';
+
+  @override
+  String get onboardingModelPlaceholderTitle => 'التسجيل كموديل';
 }

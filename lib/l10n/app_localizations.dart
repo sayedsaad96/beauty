@@ -2009,6 +2009,630 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غير منسوب'**
   String get attributionConfidence_NONE;
+
+  /// No description provided for @splashRegionTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاهرة • الإسكندرية'**
+  String get splashRegionTag;
+
+  /// No description provided for @splashHeadline.
+  ///
+  /// In ar, this message translates to:
+  /// **'حيث يلتقي جمالكِ بلمسة المحترفين'**
+  String get splashHeadline;
+
+  /// No description provided for @splashSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إطلالات حقيقية، مواعيد بلا ارتباك، وتعاونات فنية موثّقة — في تطبيق واحد.'**
+  String get splashSubtitle;
+
+  /// No description provided for @splashStartCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدئي الرحلة'**
+  String get splashStartCta;
+
+  /// No description provided for @welcomeBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرائس • سهرات • تصوير • تعاونات'**
+  String get welcomeBadge;
+
+  /// No description provided for @welcomeHeadline.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمالكِ يبدأ من هنا، وإبداعكِ يُرى باحتراف'**
+  String get welcomeHeadline;
+
+  /// No description provided for @welcomeSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشفي إطلالات حقيقية لأمهر الخبيرات والمراكز، أو أديري أعمالكِ وجلسات التصوير في تجربة واحدة راقية.'**
+  String get welcomeSubtitle;
+
+  /// No description provided for @welcomeBrowseGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشفي الخدمات كضيفة بدون تسجيل'**
+  String get welcomeBrowseGuest;
+
+  /// No description provided for @welcomeSignInOrCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول أو إنشاء حساب'**
+  String get welcomeSignInOrCreate;
+
+  /// No description provided for @welcomeSingleAccountNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب واحد لكل أدواركِ، مع خصوصية وصلاحيات منفصلة تماماً.'**
+  String get welcomeSingleAccountNote;
+
+  /// No description provided for @authPhoneScreenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول برقم الهاتف'**
+  String get authPhoneScreenTitle;
+
+  /// No description provided for @authPhoneHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رقم الموبايل المصري'**
+  String get authPhoneHeading;
+
+  /// No description provided for @authPhoneDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'نرسل رمز تحقق لمرة واحدة عبر رسالة نصية لتأمين حسابكِ بدون كلمات مرور.'**
+  String get authPhoneDescription;
+
+  /// No description provided for @authPhoneFieldLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get authPhoneFieldLabel;
+
+  /// No description provided for @authPhoneFieldHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 01012345678'**
+  String get authPhoneFieldHelper;
+
+  /// No description provided for @authSendOtpCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رمز التحقق'**
+  String get authSendOtpCta;
+
+  /// No description provided for @authReturnContextBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد تأكيد رقم هاتفكِ سنعيدكِ تلقائياً لمتابعة ما كنتِ تقومين به.'**
+  String get authReturnContextBanner;
+
+  /// No description provided for @authOtpScreenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد رمز التحقق'**
+  String get authOtpScreenTitle;
+
+  /// No description provided for @authOtpHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رمز التحقق المكوّن من ٦ أرقام'**
+  String get authOtpHeading;
+
+  /// No description provided for @authOtpSentTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الرمز إلى الرقم'**
+  String get authOtpSentTo;
+
+  /// No description provided for @authOtpFieldLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز التحقق'**
+  String get authOtpFieldLabel;
+
+  /// No description provided for @authOtpVerifyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الرمز والمتابعة'**
+  String get authOtpVerifyCta;
+
+  /// No description provided for @authOtpChangePhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل رقم الهاتف'**
+  String get authOtpChangePhone;
+
+  /// No description provided for @authOtpResend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة إرسال الرمز'**
+  String get authOtpResend;
+
+  /// No description provided for @authOtpResendIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الإرسال خلال {seconds} ثانية'**
+  String authOtpResendIn(String seconds);
+
+  /// No description provided for @authOtpLockoutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تقييد المحاولات مؤقتاً'**
+  String get authOtpLockoutTitle;
+
+  /// No description provided for @authOtpErrorInvalidNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رقم موبايل مصري صحيح (يبدأ بـ 010 أو 011 أو 012 أو 015).'**
+  String get authOtpErrorInvalidNumber;
+
+  /// No description provided for @authOtpErrorSendFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إرسال رمز التحقق الآن. حاولي مرة أخرى بعد قليل.'**
+  String get authOtpErrorSendFailed;
+
+  /// No description provided for @authOtpErrorWrongCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز التحقق غير صحيح. تأكدي من الأرقام الستة وحاولي مجدداً.'**
+  String get authOtpErrorWrongCode;
+
+  /// No description provided for @authOtpErrorCodeIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رمز التحقق المكوّن من ٦ أرقام.'**
+  String get authOtpErrorCodeIncomplete;
+
+  /// No description provided for @authOtpErrorExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية رمز التحقق. اطلبي رمزاً جديداً للمتابعة.'**
+  String get authOtpErrorExpired;
+
+  /// No description provided for @authOtpErrorRateLimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزتِ الحد المسموح للمحاولات. يرجى الانتظار قليلاً قبل إعادة المحاولة.'**
+  String get authOtpErrorRateLimited;
+
+  /// No description provided for @authOtpErrorNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بالإنترنت. تحققي من الشبكة وحاولي مرة أخرى.'**
+  String get authOtpErrorNetwork;
+
+  /// No description provided for @authOtpErrorUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع أثناء التحقق. حاولي مرة أخرى.'**
+  String get authOtpErrorUnknown;
+
+  /// No description provided for @onboardingProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال بياناتكِ'**
+  String get onboardingProfileTitle;
+
+  /// No description provided for @onboardingProfileHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بكِ في بيوتي'**
+  String get onboardingProfileHeading;
+
+  /// No description provided for @onboardingProfileSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نكتفي باسمكِ وموافقتكِ على الشروط الآن لتسهيل الحجز، ويمكنكِ استكمال باقي تفضيلاتكِ لاحقاً.'**
+  String get onboardingProfileSubtitle;
+
+  /// No description provided for @onboardingNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get onboardingNameLabel;
+
+  /// No description provided for @onboardingNameHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'من حرفين إلى ٦٠ حرفاً'**
+  String get onboardingNameHelper;
+
+  /// No description provided for @onboardingNameInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي اسماً صحيحاً بين حرفين و٦٠ حرفاً.'**
+  String get onboardingNameInvalid;
+
+  /// No description provided for @onboardingAcceptConsentsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق على شروط الاستخدام وسياسة الخصوصية'**
+  String get onboardingAcceptConsentsLabel;
+
+  /// No description provided for @onboardingAcceptConsentsRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.'**
+  String get onboardingAcceptConsentsRequired;
+
+  /// No description provided for @onboardingReadTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة شروط الاستخدام'**
+  String get onboardingReadTerms;
+
+  /// No description provided for @onboardingReadPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة سياسة الخصوصية'**
+  String get onboardingReadPrivacy;
+
+  /// No description provided for @onboardingSaveAndContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ومتابعة'**
+  String get onboardingSaveAndContinue;
+
+  /// No description provided for @onboardingConsentsOutdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث النصوص القانونية. يرجى مراجعة الإصدار الجديد ثم المحاولة مرة أخرى.'**
+  String get onboardingConsentsOutdated;
+
+  /// No description provided for @onboardingLegalDocsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل النصوص القانونية المنشورة الآن. حاولي إعادة التحميل.'**
+  String get onboardingLegalDocsUnavailable;
+
+  /// No description provided for @onboardingSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ بياناتكِ الآن. حاولي مرة أخرى.'**
+  String get onboardingSaveFailed;
+
+  /// No description provided for @legalDocumentVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String legalDocumentVersion(String version);
+
+  /// No description provided for @legalDocumentPublishedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ النشر: {date}'**
+  String legalDocumentPublishedAt(String date);
+
+  /// No description provided for @legalDocumentEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص القانوني غير متاح حالياً.'**
+  String get legalDocumentEmpty;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get authSignOut;
+
+  /// No description provided for @authSignOutConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج؟'**
+  String get authSignOutConfirmTitle;
+
+  /// No description provided for @authSignOutConfirmMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنكِ العودة في أي وقت باستخدام رقم هاتفكِ.'**
+  String get authSignOutConfirmMessage;
+
+  /// No description provided for @navClientHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشفي'**
+  String get navClientHome;
+
+  /// No description provided for @navClientExplore.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get navClientExplore;
+
+  /// No description provided for @navClientBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزاتي'**
+  String get navClientBookings;
+
+  /// No description provided for @navClientSaves.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظات'**
+  String get navClientSaves;
+
+  /// No description provided for @navClientAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get navClientAccount;
+
+  /// No description provided for @navBusinessOverview.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظرة عامة'**
+  String get navBusinessOverview;
+
+  /// No description provided for @navBusinessCalendar.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم'**
+  String get navBusinessCalendar;
+
+  /// No description provided for @navBusinessPortfolio.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرض'**
+  String get navBusinessPortfolio;
+
+  /// No description provided for @navBusinessBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع'**
+  String get navBusinessBranches;
+
+  /// No description provided for @navBusinessCollabs.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get navBusinessCollabs;
+
+  /// No description provided for @navBusinessMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get navBusinessMore;
+
+  /// No description provided for @navModelOpportunities.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرص'**
+  String get navModelOpportunities;
+
+  /// No description provided for @navModelApplications.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get navModelApplications;
+
+  /// No description provided for @navModelPortfolio.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعمالي'**
+  String get navModelPortfolio;
+
+  /// No description provided for @navModelCollabs.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعاوناتي'**
+  String get navModelCollabs;
+
+  /// No description provided for @navModelProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفي'**
+  String get navModelProfile;
+
+  /// No description provided for @roleExperienceGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'زائرة'**
+  String get roleExperienceGuest;
+
+  /// No description provided for @roleExperienceClient.
+  ///
+  /// In ar, this message translates to:
+  /// **'عميلة'**
+  String get roleExperienceClient;
+
+  /// No description provided for @roleExperienceMakeupArtist.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبيرة مكياج'**
+  String get roleExperienceMakeupArtist;
+
+  /// No description provided for @roleExperienceBeautyCenter.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيوتي سنتر'**
+  String get roleExperienceBeautyCenter;
+
+  /// No description provided for @roleExperienceModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'موديل'**
+  String get roleExperienceModel;
+
+  /// No description provided for @roleSwitcherTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل التجربة المصرح بها'**
+  String get roleSwitcherTitle;
+
+  /// No description provided for @roleSwitcherSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب واحد بهوية موحدة مع عزل كامل للبيانات والصلاحيات.'**
+  String get roleSwitcherSubtitle;
+
+  /// No description provided for @roleSwitcherCurrentLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التجربة الحالية'**
+  String get roleSwitcherCurrentLabel;
+
+  /// No description provided for @roleSwitcherClientDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفح الإطلالات وحجز خدمات التجميل.'**
+  String get roleSwitcherClientDesc;
+
+  /// No description provided for @roleSwitcherBusinessDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الخدمات والمواعيد وفريق العمل للبراند.'**
+  String get roleSwitcherBusinessDesc;
+
+  /// No description provided for @roleSwitcherModelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعراض فرص التعاون وإدارة الاتفاقات والأعمال.'**
+  String get roleSwitcherModelDesc;
+
+  /// No description provided for @roleSwitcherAddSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة دور مهني'**
+  String get roleSwitcherAddSectionTitle;
+
+  /// No description provided for @roleSwitcherAddBrand.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ملف براند (خبيرة مكياج أو بيوتي سنتر)'**
+  String get roleSwitcherAddBrand;
+
+  /// No description provided for @roleSwitcherAddModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل كموديل (للبالغين فقط)'**
+  String get roleSwitcherAddModel;
+
+  /// No description provided for @accountHubTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get accountHubTitle;
+
+  /// No description provided for @accountHubGuestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفح كزائرة'**
+  String get accountHubGuestTitle;
+
+  /// No description provided for @accountHubGuestSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنكِ التصفح بحرية، ويُطلب تسجيل الدخول عند الحجز أو الحفظ فقط.'**
+  String get accountHubGuestSubtitle;
+
+  /// No description provided for @accountHubSignInCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول برقم الهاتف'**
+  String get accountHubSignInCta;
+
+  /// No description provided for @accountHubSwitchRoleCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل التجربة'**
+  String get accountHubSwitchRoleCta;
+
+  /// No description provided for @accountHubNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get accountHubNotifications;
+
+  /// No description provided for @accountHubSafety.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأمان والبلاغات'**
+  String get accountHubSafety;
+
+  /// No description provided for @accountHubPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية والتفضيلات'**
+  String get accountHubPrivacy;
+
+  /// No description provided for @accountHubLegalTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الاستخدام'**
+  String get accountHubLegalTerms;
+
+  /// No description provided for @accountHubLegalPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get accountHubLegalPrivacy;
+
+  /// No description provided for @accountHubHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والدعم'**
+  String get accountHubHelp;
+
+  /// No description provided for @accountHubSignedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الخروج بنجاح.'**
+  String get accountHubSignedOut;
+
+  /// No description provided for @restrictedRouteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصول مقيّد'**
+  String get restrictedRouteTitle;
+
+  /// No description provided for @restrictedModelForClientBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات الموديلز وفرص التعاون مخصصة للمهنيين المصرح لهم فقط، ولا يتم عرض أي بيانات للعميلات أو الزائرات.'**
+  String get restrictedModelForClientBody;
+
+  /// No description provided for @restrictedUntrustedBrandBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصول إلى دليل الموديلز والتعاونات يتطلب استكمال متطلبات الثقة المهنية للبراند أولاً.'**
+  String get restrictedUntrustedBrandBody;
+
+  /// No description provided for @restrictedBranchBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا القسم خارج نطاق الفروع المصرح بها لحسابكِ.'**
+  String get restrictedBranchBody;
+
+  /// No description provided for @restrictedBackHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة للرئيسية'**
+  String get restrictedBackHome;
+
+  /// No description provided for @placeholderFeatureSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا القسم قيد البناء وسيتوفر في المرحلة القادمة.'**
+  String get placeholderFeatureSubtitle;
+
+  /// No description provided for @onboardingBrandPlaceholderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ملف البراند'**
+  String get onboardingBrandPlaceholderTitle;
+
+  /// No description provided for @onboardingModelPlaceholderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل كموديل'**
+  String get onboardingModelPlaceholderTitle;
 }
 
 class _AppLocalizationsDelegate
