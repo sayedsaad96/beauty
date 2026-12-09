@@ -1,23 +1,29 @@
 import { useRoutes } from "react-router-dom";
+import { PageState } from "../design/components";
 import { ForbiddenPage } from "../features/auth/ForbiddenPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { MfaPage } from "../features/auth/MfaPage";
 import { SessionExpiredPage } from "../features/auth/SessionExpiredPage";
+import { useAdminAuth } from "../features/auth/useAdminAuth";
 import { AuthGuard } from "./AuthGuard";
 import { Layout } from "./Layout";
+import {
+  ALL_ADMIN_NAV_ITEMS,
+  hasAdminPermission,
+  type AdminPermission,
+} from "./nav";
 
-const sections = [
-  { path: "/", label: "نظرة عامة" },
-  { path: "/accounts", label: "الحسابات" },
-  { path: "/safety", label: "السلامة" },
-  { path: "/content", label: "المحتوى" },
-  { path: "/founder-invites", label: "دعوات المؤسسين" },
-  { path: "/pro-grants", label: "منح الاحتراف" },
-  { path: "/plans", label: "الخطط" },
-  { path: "/system-audit", label: "النظام والتدقيق" },
-] as const;
-
-function Placeholder({ title }: { title: string }) {
+function PermissionGuardedSection({
+  title,
+  requiredPermission,
+}: {
+  title: string;
+  requiredPermission: AdminPermission;
+}) {
+  const { adminMe } = useAdminAuth();
+  if (!hasAdminPermission(adminMe, requiredPermission)) {
+    return <PageState status="forbidden" />;
+  }
   return (
     <>
       <h1>{title}</h1>
@@ -38,7 +44,7 @@ function NotFound() {
   );
 }
 
-export function AppRoutes() {
+export function AppRoutes({ envName }: { envName?: string }) {
   return useRoutes([
     { path: "/login", element: <LoginPage /> },
     { path: "/mfa", element: <MfaPage /> },
@@ -48,11 +54,16 @@ export function AppRoutes() {
       element: <AuthGuard />,
       children: [
         {
-          element: <Layout sections={sections} />,
+          element: <Layout envName={envName} />,
           children: [
-            ...sections.map(({ path, label }) => ({
-              path,
-              element: <Placeholder title={label} />,
+            ...ALL_ADMIN_NAV_ITEMS.map((item) => ({
+              path: item.path,
+              element: (
+                <PermissionGuardedSection
+                  title={item.label}
+                  requiredPermission={item.requiredPermission}
+                />
+              ),
             })),
             { path: "*", element: <NotFound /> },
           ],

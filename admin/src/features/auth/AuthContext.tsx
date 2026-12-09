@@ -64,6 +64,9 @@ export function AdminAuthProvider({
   const [idleWarningSecondsLeft, setIdleWarningSecondsLeft] = useState<
     number | null
   >(null);
+  const [sessionSecondsRemaining, setSessionSecondsRemaining] = useState<
+    number | null
+  >(null);
   const [stepUp, setStepUp] = useState<StepUpRequest | null>(null);
 
   const lastActivityRef = useRef<number>(now());
@@ -120,13 +123,15 @@ export function AdminAuthProvider({
       lastActivityRef.current = now();
       setAdminMe(me);
       setForbiddenRequestId(null);
+      setSessionSecondsRemaining(Math.ceil(idleTimeoutMs / 1000));
       setStatus("authorized");
     } catch {
       setAdminMe(null);
       setForbiddenRequestId(makeRequestRef());
+      setSessionSecondsRemaining(null);
       setStatus("forbidden");
     }
-  }, [adapter, now]);
+  }, [adapter, idleTimeoutMs, now]);
 
   useEffect(() => {
     let active = true;
@@ -168,7 +173,8 @@ export function AdminAuthProvider({
   const extendSession = useCallback(() => {
     lastActivityRef.current = now();
     setIdleWarningSecondsLeft(null);
-  }, [now]);
+    setSessionSecondsRemaining(Math.ceil(idleTimeoutMs / 1000));
+  }, [idleTimeoutMs, now]);
 
   useEffect(() => {
     if (status !== "authorized") return;
@@ -198,12 +204,17 @@ export function AdminAuthProvider({
       if (remaining <= 0) {
         window.clearInterval(timer);
         setIdleWarningSecondsLeft(null);
+        setSessionSecondsRemaining(0);
         setStatus("session_expired");
         void adapter.signOut();
-      } else if (remaining <= idleWarningMs) {
-        setIdleWarningSecondsLeft(Math.ceil(remaining / 1000));
       } else {
-        setIdleWarningSecondsLeft(null);
+        const remainingSec = Math.ceil(remaining / 1000);
+        setSessionSecondsRemaining(remainingSec);
+        if (remaining <= idleWarningMs) {
+          setIdleWarningSecondsLeft(remainingSec);
+        } else {
+          setIdleWarningSecondsLeft(null);
+        }
       }
     }, 1000);
 
@@ -311,6 +322,7 @@ export function AdminAuthProvider({
       verifiedFactorId,
       forbiddenRequestId,
       idleWarningSecondsLeft,
+      sessionSecondsRemaining,
       stepUpOpen: stepUp !== null,
       signIn,
       startTotpEnrollment,
@@ -328,6 +340,7 @@ export function AdminAuthProvider({
       verifiedFactorId,
       forbiddenRequestId,
       idleWarningSecondsLeft,
+      sessionSecondsRemaining,
       stepUp,
       signIn,
       startTotpEnrollment,

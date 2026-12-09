@@ -18,6 +18,7 @@ export interface AdminAuthContextValue {
   verifiedFactorId: string | null;
   forbiddenRequestId: string | null;
   idleWarningSecondsLeft: number | null;
+  sessionSecondsRemaining: number | null;
   stepUpOpen: boolean;
   signIn: (
     email: string,
