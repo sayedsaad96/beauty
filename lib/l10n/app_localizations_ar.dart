@@ -2276,4 +2276,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get portfolioRightsPhotographerConsent =>
       'أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة.';
+
+  @override
+  String get planStatusTitle => 'الخطة والمنح الترويجية';
+
+  @override
+  String get planCurrentSourceLabel => 'مصدر الباقة الحالية';
+
+  @override
+  String get planSourceFree => 'الباقة المجانية';
+
+  @override
+  String get planSourceGrant => 'منحة ترويجية مفعّلة';
+
+  @override
+  String get planSourceTrial => 'فترة تجريبية';
+
+  @override
+  String get planSourcePaid => 'اشتراك مدفوع';
+
+  @override
+  String planDaysRemaining(int days) {
+    return 'متبقي $days يوم';
+  }
+
+  @override
+  String get planExpiredGrantTitle => 'انتهت المنحة الترويجية السابقة';
+
+  @override
+  String get planExpiredGrantBody =>
+      'تبقى بياناتك وأعمالك المنشورة محفوظة كما هي. تُوقَف فقط الإجراءات الجديدة التي تتجاوز حدود الباقة المجانية، ولا تُخصم أي رسوم تلقائياً.';
+
+  @override
+  String get planLimitsTitle => 'الحدود والاستخدام الحالي';
+
+  @override
+  String get planLimitPortfolio => 'الإطلالات المنشورة';
+
+  @override
+  String get planLimitBranches => 'الفروع';
+
+  @override
+  String get planLimitManagers => 'المديرون';
+
+  @override
+  String get planLimitCastings => 'الكاستينغ المنشور هذا الشهر';
+
+  @override
+  String get planLimitInsights => 'مستوى التحليلات';
+
+  @override
+  String get planInsightsBasic => 'أساسية';
+
+  @override
+  String get planInsightsExtended => 'ممتدة (90 يوماً)';
+
+  @override
+  String get planPostExpiryTitle => 'ماذا يحدث بعد انتهاء أي منحة؟';
+
+  @override
+  String get planPostExpiryBody =>
+      'تبقى بياناتك وحجوزاتك وأعمالك كما هي، وتُمنع فقط الإجراءات الجديدة التي تتجاوز الحد المجاني، ولا تُخصم أي رسوم تلقائياً.';
+
+  @override
+  String get planSubscriptionsDisabledNote =>
+      'الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق.';
 }

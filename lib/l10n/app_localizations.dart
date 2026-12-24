@@ -4385,6 +4385,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة.'**
   String get portfolioRightsPhotographerConsent;
+
+  /// No description provided for @planStatusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة والمنح الترويجية'**
+  String get planStatusTitle;
+
+  /// No description provided for @planCurrentSourceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر الباقة الحالية'**
+  String get planCurrentSourceLabel;
+
+  /// No description provided for @planSourceFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباقة المجانية'**
+  String get planSourceFree;
+
+  /// No description provided for @planSourceGrant.
+  ///
+  /// In ar, this message translates to:
+  /// **'منحة ترويجية مفعّلة'**
+  String get planSourceGrant;
+
+  /// No description provided for @planSourceTrial.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة تجريبية'**
+  String get planSourceTrial;
+
+  /// No description provided for @planSourcePaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراك مدفوع'**
+  String get planSourcePaid;
+
+  /// No description provided for @planDaysRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي {days} يوم'**
+  String planDaysRemaining(int days);
+
+  /// No description provided for @planExpiredGrantTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت المنحة الترويجية السابقة'**
+  String get planExpiredGrantTitle;
+
+  /// No description provided for @planExpiredGrantBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقى بياناتك وأعمالك المنشورة محفوظة كما هي. تُوقَف فقط الإجراءات الجديدة التي تتجاوز حدود الباقة المجانية، ولا تُخصم أي رسوم تلقائياً.'**
+  String get planExpiredGrantBody;
+
+  /// No description provided for @planLimitsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود والاستخدام الحالي'**
+  String get planLimitsTitle;
+
+  /// No description provided for @planLimitPortfolio.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإطلالات المنشورة'**
+  String get planLimitPortfolio;
+
+  /// No description provided for @planLimitBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع'**
+  String get planLimitBranches;
+
+  /// No description provided for @planLimitManagers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المديرون'**
+  String get planLimitManagers;
+
+  /// No description provided for @planLimitCastings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاستينغ المنشور هذا الشهر'**
+  String get planLimitCastings;
+
+  /// No description provided for @planLimitInsights.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى التحليلات'**
+  String get planLimitInsights;
+
+  /// No description provided for @planInsightsBasic.
+  ///
+  /// In ar, this message translates to:
+  /// **'أساسية'**
+  String get planInsightsBasic;
+
+  /// No description provided for @planInsightsExtended.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممتدة (90 يوماً)'**
+  String get planInsightsExtended;
+
+  /// No description provided for @planPostExpiryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا يحدث بعد انتهاء أي منحة؟'**
+  String get planPostExpiryTitle;
+
+  /// No description provided for @planPostExpiryBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقى بياناتك وحجوزاتك وأعمالك كما هي، وتُمنع فقط الإجراءات الجديدة التي تتجاوز الحد المجاني، ولا تُخصم أي رسوم تلقائياً.'**
+  String get planPostExpiryBody;
+
+  /// No description provided for @planSubscriptionsDisabledNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق.'**
+  String get planSubscriptionsDisabledNote;
 }
 
 class _AppLocalizationsDelegate

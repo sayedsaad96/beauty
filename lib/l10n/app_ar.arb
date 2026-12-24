@@ -842,5 +842,33 @@
   "portfolioRightsFallbackBody": "أقر بأنني أملك حقوق استخدام الصورة وحصلت على موافقة جميع الأشخاص الظاهرين فيها.",
   "portfolioRightsDocMissing": "تعذّر تحميل مستند إقرار الحقوق المنشور حالياً.",
   "portfolioRightsSubjectsConsent": "أؤكد الحصول على موافقة جميع الأشخاص الظاهرين في الصورة.",
-  "portfolioRightsPhotographerConsent": "أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة."
+  "portfolioRightsPhotographerConsent": "أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة.",
+
+  "planStatusTitle": "الخطة والمنح الترويجية",
+  "planCurrentSourceLabel": "مصدر الباقة الحالية",
+  "planSourceFree": "الباقة المجانية",
+  "planSourceGrant": "منحة ترويجية مفعّلة",
+  "planSourceTrial": "فترة تجريبية",
+  "planSourcePaid": "اشتراك مدفوع",
+  "planDaysRemaining": "متبقي {days} يوم",
+  "@planDaysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planExpiredGrantTitle": "انتهت المنحة الترويجية السابقة",
+  "planExpiredGrantBody": "تبقى بياناتك وأعمالك المنشورة محفوظة كما هي. تُوقَف فقط الإجراءات الجديدة التي تتجاوز حدود الباقة المجانية، ولا تُخصم أي رسوم تلقائياً.",
+  "planLimitsTitle": "الحدود والاستخدام الحالي",
+  "planLimitPortfolio": "الإطلالات المنشورة",
+  "planLimitBranches": "الفروع",
+  "planLimitManagers": "المديرون",
+  "planLimitCastings": "الكاستينغ المنشور هذا الشهر",
+  "planLimitInsights": "مستوى التحليلات",
+  "planInsightsBasic": "أساسية",
+  "planInsightsExtended": "ممتدة (90 يوماً)",
+  "planPostExpiryTitle": "ماذا يحدث بعد انتهاء أي منحة؟",
+  "planPostExpiryBody": "تبقى بياناتك وحجوزاتك وأعمالك كما هي، وتُمنع فقط الإجراءات الجديدة التي تتجاوز الحد المجاني، ولا تُخصم أي رسوم تلقائياً.",
+  "planSubscriptionsDisabledNote": "الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق."
 }
