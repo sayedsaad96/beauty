@@ -1064,5 +1064,10 @@
   "todayNoActionsEmpty": "لا توجد إجراءات مطلوبة اليوم.",
   "todayActionApproval": "بانتظار الموافقة",
   "todayActionDeposit": "بانتظار تأكيد العربون",
-  "todayActionHoldExpiring": "مهلة العربون قاربت على الانتهاء"
+  "todayActionHoldExpiring": "مهلة العربون قاربت على الانتهاء",
+
+  "calendarTitle": "التقويم الموحّد",
+  "calendarDay": "يوم",
+  "calendarWeek": "أسبوع",
+  "calendarEmpty": "لا توجد مواعيد أو فترات حظر في هذه الفترة."
 }

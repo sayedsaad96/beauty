@@ -21,6 +21,7 @@ import 'package:beauty/features/brand_settings/presentation/brand_settings_scree
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/business_dashboard/presentation/today_dashboard_screen.dart';
+import 'package:beauty/features/calendar/presentation/business_calendar_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
@@ -728,8 +729,9 @@ GoRouter createAppRouter({
                     onShareBrandLink: () => context.push(
                       '${AppRoutes.businessShareLink}?brandId=$brandId',
                     ),
-                    onOpenBooking: (id) =>
-                        context.push('${AppRoutes.businessBookings}/$id?brandId=$brandId'),
+                    onOpenBooking: (id) => context.push(
+                      '${AppRoutes.businessBookings}/$id?brandId=$brandId',
+                    ),
                     onOpenPlan: () => context.push(
                       '${AppRoutes.businessPlan}?brandId=$brandId',
                     ),
@@ -743,9 +745,36 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.muaCalendar,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessCalendar,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => !m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessCalendar,
+                    );
+                  }
+                  return BusinessCalendarScreen(
+                    brandId: brandId,
+                    onOpenBooking: (id) => context.push(
+                      '${AppRoutes.businessBookings}/$id?brandId=$brandId',
+                    ),
+                    onQuickAddManualBooking: () => context.push(
+                      '${AppRoutes.businessManualBooking}?brandId=$brandId',
+                    ),
+                    onBlockTime: () => context.push(
+                      '${AppRoutes.businessResources}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -839,8 +868,9 @@ GoRouter createAppRouter({
                     onShareBrandLink: () => context.push(
                       '${AppRoutes.businessShareLink}?brandId=$brandId',
                     ),
-                    onOpenBooking: (id) =>
-                        context.push('${AppRoutes.businessBookings}/$id?brandId=$brandId'),
+                    onOpenBooking: (id) => context.push(
+                      '${AppRoutes.businessBookings}/$id?brandId=$brandId',
+                    ),
                     onOpenPlan: () => context.push(
                       '${AppRoutes.businessPlan}?brandId=$brandId',
                     ),
@@ -854,9 +884,36 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.centerCalendar,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessCalendar,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessCalendar,
+                    );
+                  }
+                  return BusinessCalendarScreen(
+                    brandId: brandId,
+                    onOpenBooking: (id) => context.push(
+                      '${AppRoutes.businessBookings}/$id?brandId=$brandId',
+                    ),
+                    onQuickAddManualBooking: () => context.push(
+                      '${AppRoutes.businessManualBooking}?brandId=$brandId',
+                    ),
+                    onBlockTime: () => context.push(
+                      '${AppRoutes.businessResources}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),

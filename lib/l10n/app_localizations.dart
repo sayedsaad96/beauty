@@ -5339,6 +5339,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مهلة العربون قاربت على الانتهاء'**
   String get todayActionHoldExpiring;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم الموحّد'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم'**
+  String get calendarDay;
+
+  /// No description provided for @calendarWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get calendarWeek;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد أو فترات حظر في هذه الفترة.'**
+  String get calendarEmpty;
 }
 
 class _AppLocalizationsDelegate

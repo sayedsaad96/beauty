@@ -2789,4 +2789,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get todayActionHoldExpiring => 'مهلة العربون قاربت على الانتهاء';
+
+  @override
+  String get calendarTitle => 'التقويم الموحّد';
+
+  @override
+  String get calendarDay => 'يوم';
+
+  @override
+  String get calendarWeek => 'أسبوع';
+
+  @override
+  String get calendarEmpty => 'لا توجد مواعيد أو فترات حظر في هذه الفترة.';
 }
