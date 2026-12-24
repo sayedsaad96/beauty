@@ -11,6 +11,7 @@ import { FlagsConfigPage } from "../features/flags-config/FlagsConfigPage";
 import { Account360Page } from "../features/accounts/Account360Page";
 import { AccountsPage } from "../features/accounts/AccountsPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
+import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
 import { EmergencyPage } from "../features/recovery-emergency/EmergencyPage";
@@ -73,6 +74,10 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <OverviewPage />
                 ) : item.id === "accounts-list" ? (
                   <AccountsPage />
+                ) : item.id === "safety-reports" ? (
+                  <ModerationPage mode="reports" />
+                ) : item.id === "safety-appeals" ? (
+                  <ModerationPage mode="appeals" />
                 ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
