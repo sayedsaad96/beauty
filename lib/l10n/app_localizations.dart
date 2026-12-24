@@ -7157,6 +7157,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حفظ إعدادات الإعلان.'**
   String get modelOpenCallSavedToast;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get notificationsFilterAll;
+
+  /// No description provided for @notificationsFilterBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجوزات'**
+  String get notificationsFilterBooking;
+
+  /// No description provided for @notificationsFilterCollab.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get notificationsFilterCollab;
+
+  /// No description provided for @notificationsFilterSafety.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلامة'**
+  String get notificationsFilterSafety;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات حالياً.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsDisabledNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل صندوق الإشعارات داخل التطبيق حتى عند إيقاف الإشعارات الخارجية.'**
+  String get notificationsDisabledNote;
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل تنبيهات الحجوزات والتعاونات'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصلكِ التحديثات داخل صندوق الإشعارات دائماً. يمكنكِ تفعيل التنبيهات الخارجية لاحقاً من إعدادات الجهاز، ولا نضمن وصول التنبيهات الفوري عبر الشبكة.'**
+  String get notificationsPermissionBody;
+
+  /// No description provided for @notificationsPermissionAllow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get notificationsPermissionAllow;
+
+  /// No description provided for @notificationsPermissionLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get notificationsPermissionLater;
+
+  /// No description provided for @notificationsOpenSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح إعدادات الإشعارات'**
+  String get notificationsOpenSettings;
 }
 
 class _AppLocalizationsDelegate

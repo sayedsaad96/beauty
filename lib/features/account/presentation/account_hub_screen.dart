@@ -12,6 +12,7 @@ import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/features/auth/data/auth_repository.dart';
 import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:beauty/features/legal/presentation/legal_document_sheet.dart';
+import 'package:beauty/features/notifications/data/push_token_manager.dart';
 import 'package:beauty/features/role_switch/domain/capabilities.dart';
 import 'package:beauty/features/role_switch/presentation/capabilities_provider.dart';
 import 'package:beauty/features/role_switch/presentation/role_switcher_sheet.dart';
@@ -51,6 +52,11 @@ class AccountHubScreen extends ConsumerWidget {
       destructive: true,
     );
     if (confirmed == null || !context.mounted) return;
+    try {
+      await ref.read(pushTokenManagerProvider).unregisterCurrentDevice();
+    } catch (_) {
+      // Sign-out always proceeds even if device unregister fails offline.
+    }
     await ref.read(authRepositoryProvider).signOut();
     await ref.read(activeExperienceProvider.notifier).clearLocal();
     if (!context.mounted) return;

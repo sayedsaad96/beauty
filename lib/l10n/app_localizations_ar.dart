@@ -3762,4 +3762,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modelOpenCallSavedToast => 'تم حفظ إعدادات الإعلان.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationsFilterAll => 'الكل';
+
+  @override
+  String get notificationsFilterBooking => 'الحجوزات';
+
+  @override
+  String get notificationsFilterCollab => 'التعاونات';
+
+  @override
+  String get notificationsFilterSafety => 'السلامة';
+
+  @override
+  String get notificationsEmpty => 'لا توجد إشعارات حالياً.';
+
+  @override
+  String get notificationsDisabledNote =>
+      'يعمل صندوق الإشعارات داخل التطبيق حتى عند إيقاف الإشعارات الخارجية.';
+
+  @override
+  String get notificationsPermissionTitle =>
+      'تفعيل تنبيهات الحجوزات والتعاونات';
+
+  @override
+  String get notificationsPermissionBody =>
+      'تصلكِ التحديثات داخل صندوق الإشعارات دائماً. يمكنكِ تفعيل التنبيهات الخارجية لاحقاً من إعدادات الجهاز، ولا نضمن وصول التنبيهات الفوري عبر الشبكة.';
+
+  @override
+  String get notificationsPermissionAllow => 'متابعة';
+
+  @override
+  String get notificationsPermissionLater => 'ليس الآن';
+
+  @override
+  String get notificationsOpenSettings => 'فتح إعدادات الإشعارات';
 }

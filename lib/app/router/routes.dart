@@ -53,6 +53,7 @@ import 'package:beauty/features/model/onboarding/presentation/model_onboarding_s
 import 'package:beauty/features/model/profile/presentation/model_open_call_screen.dart';
 import 'package:beauty/features/model/profile/presentation/model_portfolio_screen.dart';
 import 'package:beauty/features/model/profile/presentation/model_profile_screen.dart';
+import 'package:beauty/features/notifications/presentation/notifications_inbox_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
@@ -836,6 +837,15 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: '/notifications',
+        builder: (context, state) => NotificationsInboxScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onOpenRoute: (route) => context.push(route),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.accountProfile,
         builder: (context, state) => EditProfileScreen(
           onBack: () => context.canPop()
@@ -908,6 +918,7 @@ GoRouter createAppRouter({
                       queryParameters: {'returnTo': AppRoutes.clientHome},
                     ).toString(),
                   ),
+                  onOpenNotifications: () => context.push('/notifications'),
                   onOpenCategory: (categoryId) => context.go(
                     Uri(
                       path: AppRoutes.clientExplore,

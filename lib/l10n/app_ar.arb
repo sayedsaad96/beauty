@@ -1428,5 +1428,19 @@
   "modelOpenCallTitle": "إعلان الاستعداد للتعاون",
   "modelOpenCallActiveSwitch": "تفعيل الإعلان في الدليل المهني",
   "modelOpenCallAvailabilityLabel": "ملاحظة التوافر",
-  "modelOpenCallSavedToast": "تم حفظ إعدادات الإعلان."
+  "modelOpenCallSavedToast": "تم حفظ إعدادات الإعلان.",
+
+  "notificationsTitle": "الإشعارات",
+  "notificationsMarkAllRead": "تحديد الكل كمقروء",
+  "notificationsFilterAll": "الكل",
+  "notificationsFilterBooking": "الحجوزات",
+  "notificationsFilterCollab": "التعاونات",
+  "notificationsFilterSafety": "السلامة",
+  "notificationsEmpty": "لا توجد إشعارات حالياً.",
+  "notificationsDisabledNote": "يعمل صندوق الإشعارات داخل التطبيق حتى عند إيقاف الإشعارات الخارجية.",
+  "notificationsPermissionTitle": "تفعيل تنبيهات الحجوزات والتعاونات",
+  "notificationsPermissionBody": "تصلكِ التحديثات داخل صندوق الإشعارات دائماً. يمكنكِ تفعيل التنبيهات الخارجية لاحقاً من إعدادات الجهاز، ولا نضمن وصول التنبيهات الفوري عبر الشبكة.",
+  "notificationsPermissionAllow": "متابعة",
+  "notificationsPermissionLater": "ليس الآن",
+  "notificationsOpenSettings": "فتح إعدادات الإشعارات"
 }
