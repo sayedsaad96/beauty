@@ -3578,4 +3578,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String modelOppsSlotsLeft(int count) {
     return 'متبقي $count مقعد';
   }
+
+  @override
+  String get modelAppsTitle => 'طلباتي ودعواتي';
+
+  @override
+  String get modelAppsTabApplied => 'الطلبات';
+
+  @override
+  String get modelAppsTabInvited => 'الدعوات';
+
+  @override
+  String get modelAppsEmpty => 'لا توجد عناصر في هذا القسم حالياً.';
+
+  @override
+  String get modelAppsWithdrawCta => 'سحب الطلب';
+
+  @override
+  String get modelAppsDeclineCta => 'رفض الدعوة';
+
+  @override
+  String get modelAppsAcceptOfferCta => 'قبول العرض';
+
+  @override
+  String get modelAppsCounterCta => 'عرض مضاد';
+
+  @override
+  String get modelAppsPendingProposal =>
+      'بانتظار إرسال البنود من الموقّع المصرَّح له لدى البراند.';
+
+  @override
+  String get modelAppsTermsChanged =>
+      'تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً.';
 }

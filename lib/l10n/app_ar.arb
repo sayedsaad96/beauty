@@ -1368,5 +1368,16 @@
         "type": "int"
       }
     }
-  }
+  },
+
+  "modelAppsTitle": "طلباتي ودعواتي",
+  "modelAppsTabApplied": "الطلبات",
+  "modelAppsTabInvited": "الدعوات",
+  "modelAppsEmpty": "لا توجد عناصر في هذا القسم حالياً.",
+  "modelAppsWithdrawCta": "سحب الطلب",
+  "modelAppsDeclineCta": "رفض الدعوة",
+  "modelAppsAcceptOfferCta": "قبول العرض",
+  "modelAppsCounterCta": "عرض مضاد",
+  "modelAppsPendingProposal": "بانتظار إرسال البنود من الموقّع المصرَّح له لدى البراند.",
+  "modelAppsTermsChanged": "تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً."
 }

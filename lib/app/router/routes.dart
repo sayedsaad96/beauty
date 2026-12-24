@@ -44,6 +44,7 @@ import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
 import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
+import 'package:beauty/features/model/applications/presentation/model_applications_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_casting_detail_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_opportunities_screen.dart';
 import 'package:beauty/features/model/onboarding/presentation/model_onboarding_screen.dart';
@@ -1328,8 +1329,9 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.modelApplications,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navModelApplications,
+                builder: (context, state) => ModelApplicationsScreen(
+                  onOpenAgreement: (agId) =>
+                      context.push('/collabs/$agId?view=model'),
                 ),
               ),
             ],

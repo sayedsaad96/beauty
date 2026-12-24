@@ -6821,6 +6821,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متبقي {count} مقعد'**
   String modelOppsSlotsLeft(int count);
+
+  /// No description provided for @modelAppsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي ودعواتي'**
+  String get modelAppsTitle;
+
+  /// No description provided for @modelAppsTabApplied.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get modelAppsTabApplied;
+
+  /// No description provided for @modelAppsTabInvited.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعوات'**
+  String get modelAppsTabInvited;
+
+  /// No description provided for @modelAppsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عناصر في هذا القسم حالياً.'**
+  String get modelAppsEmpty;
+
+  /// No description provided for @modelAppsWithdrawCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الطلب'**
+  String get modelAppsWithdrawCta;
+
+  /// No description provided for @modelAppsDeclineCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الدعوة'**
+  String get modelAppsDeclineCta;
+
+  /// No description provided for @modelAppsAcceptOfferCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول العرض'**
+  String get modelAppsAcceptOfferCta;
+
+  /// No description provided for @modelAppsCounterCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض مضاد'**
+  String get modelAppsCounterCta;
+
+  /// No description provided for @modelAppsPendingProposal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار إرسال البنود من الموقّع المصرَّح له لدى البراند.'**
+  String get modelAppsPendingProposal;
+
+  /// No description provided for @modelAppsTermsChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً.'**
+  String get modelAppsTermsChanged;
 }
 
 class _AppLocalizationsDelegate
