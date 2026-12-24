@@ -2074,4 +2074,97 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resourcesSavedToast => 'تم حفظ المورد بنجاح.';
+
+  @override
+  String get teamTitle => 'الفريق والصلاحيات';
+
+  @override
+  String get teamInviteCta => 'إنشاء رابط دعوة مدير';
+
+  @override
+  String get teamInviteNote =>
+      'تتم مشاركة رابط الدعوة يدوياً عبر واتساب أو قائمة المشاركة ولا تُرسل رسائل نصية تلقائية.';
+
+  @override
+  String get teamInviteReadyTitle => 'رابط الدعوة جاهز للمشاركة';
+
+  @override
+  String get teamInviteShareCta => 'مشاركة رابط الدعوة';
+
+  @override
+  String get teamInviteCopyCta => 'نسخ الرابط';
+
+  @override
+  String get teamInviteCopied => 'تم نسخ رابط الدعوة.';
+
+  @override
+  String get teamQuotaExceeded =>
+      'وصلتِ للحد الأقصى للمديرين في خطتكِ الحالية. تبقى الصلاحيات الحالية كما هي.';
+
+  @override
+  String get teamEmptyState => 'لا يوجد أعضاء فريق مضافون بعد.';
+
+  @override
+  String get teamRoleOwner => 'مالك';
+
+  @override
+  String get teamRoleManager => 'مدير';
+
+  @override
+  String get teamStatusActive => 'نشط';
+
+  @override
+  String get teamStatusInvited => 'مدعو (بانتظار القبول)';
+
+  @override
+  String get teamStatusRevoked => 'ملغى';
+
+  @override
+  String get teamManagePermissions => 'تعديل الصلاحيات';
+
+  @override
+  String get teamRevokeCta => 'إلغاء العضوية';
+
+  @override
+  String get teamRevokeConfirmTitle => 'إلغاء عضوية المدير';
+
+  @override
+  String get teamRevokeConfirmBody =>
+      'سيتم إيقاف وصول هذا العضو فوراً لجميع الفروع.';
+
+  @override
+  String get teamPermissionsSaved => 'تم حفظ الصلاحيات بنجاح.';
+
+  @override
+  String get teamRevokedToast => 'تم إلغاء العضوية بنجاح.';
+
+  @override
+  String get teamBranchLabel => 'الفرع';
+
+  @override
+  String get teamGroupBookings => 'الحجوزات';
+
+  @override
+  String get teamGroupDeposits => 'العربون';
+
+  @override
+  String get teamGroupServices => 'الخدمات';
+
+  @override
+  String get teamGroupPricing => 'التسعير';
+
+  @override
+  String get teamGroupResources => 'الموارد';
+
+  @override
+  String get teamGroupMedia => 'المعرض والوسائط';
+
+  @override
+  String get teamGroupCrm => 'العملاء';
+
+  @override
+  String get teamGroupReviews => 'التقييمات';
+
+  @override
+  String get teamGroupCollabs => 'التعاونات';
 }

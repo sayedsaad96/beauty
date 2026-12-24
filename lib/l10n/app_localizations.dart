@@ -4007,6 +4007,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حفظ المورد بنجاح.'**
   String get resourcesSavedToast;
+
+  /// No description provided for @teamTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفريق والصلاحيات'**
+  String get teamTitle;
+
+  /// No description provided for @teamInviteCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء رابط دعوة مدير'**
+  String get teamInviteCta;
+
+  /// No description provided for @teamInviteNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تتم مشاركة رابط الدعوة يدوياً عبر واتساب أو قائمة المشاركة ولا تُرسل رسائل نصية تلقائية.'**
+  String get teamInviteNote;
+
+  /// No description provided for @teamInviteReadyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط الدعوة جاهز للمشاركة'**
+  String get teamInviteReadyTitle;
+
+  /// No description provided for @teamInviteShareCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط الدعوة'**
+  String get teamInviteShareCta;
+
+  /// No description provided for @teamInviteCopyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get teamInviteCopyCta;
+
+  /// No description provided for @teamInviteCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ رابط الدعوة.'**
+  String get teamInviteCopied;
+
+  /// No description provided for @teamQuotaExceeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتِ للحد الأقصى للمديرين في خطتكِ الحالية. تبقى الصلاحيات الحالية كما هي.'**
+  String get teamQuotaExceeded;
+
+  /// No description provided for @teamEmptyState.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أعضاء فريق مضافون بعد.'**
+  String get teamEmptyState;
+
+  /// No description provided for @teamRoleOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالك'**
+  String get teamRoleOwner;
+
+  /// No description provided for @teamRoleManager.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدير'**
+  String get teamRoleManager;
+
+  /// No description provided for @teamStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get teamStatusActive;
+
+  /// No description provided for @teamStatusInvited.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدعو (بانتظار القبول)'**
+  String get teamStatusInvited;
+
+  /// No description provided for @teamStatusRevoked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get teamStatusRevoked;
+
+  /// No description provided for @teamManagePermissions.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الصلاحيات'**
+  String get teamManagePermissions;
+
+  /// No description provided for @teamRevokeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء العضوية'**
+  String get teamRevokeCta;
+
+  /// No description provided for @teamRevokeConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء عضوية المدير'**
+  String get teamRevokeConfirmTitle;
+
+  /// No description provided for @teamRevokeConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم إيقاف وصول هذا العضو فوراً لجميع الفروع.'**
+  String get teamRevokeConfirmBody;
+
+  /// No description provided for @teamPermissionsSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ الصلاحيات بنجاح.'**
+  String get teamPermissionsSaved;
+
+  /// No description provided for @teamRevokedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء العضوية بنجاح.'**
+  String get teamRevokedToast;
+
+  /// No description provided for @teamBranchLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع'**
+  String get teamBranchLabel;
+
+  /// No description provided for @teamGroupBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجوزات'**
+  String get teamGroupBookings;
+
+  /// No description provided for @teamGroupDeposits.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربون'**
+  String get teamGroupDeposits;
+
+  /// No description provided for @teamGroupServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get teamGroupServices;
+
+  /// No description provided for @teamGroupPricing.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسعير'**
+  String get teamGroupPricing;
+
+  /// No description provided for @teamGroupResources.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموارد'**
+  String get teamGroupResources;
+
+  /// No description provided for @teamGroupMedia.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرض والوسائط'**
+  String get teamGroupMedia;
+
+  /// No description provided for @teamGroupCrm.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملاء'**
+  String get teamGroupCrm;
+
+  /// No description provided for @teamGroupReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get teamGroupReviews;
+
+  /// No description provided for @teamGroupCollabs.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get teamGroupCollabs;
 }
 
 class _AppLocalizationsDelegate
