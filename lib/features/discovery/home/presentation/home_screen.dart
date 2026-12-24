@@ -7,6 +7,7 @@ import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/discovery/collections/presentation/editorial_collections_rail.dart';
 import 'package:beauty/features/discovery/home/data/home_repository.dart';
 import 'package:beauty/features/discovery/home/domain/home_models.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -222,6 +223,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                   ),
                 const SizedBox(height: BeautySpacing.space20),
+                const EditorialCollectionsRail(),
                 if (collectionsEnabled && data.collections.isNotEmpty) ...[
                   Text(l10n.homeCollectionsTitle, style: textTheme.titleLarge),
                   const SizedBox(height: BeautySpacing.space8),
