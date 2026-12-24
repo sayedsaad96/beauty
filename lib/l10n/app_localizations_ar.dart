@@ -3108,4 +3108,133 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get directoryCapReached => 'تم الوصول للحد الأقصى لصفحات الدليل.';
+
+  @override
+  String get castingsTitle => 'الكاستينغ';
+
+  @override
+  String get castingsCreateCta => 'إنشاء كاستينغ';
+
+  @override
+  String get castingsEditTitle => 'تعديل الكاستينغ';
+
+  @override
+  String get castingsEmpty => 'لا توجد كاستينغ مسجّلة بعد.';
+
+  @override
+  String get castingsFilledBadge => 'اكتمل العدد';
+
+  @override
+  String get castingsPendingReviewNote =>
+      'يظهر هذا الكاستينغ للبراند فقط حتى إتمام مراجعة الكاستينغ الأول من فريق السلامة.';
+
+  @override
+  String get castingsChangesRequestedTitle => 'مطلوب تعديلات من فريق السلامة';
+
+  @override
+  String get castingsRejectedTitle => 'تم رفض نشر الكاستينغ';
+
+  @override
+  String get castingsQuotaExceeded =>
+      'وصلتِ للحد الشهري لنشر الكاستينغ في خطتك الحالية.';
+
+  @override
+  String get castingsStepIdea => 'الفكرة والوصف';
+
+  @override
+  String get castingsStepVenue => 'المكان والوقت';
+
+  @override
+  String get castingsStepTerms => 'الموديلز والمقابل';
+
+  @override
+  String get castingsTitleLabel => 'عنوان الكاستينغ';
+
+  @override
+  String get castingsDescriptionLabel => 'وصف الكاستينغ';
+
+  @override
+  String get castingsWorkTypeLabel => 'نوع العمل';
+
+  @override
+  String get castingsVenueTypeLabel => 'نوع المكان المهني';
+
+  @override
+  String get castingsVenueStudio => 'استوديو';
+
+  @override
+  String get castingsVenueSalon => 'مقر الصالون';
+
+  @override
+  String get castingsVenueProfessional => 'مكان مهني مرخّص';
+
+  @override
+  String get castingsVenueNameLabel => 'اسم المكان';
+
+  @override
+  String get castingsVenueAddressLabel => 'العنوان التفصيلي للمكان';
+
+  @override
+  String get castingsBranchLabel => 'الفرع';
+
+  @override
+  String get castingsAreaLabel => 'المنطقة';
+
+  @override
+  String get castingsStartsAtLabel => 'تاريخ ووقت البدء';
+
+  @override
+  String get castingsEndsAtLabel => 'تاريخ ووقت الانتهاء';
+
+  @override
+  String get castingsSlotsLabel => 'عدد الموديلز المطلوب';
+
+  @override
+  String get castingsCompSummaryLabel => 'ملخص المقابل';
+
+  @override
+  String get castingsVisibilityLabel => 'نطاق الظهور';
+
+  @override
+  String get castingsVisibilityPublic => 'مفتوح للموديلز المؤهلات';
+
+  @override
+  String get castingsVisibilityInviteOnly => 'بدعوة خاصة فقط';
+
+  @override
+  String get castingsSaveDraftCta => 'حفظ كمسودة';
+
+  @override
+  String get castingsPublishCta => 'نشر الكاستينغ';
+
+  @override
+  String get castingsSubmitReviewCta => 'إرسال للمراجعة';
+
+  @override
+  String get castingsCloseCta => 'إغلاق باب التقديم';
+
+  @override
+  String get castingsCancelCta => 'إلغاء الكاستينغ';
+
+  @override
+  String get castingsCancelConfirmTitle => 'إلغاء الكاستينغ';
+
+  @override
+  String get castingsCancelConfirmBody =>
+      'سيؤدي إلغاء الكاستينغ إلى إغلاق جميع الطلبات والدعوات المفتوحة المرتبطة به.';
+
+  @override
+  String get castingsViewAppsCta => 'الطلبات';
+
+  @override
+  String get castingsSavedToast => 'تم حفظ مسودة الكاستينغ.';
+
+  @override
+  String get castingsPublishedToast => 'تم إرسال الكاستينغ بنجاح.';
+
+  @override
+  String get castingsClosedToast => 'تم إغلاق الكاستينغ.';
+
+  @override
+  String get castingsCancelledToast => 'تم إلغاء الكاستينغ.';
 }

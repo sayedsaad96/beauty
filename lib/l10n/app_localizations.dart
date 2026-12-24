@@ -5945,6 +5945,258 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم الوصول للحد الأقصى لصفحات الدليل.'**
   String get directoryCapReached;
+
+  /// No description provided for @castingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاستينغ'**
+  String get castingsTitle;
+
+  /// No description provided for @castingsCreateCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء كاستينغ'**
+  String get castingsCreateCta;
+
+  /// No description provided for @castingsEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الكاستينغ'**
+  String get castingsEditTitle;
+
+  /// No description provided for @castingsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كاستينغ مسجّلة بعد.'**
+  String get castingsEmpty;
+
+  /// No description provided for @castingsFilledBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل العدد'**
+  String get castingsFilledBadge;
+
+  /// No description provided for @castingsPendingReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر هذا الكاستينغ للبراند فقط حتى إتمام مراجعة الكاستينغ الأول من فريق السلامة.'**
+  String get castingsPendingReviewNote;
+
+  /// No description provided for @castingsChangesRequestedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب تعديلات من فريق السلامة'**
+  String get castingsChangesRequestedTitle;
+
+  /// No description provided for @castingsRejectedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض نشر الكاستينغ'**
+  String get castingsRejectedTitle;
+
+  /// No description provided for @castingsQuotaExceeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتِ للحد الشهري لنشر الكاستينغ في خطتك الحالية.'**
+  String get castingsQuotaExceeded;
+
+  /// No description provided for @castingsStepIdea.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفكرة والوصف'**
+  String get castingsStepIdea;
+
+  /// No description provided for @castingsStepVenue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان والوقت'**
+  String get castingsStepVenue;
+
+  /// No description provided for @castingsStepTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديلز والمقابل'**
+  String get castingsStepTerms;
+
+  /// No description provided for @castingsTitleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الكاستينغ'**
+  String get castingsTitleLabel;
+
+  /// No description provided for @castingsDescriptionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف الكاستينغ'**
+  String get castingsDescriptionLabel;
+
+  /// No description provided for @castingsWorkTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع العمل'**
+  String get castingsWorkTypeLabel;
+
+  /// No description provided for @castingsVenueTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المكان المهني'**
+  String get castingsVenueTypeLabel;
+
+  /// No description provided for @castingsVenueStudio.
+  ///
+  /// In ar, this message translates to:
+  /// **'استوديو'**
+  String get castingsVenueStudio;
+
+  /// No description provided for @castingsVenueSalon.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقر الصالون'**
+  String get castingsVenueSalon;
+
+  /// No description provided for @castingsVenueProfessional.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان مهني مرخّص'**
+  String get castingsVenueProfessional;
+
+  /// No description provided for @castingsVenueNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المكان'**
+  String get castingsVenueNameLabel;
+
+  /// No description provided for @castingsVenueAddressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان التفصيلي للمكان'**
+  String get castingsVenueAddressLabel;
+
+  /// No description provided for @castingsBranchLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع'**
+  String get castingsBranchLabel;
+
+  /// No description provided for @castingsAreaLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة'**
+  String get castingsAreaLabel;
+
+  /// No description provided for @castingsStartsAtLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ ووقت البدء'**
+  String get castingsStartsAtLabel;
+
+  /// No description provided for @castingsEndsAtLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ ووقت الانتهاء'**
+  String get castingsEndsAtLabel;
+
+  /// No description provided for @castingsSlotsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الموديلز المطلوب'**
+  String get castingsSlotsLabel;
+
+  /// No description provided for @castingsCompSummaryLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص المقابل'**
+  String get castingsCompSummaryLabel;
+
+  /// No description provided for @castingsVisibilityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطاق الظهور'**
+  String get castingsVisibilityLabel;
+
+  /// No description provided for @castingsVisibilityPublic.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح للموديلز المؤهلات'**
+  String get castingsVisibilityPublic;
+
+  /// No description provided for @castingsVisibilityInviteOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدعوة خاصة فقط'**
+  String get castingsVisibilityInviteOnly;
+
+  /// No description provided for @castingsSaveDraftCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كمسودة'**
+  String get castingsSaveDraftCta;
+
+  /// No description provided for @castingsPublishCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر الكاستينغ'**
+  String get castingsPublishCta;
+
+  /// No description provided for @castingsSubmitReviewCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال للمراجعة'**
+  String get castingsSubmitReviewCta;
+
+  /// No description provided for @castingsCloseCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق باب التقديم'**
+  String get castingsCloseCta;
+
+  /// No description provided for @castingsCancelCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكاستينغ'**
+  String get castingsCancelCta;
+
+  /// No description provided for @castingsCancelConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكاستينغ'**
+  String get castingsCancelConfirmTitle;
+
+  /// No description provided for @castingsCancelConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيؤدي إلغاء الكاستينغ إلى إغلاق جميع الطلبات والدعوات المفتوحة المرتبطة به.'**
+  String get castingsCancelConfirmBody;
+
+  /// No description provided for @castingsViewAppsCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get castingsViewAppsCta;
+
+  /// No description provided for @castingsSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ مسودة الكاستينغ.'**
+  String get castingsSavedToast;
+
+  /// No description provided for @castingsPublishedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الكاستينغ بنجاح.'**
+  String get castingsPublishedToast;
+
+  /// No description provided for @castingsClosedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق الكاستينغ.'**
+  String get castingsClosedToast;
+
+  /// No description provided for @castingsCancelledToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الكاستينغ.'**
+  String get castingsCancelledToast;
 }
 
 class _AppLocalizationsDelegate

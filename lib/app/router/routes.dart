@@ -28,6 +28,9 @@ import 'package:beauty/features/calendar/presentation/business_calendar_screen.d
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
+import 'package:beauty/features/collab_business/castings/domain/casting_models.dart';
+import 'package:beauty/features/collab_business/castings/presentation/business_castings_screen.dart';
+import 'package:beauty/features/collab_business/castings/presentation/casting_editor_screen.dart';
 import 'package:beauty/features/collab_business/directory/presentation/business_model_profile_screen.dart';
 import 'package:beauty/features/collab_business/directory/presentation/model_directory_screen.dart';
 import 'package:beauty/features/collab_business/hub/presentation/business_collab_hub_screen.dart';
@@ -391,6 +394,57 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessCastings,
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return BusinessCastingsScreen(
+            brandId: brandId,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.muaCollabs),
+            onCreateCasting: () => context.push(
+              '${AppRoutes.businessCastings}/new?brandId=$brandId',
+            ),
+            onEditCasting: (item) => context.push(
+              '${AppRoutes.businessCastings}/${item.id}/edit?brandId=$brandId',
+              extra: item,
+            ),
+            onOpenApplications: (castingId) => context.push(
+              '${AppRoutes.businessCastings}/$castingId/applications?brandId=$brandId',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessCastings}/new',
+        builder: (context, state) => CastingEditorScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          initialVisibility:
+              state.uri.queryParameters['visibility'] ?? 'PUBLIC_PROFESSIONAL',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessCastings),
+          onCompleted: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessCastings),
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessCastings}/:id/edit',
+        builder: (context, state) => CastingEditorScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          existing: state.extra is BrandCastingItem
+              ? state.extra as BrandCastingItem
+              : null,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessCastings),
+          onCompleted: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessCastings),
         ),
       ),
       GoRoute(
