@@ -89,11 +89,7 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
   }) async {
     final res = await _ref.read(commandClientProvider).send(
       'account.registerPushDevice',
-      {
-        'token': token,
-        'platform': platform,
-        'app_version': ?appVersion,
-      },
+      {'token': token, 'platform': platform, 'app_version': ?appVersion},
       intentId: intentId,
     );
     if (!res.isSuccess) return Result.failure(res.error!);

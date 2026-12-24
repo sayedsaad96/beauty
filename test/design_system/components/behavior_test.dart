@@ -223,9 +223,9 @@ void main() {
       } else {
         expect(link, findsNothing);
         expect(
-          () => Navigator.of(
-            tester.element(find.byType(Scaffold).first),
-          ).pushNamed('/design-system'),
+          () =>
+              Navigator.of(tester.element(find.byType(Scaffold).first))
+                  .pushNamed('/design-system'),
           throwsFlutterError,
         );
       }

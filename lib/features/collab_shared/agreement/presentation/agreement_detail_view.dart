@@ -539,7 +539,9 @@ class _AgreementDetailViewState extends ConsumerState<AgreementDetailView> {
                           AppButton(
                             label: l10n.agreementPhoneRevealCta,
                             size: AppButtonSize.sm,
-                            onPressed: _busy ? null : () => _revealContact(data),
+                            onPressed: _busy
+                                ? null
+                                : () => _revealContact(data),
                           ),
                         ],
                       ),

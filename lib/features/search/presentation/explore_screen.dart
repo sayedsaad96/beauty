@@ -254,61 +254,63 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                       data: _items,
                       onRetry: () => _runSearch(reset: true),
                       dataBuilder: (context, items) => ListView(
-                  padding: const EdgeInsets.all(BeautySpacing.gutter),
-                  children: [
-                    for (final item in items) ...[
-                      AppCard(
-                        onPressed: () {
-                          if (item.isLook) {
-                            widget.onOpenLook?.call(item.refId);
-                          } else {
-                            widget.onOpenBrand?.call(item.brandId);
-                          }
-                        },
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(item.name, style: textTheme.titleMedium),
-                            const SizedBox(height: BeautySpacing.space4),
-                            if (item.minPrice != null)
-                              Text(
-                                formatEgp((item.minPrice! * 100).round()),
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: colors.onSurfaceVariant,
-                                ),
+                        padding: const EdgeInsets.all(BeautySpacing.gutter),
+                        children: [
+                          for (final item in items) ...[
+                            AppCard(
+                              onPressed: () {
+                                if (item.isLook) {
+                                  widget.onOpenLook?.call(item.refId);
+                                } else {
+                                  widget.onOpenBrand?.call(item.brandId);
+                                }
+                              },
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Text(item.name, style: textTheme.titleMedium),
+                                  const SizedBox(height: BeautySpacing.space4),
+                                  if (item.minPrice != null)
+                                    Text(
+                                      formatEgp((item.minPrice! * 100).round()),
+                                      style: textTheme.bodySmall?.copyWith(
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  if (!item.isLook) ...[
+                                    const SizedBox(
+                                      height: BeautySpacing.space4,
+                                    ),
+                                    Text(
+                                      item.verifiedRatingCount >=
+                                                  _refData.ratingMinThreshold &&
+                                              item.verifiedRatingAverage != null
+                                          ? l10n.exploreVerifiedRating(
+                                              item.verifiedRatingAverage!
+                                                  .toStringAsFixed(1),
+                                              item.verifiedRatingCount,
+                                            )
+                                          : l10n.exploreInsufficientRatings,
+                                      style: textTheme.labelSmall?.copyWith(
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
-                            if (!item.isLook) ...[
-                              const SizedBox(height: BeautySpacing.space4),
-                              Text(
-                                item.verifiedRatingCount >=
-                                            _refData.ratingMinThreshold &&
-                                        item.verifiedRatingAverage != null
-                                    ? l10n.exploreVerifiedRating(
-                                        item.verifiedRatingAverage!
-                                            .toStringAsFixed(1),
-                                        item.verifiedRatingCount,
-                                      )
-                                    : l10n.exploreInsufficientRatings,
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: colors.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
+                            ),
+                            const SizedBox(height: BeautySpacing.space12),
                           ],
-                        ),
+                          if (_nextCursor != null)
+                            AppButton(
+                              label: l10n.exploreLoadMore,
+                              variant: AppButtonVariant.outline,
+                              loading: _loadingMore,
+                              onPressed: () => _runSearch(reset: false),
+                            ),
+                        ],
                       ),
-                      const SizedBox(height: BeautySpacing.space12),
-                    ],
-                    if (_nextCursor != null)
-                      AppButton(
-                        label: l10n.exploreLoadMore,
-                        variant: AppButtonVariant.outline,
-                        loading: _loadingMore,
-                        onPressed: () => _runSearch(reset: false),
-                      ),
-                  ],
-                ),
-              ),
+                    ),
             ),
           ],
         ),
