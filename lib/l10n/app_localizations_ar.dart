@@ -2341,4 +2341,64 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get planSubscriptionsDisabledNote =>
       'الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق.';
+
+  @override
+  String get homeNotificationsLabel => 'الإشعارات';
+
+  @override
+  String get homeGuestBannerTitle => 'تصفّحي بحرية بدون تسجيل دخول';
+
+  @override
+  String get homeGuestBannerBody =>
+      'اكتشفي الإطلالات والخبراء، وسجّلي دخولك فقط عند إتمام الحجز.';
+
+  @override
+  String get homeSignInCta => 'تسجيل الدخول';
+
+  @override
+  String get homeAllAreas => 'كل المناطق';
+
+  @override
+  String get homeRebookTitle => 'إعادة الحجز';
+
+  @override
+  String homeRebookBody(String code) {
+    return 'حجزك السابق $code';
+  }
+
+  @override
+  String get homeRebookCta => 'احجزي مجدداً';
+
+  @override
+  String get homeCategoriesTitle => 'التصنيفات';
+
+  @override
+  String get homeCategoriesEmpty => 'لا توجد تصنيفات متاحة حالياً.';
+
+  @override
+  String get homeCollectionsTitle => 'مجموعات مختارة';
+
+  @override
+  String get homeTrendingLooksTitle => 'أحدث الإطلالات';
+
+  @override
+  String get homeTrendingLooksEmpty =>
+      'لا توجد إطلالات منشورة في هذه المنطقة حالياً.';
+
+  @override
+  String get homeLookFallbackTitle => 'إطلالة';
+
+  @override
+  String get homeArtistsTitle => 'خبيرات التجميل';
+
+  @override
+  String get homeArtistsEmpty =>
+      'لا توجد خبيرات تجميل متاحات في هذه المنطقة حالياً.';
+
+  @override
+  String get homeCentersTitle => 'مراكز التجميل';
+
+  @override
+  String get homeCentersEmpty =>
+      'لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً.';
 }

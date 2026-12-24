@@ -870,5 +870,31 @@
   "planInsightsExtended": "ممتدة (90 يوماً)",
   "planPostExpiryTitle": "ماذا يحدث بعد انتهاء أي منحة؟",
   "planPostExpiryBody": "تبقى بياناتك وحجوزاتك وأعمالك كما هي، وتُمنع فقط الإجراءات الجديدة التي تتجاوز الحد المجاني، ولا تُخصم أي رسوم تلقائياً.",
-  "planSubscriptionsDisabledNote": "الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق."
+  "planSubscriptionsDisabledNote": "الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق.",
+
+  "homeNotificationsLabel": "الإشعارات",
+  "homeGuestBannerTitle": "تصفّحي بحرية بدون تسجيل دخول",
+  "homeGuestBannerBody": "اكتشفي الإطلالات والخبراء، وسجّلي دخولك فقط عند إتمام الحجز.",
+  "homeSignInCta": "تسجيل الدخول",
+  "homeAllAreas": "كل المناطق",
+  "homeRebookTitle": "إعادة الحجز",
+  "homeRebookBody": "حجزك السابق {code}",
+  "@homeRebookBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRebookCta": "احجزي مجدداً",
+  "homeCategoriesTitle": "التصنيفات",
+  "homeCategoriesEmpty": "لا توجد تصنيفات متاحة حالياً.",
+  "homeCollectionsTitle": "مجموعات مختارة",
+  "homeTrendingLooksTitle": "أحدث الإطلالات",
+  "homeTrendingLooksEmpty": "لا توجد إطلالات منشورة في هذه المنطقة حالياً.",
+  "homeLookFallbackTitle": "إطلالة",
+  "homeArtistsTitle": "خبيرات التجميل",
+  "homeArtistsEmpty": "لا توجد خبيرات تجميل متاحات في هذه المنطقة حالياً.",
+  "homeCentersTitle": "مراكز التجميل",
+  "homeCentersEmpty": "لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً."
 }

@@ -148,6 +148,11 @@ void main() {
         ('policy.publishVersion', 'brand-command'),
         ('media.requestUpload', 'media-command'),
         ('portfolio.publish', 'media-command'),
+        ('portfolio.save', 'retention-command'),
+        ('retention.rebookService', 'retention-command'),
+        ('booking.request', 'booking-command'),
+        ('review.reply', 'brand-command'),
+        ('review.submitService', 'review-command'),
         ('share.createLink', 'link-command'),
         ('founder.claimInvite', 'founder-command'),
       ];
@@ -185,4 +190,48 @@ void main() {
       }
     },
   );
+
+  test('allows guest booking.preview without auth header and denies booking.request', () async {
+    final guestSupabase = _Supabase();
+    final guestAuth = _Auth();
+    final guestFunctions = _Functions();
+    when(() => guestSupabase.auth).thenReturn(guestAuth);
+    when(() => guestSupabase.functions).thenReturn(guestFunctions);
+    when(() => guestAuth.currentSession).thenReturn(null);
+    when(() => guestAuth.onAuthStateChange)
+        .thenAnswer((_) => const Stream.empty());
+    when(
+      () => guestFunctions.invoke('booking-command', body: any(named: 'body')),
+    ).thenAnswer(
+      (_) async => FunctionResponse(
+        status: 200,
+        data: {
+          'request_id': '00000000-0000-4000-8000-000000000001',
+          'entity_id': '00000000-0000-4000-8000-000000000002',
+          'state': 'PREVIEW',
+          'version': 1,
+          'next_action': null,
+          'audit_event_id': '00000000-0000-4000-8000-000000000003',
+        },
+      ),
+    );
+    final guestContainer = ProviderContainer(
+      overrides: [
+        supabaseClientProvider.overrideWithValue(guestSupabase),
+        commandIdempotencyStoreProvider.overrideWithValue(_Store()),
+      ],
+    );
+    addTearDown(guestContainer.dispose);
+
+    final preview = await guestContainer
+        .read(commandClientProvider)
+        .send('booking.preview', const {}, intentId: 'guest-preview');
+    expect(preview.isSuccess, isTrue);
+
+    final denied = await guestContainer
+        .read(commandClientProvider)
+        .send('booking.request', const {}, intentId: 'guest-request');
+    expect(denied.isSuccess, isFalse);
+    expect(denied.error?.code, 'UNAUTHENTICATED');
+  });
 }

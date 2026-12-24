@@ -4505,6 +4505,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الاشتراكات المدفوعة غير مفعّلة حالياً في هذا الإصدار. لا توجد أي أسعار نهائية أو عمليات شراء داخل التطبيق.'**
   String get planSubscriptionsDisabledNote;
+
+  /// No description provided for @homeNotificationsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get homeNotificationsLabel;
+
+  /// No description provided for @homeGuestBannerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفّحي بحرية بدون تسجيل دخول'**
+  String get homeGuestBannerTitle;
+
+  /// No description provided for @homeGuestBannerBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشفي الإطلالات والخبراء، وسجّلي دخولك فقط عند إتمام الحجز.'**
+  String get homeGuestBannerBody;
+
+  /// No description provided for @homeSignInCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get homeSignInCta;
+
+  /// No description provided for @homeAllAreas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المناطق'**
+  String get homeAllAreas;
+
+  /// No description provided for @homeRebookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الحجز'**
+  String get homeRebookTitle;
+
+  /// No description provided for @homeRebookBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجزك السابق {code}'**
+  String homeRebookBody(String code);
+
+  /// No description provided for @homeRebookCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجزي مجدداً'**
+  String get homeRebookCta;
+
+  /// No description provided for @homeCategoriesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيفات'**
+  String get homeCategoriesTitle;
+
+  /// No description provided for @homeCategoriesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تصنيفات متاحة حالياً.'**
+  String get homeCategoriesEmpty;
+
+  /// No description provided for @homeCollectionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعات مختارة'**
+  String get homeCollectionsTitle;
+
+  /// No description provided for @homeTrendingLooksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحدث الإطلالات'**
+  String get homeTrendingLooksTitle;
+
+  /// No description provided for @homeTrendingLooksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إطلالات منشورة في هذه المنطقة حالياً.'**
+  String get homeTrendingLooksEmpty;
+
+  /// No description provided for @homeLookFallbackTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إطلالة'**
+  String get homeLookFallbackTitle;
+
+  /// No description provided for @homeArtistsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبيرات التجميل'**
+  String get homeArtistsTitle;
+
+  /// No description provided for @homeArtistsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خبيرات تجميل متاحات في هذه المنطقة حالياً.'**
+  String get homeArtistsEmpty;
+
+  /// No description provided for @homeCentersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراكز التجميل'**
+  String get homeCentersTitle;
+
+  /// No description provided for @homeCentersEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً.'**
+  String get homeCentersEmpty;
 }
 
 class _AppLocalizationsDelegate

@@ -36,6 +36,12 @@ final commandClientProvider = Provider<CommandClient>((ref) {
   return commandClient;
 });
 
+const _guestAllowedCommands = <String>{
+  'share.resolve',
+  'attribution.touch',
+  'booking.preview',
+};
+
 Future<Map<String, dynamic>> _invokeCommand(
   SupabaseClient client,
   String? actorId,
@@ -46,28 +52,46 @@ Future<Map<String, dynamic>> _invokeCommand(
     // An earlier request might have reached the server. Keep its pending key.
     throw StateError('The Supabase account changed during the command.');
   }
-  if (session == null) {
+  final guestAllowed = _guestAllowedCommands.contains(envelope.command);
+  if (session == null && !guestAllowed) {
     return _commandFailure('UNAUTHENTICATED', 'AUTH_REQUIRED');
   }
 
-  final function = switch (envelope.command.split('.').first) {
-    'account' => 'account-command',
-    'system' => 'system-command',
-    'brand' ||
-    'branch' ||
-    'branchService' ||
-    'service' ||
-    'resource' ||
-    'policy' ||
-    'timeBlock' ||
-    'crm' => 'brand-command',
-    'review' => envelope.command == 'review.reply' ? 'brand-command' : null,
-    'media' || 'portfolio' => 'media-command',
-    'model' =>
-      envelope.command == 'model.portfolioUpsert' ? 'media-command' : null,
-    'share' || 'attribution' => 'link-command',
-    'founder' => 'founder-command',
-    _ => null,
+  final prefix = envelope.command.split('.').first;
+  final function = switch (envelope.command) {
+    'portfolio.save' => 'retention-command',
+    'review.reply' => 'brand-command',
+    'review.submitService' ||
+    'review.submitCollaboration' ||
+    'review.report' => 'review-command',
+    'model.portfolioUpsert' => 'media-command',
+    _ => switch (prefix) {
+      'account' => 'account-command',
+      'system' => 'system-command',
+      'brand' ||
+      'branch' ||
+      'branchService' ||
+      'service' ||
+      'resource' ||
+      'policy' ||
+      'timeBlock' ||
+      'crm' => 'brand-command',
+      'media' || 'portfolio' => 'media-command',
+      'share' || 'attribution' => 'link-command',
+      'founder' => 'founder-command',
+      'booking' => 'booking-command',
+      'retention' => 'retention-command',
+      'safety' || 'homeVisit' => 'safety-command',
+      'rights' => 'rights-command',
+      'verification' => 'verification-command',
+      'casting' ||
+      'application' ||
+      'collab' ||
+      'agreement' ||
+      'session' ||
+      'model' => 'collab-command',
+      _ => null,
+    },
   };
   if (function == null) {
     return _commandFailure('VALIDATION_ERROR', 'COMMAND_ROUTE_NOT_ALLOWED');
@@ -75,10 +99,13 @@ Future<Map<String, dynamic>> _invokeCommand(
 
   Object? data;
   try {
+    final headers = session == null
+        ? const <String, String>{}
+        : <String, String>{'Authorization': 'Bearer ${session.accessToken}'};
     final response = await client.functions
         .invoke(
           function,
-          headers: {'Authorization': 'Bearer ${session.accessToken}'},
+          headers: headers.isEmpty ? null : headers,
           body: envelope.toJson(),
         )
         .timeout(const Duration(seconds: 15));

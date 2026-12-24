@@ -18,6 +18,7 @@ import 'package:beauty/features/brand_settings/presentation/brand_settings_scree
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
+import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
@@ -477,18 +478,22 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.clientHome,
-                builder: (context, state) {
-                  final l10n = AppLocalizations.of(context)!;
-                  return TabPlaceholderScreen(
-                    title: l10n.appTitle,
-                    primaryActionLabel: allowDevCatalog
-                        ? l10n.designCatalog
-                        : null,
-                    onPrimaryAction: allowDevCatalog
-                        ? () => context.push(AppRoutes.designSystem)
-                        : null,
-                  );
-                },
+                builder: (context, state) => HomeScreen(
+                  onSignIn: () => context.push(
+                    Uri(
+                      path: AppRoutes.authPhone,
+                      queryParameters: {'returnTo': AppRoutes.clientHome},
+                    ).toString(),
+                  ),
+                  onOpenCategory: (categoryId) => context.go(
+                    Uri(
+                      path: AppRoutes.clientExplore,
+                      queryParameters: {'categoryId': categoryId},
+                    ).toString(),
+                  ),
+                  onOpenLook: (lookId) => context.push('/looks/$lookId'),
+                  onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
+                ),
                 routes: [
                   GoRoute(
                     path: 'detail/:id',

@@ -16,7 +16,7 @@ void main() {
     );
     await tester.pumpWidget(const App(env: env));
     await tester.pumpAndSettle();
-    final title = find.text('بيوتي');
+    final title = find.bySemanticsLabel('بيوتي');
     expect(title, findsOneWidget);
     expect(Directionality.of(tester.element(title)), TextDirection.rtl);
     expect(
