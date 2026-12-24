@@ -8,6 +8,8 @@ import { SessionExpiredPage } from "../features/auth/SessionExpiredPage";
 import { useAdminAuth } from "../features/auth/useAdminAuth";
 import { StaffPage } from "../features/staff/StaffPage";
 import { FlagsConfigPage } from "../features/flags-config/FlagsConfigPage";
+import { Account360Page } from "../features/accounts/Account360Page";
+import { AccountsPage } from "../features/accounts/AccountsPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
@@ -69,6 +71,8 @@ export function AppRoutes({ envName }: { envName?: string }) {
               element:
                 item.id === "overview-home" ? (
                   <OverviewPage />
+                ) : item.id === "accounts-list" ? (
+                  <AccountsPage />
                 ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
@@ -88,6 +92,7 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   />
                 ),
             })),
+            { path: "/accounts/:accountId", element: <Account360Page /> },
             { path: "*", element: <NotFound /> },
           ],
         },
