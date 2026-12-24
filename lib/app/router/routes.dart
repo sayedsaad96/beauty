@@ -43,6 +43,7 @@ import 'package:beauty/features/collab_business/rebook/presentation/rebook_colla
 import 'package:beauty/features/collab_business/sessions/presentation/business_session_detail_screen.dart';
 import 'package:beauty/features/collab_business/sessions/presentation/business_sessions_screen.dart';
 import 'package:beauty/features/collab_shared/agreement/presentation/agreement_detail_view.dart';
+import 'package:beauty/features/commission/presentation/commission_ledger_screen.dart';
 import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
@@ -865,6 +866,13 @@ GoRouter createAppRouter({
         path: AppRoutes.businessPortfolio,
         builder: (context, state) => PortfolioManageScreen(
           brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: '/business/commission',
+        builder: (context, state) => CommissionLedgerScreen(
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
