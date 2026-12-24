@@ -20,6 +20,8 @@ import 'package:beauty/features/brand_settings/presentation/brand_settings_scree
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
+import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
+import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
@@ -438,6 +440,15 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: '/bookings/:id',
+        builder: (context, state) => ClientBookingDetailScreen(
+          bookingId: state.pathParameters['id'] ?? '',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientBookings),
+        ),
+      ),
+      GoRoute(
         path: '/looks/:id',
         builder: (context, state) => LookDetailScreen(
           lookId: state.pathParameters['id'] ?? '',
@@ -602,8 +613,14 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.clientBookings,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navClientBookings,
+                builder: (context, state) => ClientBookingsScreen(
+                  onSignIn: () => context.push(
+                    Uri(
+                      path: AppRoutes.authPhone,
+                      queryParameters: {'returnTo': AppRoutes.clientBookings},
+                    ).toString(),
+                  ),
+                  onOpenBooking: (id) => context.push('/bookings/$id'),
                 ),
               ),
             ],

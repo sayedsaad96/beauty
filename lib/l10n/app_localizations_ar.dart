@@ -2623,4 +2623,62 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get bookingOfflineBlocked =>
       'لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت.';
+
+  @override
+  String get clientBookingsTitle => 'حجوزاتي';
+
+  @override
+  String get clientBookingsTabUpcoming => 'القادمة';
+
+  @override
+  String get clientBookingsTabPast => 'السابقة';
+
+  @override
+  String get clientBookingsGuestPrompt => 'سجّلي دخولك لعرض حجوزاتك ومتابعتها.';
+
+  @override
+  String get clientBookingsEmpty => 'لا توجد حجوزات في هذا القسم حالياً.';
+
+  @override
+  String get clientBookingDetailTitle => 'تفاصيل الحجز';
+
+  @override
+  String get clientBookingDepositTitle => 'حالة العربون';
+
+  @override
+  String get clientBookingMarkDepositSentCta => 'أرسلت العربون';
+
+  @override
+  String get clientBookingDepositReferenceLabel => 'رقم مرجع التحويل (اختياري)';
+
+  @override
+  String get clientBookingDepositMarkedToast =>
+      'تم تسجيل إبلاغك بإرسال العربون.';
+
+  @override
+  String get clientBookingRescheduleCta => 'إعادة جدولة';
+
+  @override
+  String get clientBookingRescheduleKeepOriginalNote =>
+      'يُحتفظ بالموعد الأصلي حتى تأكيد الجديد.';
+
+  @override
+  String get clientBookingRescheduleFailedKept =>
+      'تعذّر تغيير الموعد. تم الاحتفاظ بموعدك الأصلي.';
+
+  @override
+  String get clientBookingCancelCta => 'إلغاء الحجز';
+
+  @override
+  String get clientBookingCancelConfirmBody =>
+      'هل أنت متأكدة من إلغاء هذا الحجز وفق السياسة المطبقة؟';
+
+  @override
+  String get clientBookingAckCompletionCta => 'تأكيد إتمام الخدمة';
+
+  @override
+  String get clientBookingReviewCta => 'إضافة تقييم';
+
+  @override
+  String get clientBookingDisputeCta => 'الإبلاغ عن مشكلة';
 }

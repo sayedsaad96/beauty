@@ -5027,6 +5027,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت.'**
   String get bookingOfflineBlocked;
+
+  /// No description provided for @clientBookingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزاتي'**
+  String get clientBookingsTitle;
+
+  /// No description provided for @clientBookingsTabUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادمة'**
+  String get clientBookingsTabUpcoming;
+
+  /// No description provided for @clientBookingsTabPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابقة'**
+  String get clientBookingsTabPast;
+
+  /// No description provided for @clientBookingsGuestPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلي دخولك لعرض حجوزاتك ومتابعتها.'**
+  String get clientBookingsGuestPrompt;
+
+  /// No description provided for @clientBookingsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات في هذا القسم حالياً.'**
+  String get clientBookingsEmpty;
+
+  /// No description provided for @clientBookingDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الحجز'**
+  String get clientBookingDetailTitle;
+
+  /// No description provided for @clientBookingDepositTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة العربون'**
+  String get clientBookingDepositTitle;
+
+  /// No description provided for @clientBookingMarkDepositSentCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلت العربون'**
+  String get clientBookingMarkDepositSentCta;
+
+  /// No description provided for @clientBookingDepositReferenceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم مرجع التحويل (اختياري)'**
+  String get clientBookingDepositReferenceLabel;
+
+  /// No description provided for @clientBookingDepositMarkedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل إبلاغك بإرسال العربون.'**
+  String get clientBookingDepositMarkedToast;
+
+  /// No description provided for @clientBookingRescheduleCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة جدولة'**
+  String get clientBookingRescheduleCta;
+
+  /// No description provided for @clientBookingRescheduleKeepOriginalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحتفظ بالموعد الأصلي حتى تأكيد الجديد.'**
+  String get clientBookingRescheduleKeepOriginalNote;
+
+  /// No description provided for @clientBookingRescheduleFailedKept.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تغيير الموعد. تم الاحتفاظ بموعدك الأصلي.'**
+  String get clientBookingRescheduleFailedKept;
+
+  /// No description provided for @clientBookingCancelCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحجز'**
+  String get clientBookingCancelCta;
+
+  /// No description provided for @clientBookingCancelConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت متأكدة من إلغاء هذا الحجز وفق السياسة المطبقة؟'**
+  String get clientBookingCancelConfirmBody;
+
+  /// No description provided for @clientBookingAckCompletionCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد إتمام الخدمة'**
+  String get clientBookingAckCompletionCta;
+
+  /// No description provided for @clientBookingReviewCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تقييم'**
+  String get clientBookingReviewCta;
+
+  /// No description provided for @clientBookingDisputeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن مشكلة'**
+  String get clientBookingDisputeCta;
 }
 
 class _AppLocalizationsDelegate

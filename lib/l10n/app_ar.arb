@@ -993,5 +993,24 @@
   "bookingDraftExpired": "انتهت صلاحية المسودة السابقة. يرجى إعادة اختيار الموعد.",
   "bookingSlotTaken": "الموعد المختار لم يعد متاحاً. اختاري وقتاً بديلاً.",
   "bookingPriceChanged": "تغيّر السعر منذ اختيارك الموعد. راجعي السعر الجديد للمتابعة.",
-  "bookingOfflineBlocked": "لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت."
+  "bookingOfflineBlocked": "لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت.",
+
+  "clientBookingsTitle": "حجوزاتي",
+  "clientBookingsTabUpcoming": "القادمة",
+  "clientBookingsTabPast": "السابقة",
+  "clientBookingsGuestPrompt": "سجّلي دخولك لعرض حجوزاتك ومتابعتها.",
+  "clientBookingsEmpty": "لا توجد حجوزات في هذا القسم حالياً.",
+  "clientBookingDetailTitle": "تفاصيل الحجز",
+  "clientBookingDepositTitle": "حالة العربون",
+  "clientBookingMarkDepositSentCta": "أرسلت العربون",
+  "clientBookingDepositReferenceLabel": "رقم مرجع التحويل (اختياري)",
+  "clientBookingDepositMarkedToast": "تم تسجيل إبلاغك بإرسال العربون.",
+  "clientBookingRescheduleCta": "إعادة جدولة",
+  "clientBookingRescheduleKeepOriginalNote": "يُحتفظ بالموعد الأصلي حتى تأكيد الجديد.",
+  "clientBookingRescheduleFailedKept": "تعذّر تغيير الموعد. تم الاحتفاظ بموعدك الأصلي.",
+  "clientBookingCancelCta": "إلغاء الحجز",
+  "clientBookingCancelConfirmBody": "هل أنت متأكدة من إلغاء هذا الحجز وفق السياسة المطبقة؟",
+  "clientBookingAckCompletionCta": "تأكيد إتمام الخدمة",
+  "clientBookingReviewCta": "إضافة تقييم",
+  "clientBookingDisputeCta": "الإبلاغ عن مشكلة"
 }
