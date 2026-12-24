@@ -690,5 +690,36 @@
   "brandOnboardingNameInvalid": "أدخلي اسم براند بين حرفين و١٠٠ حرف.",
   "brandOnboardingRequiredField": "هذا الحقل مطلوب.",
   "brandOnboardingInvalidPrice": "أدخلي سعراً صحيحاً أكبر من أو يساوي صفراً.",
-  "brandOnboardingInvalidDuration": "المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة."
+  "brandOnboardingInvalidDuration": "المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة.",
+
+  "businessMoreTitle": "المزيد وإدارة البراند",
+  "businessMoreSettings": "إعدادات البراند والسياسات",
+  "businessMoreCatalog": "الخدمات والتسعير",
+  "businessMoreBranches": "الفروع وموقع العمل",
+  "businessMoreResources": "الموارد وحظر الأوقات",
+  "businessMoreTeam": "الفريق والصلاحيات",
+  "businessMorePortfolio": "معرض الأعمال",
+  "businessMorePlan": "الخطة والمنح الترويجية",
+  "businessMoreShareLink": "مشاركة رابط البراند",
+  "businessMoreAccount": "حسابي وتبديل الدور",
+  "businessMoreTrustCard": "حالة الثقة المهنية",
+  "businessMoreTrustRequest": "طلب الوصول المهني",
+
+  "brandSettingsTitle": "إعدادات البراند والسياسات",
+  "brandSettingsSlugReadOnly": "لا يمكن تعديل الرابط المخصّص (Slug) بعد نشر البراند حفاظاً على الروابط المشاركة.",
+  "brandSettingsSaveIdentity": "حفظ الهوية",
+  "brandSettingsPublishState": "حالة النشر",
+  "brandSettingsPauseCta": "إيقاف البراند مؤقتاً",
+  "brandSettingsResumeCta": "إعادة نشر البراند",
+  "brandSettingsPolicySection": "السياسة النشطة",
+  "brandSettingsPublishPolicy": "نشر إصدار سياسة جديد",
+  "brandSettingsSavedToast": "تم حفظ إعدادات البراند بنجاح.",
+
+  "shareLinkTitle": "رابط مشاركة البراند",
+  "shareLinkDescription": "شاركي رابط صفحتكِ العامة مباشرة مع العميلات عبر واتساب أو وسائل التواصل.",
+  "shareLinkCopyCta": "نسخ الرابط",
+  "shareLinkCopied": "تم نسخ الرابط.",
+  "shareLinkShareCta": "مشاركة الرابط",
+  "shareLinkRotateCta": "تجديد الرابط",
+  "shareLinkRotateNote": "تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً."
 }

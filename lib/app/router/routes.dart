@@ -14,7 +14,10 @@ import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
+import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
+import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
+import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
 import 'package:beauty/features/onboarding/presentation/welcome_screen.dart';
 import 'package:beauty/features/role_switch/domain/capabilities.dart';
@@ -60,6 +63,16 @@ abstract final class AppRoutes {
   static const centerBranches = '/center/branches';
   static const centerCollabs = '/center/collabs';
   static const centerMore = '/center/more';
+
+  // Business shared routes
+  static const businessSettings = '/business/settings';
+  static const businessShareLink = '/business/share-link';
+  static const businessCatalog = '/business/catalog';
+  static const businessResources = '/business/resources';
+  static const businessTeam = '/business/team';
+  static const businessPortfolio = '/business/portfolio';
+  static const businessPlan = '/business/plan';
+  static const businessBranches = '/business/branches';
 
   // Model shell
   static const modelOpportunities = '/model/opportunities';
@@ -145,6 +158,41 @@ GoRouter createAppRouter({
         ? () => context.push(AppRoutes.designSystem)
         : null,
   );
+
+  Widget buildBusinessMore(BuildContext context, bool isBeautyCenter) {
+    final caps =
+        ref.read(userCapabilitiesProvider).asData?.value ??
+        UserCapabilities.guest;
+    final matching = caps.brandMemberships.where(
+      (m) => m.isBeautyCenter == isBeautyCenter,
+    );
+    final brandId = matching.isNotEmpty
+        ? matching.first.brandId
+        : (caps.brandMemberships.isNotEmpty
+              ? caps.brandMemberships.first.brandId
+              : '');
+    if (brandId.isEmpty) return buildAccountHub(context);
+    return BusinessMoreHubScreen(
+      brandId: brandId,
+      onOpenSettings: () =>
+          context.push('${AppRoutes.businessSettings}?brandId=$brandId'),
+      onOpenShareLink: () =>
+          context.push('${AppRoutes.businessShareLink}?brandId=$brandId'),
+      onOpenCatalog: () =>
+          context.push('${AppRoutes.businessCatalog}?brandId=$brandId'),
+      onOpenBranches: () =>
+          context.push('${AppRoutes.businessBranches}?brandId=$brandId'),
+      onOpenResources: () =>
+          context.push('${AppRoutes.businessResources}?brandId=$brandId'),
+      onOpenTeam: () =>
+          context.push('${AppRoutes.businessTeam}?brandId=$brandId'),
+      onOpenPortfolio: () =>
+          context.push('${AppRoutes.businessPortfolio}?brandId=$brandId'),
+      onOpenPlan: () =>
+          context.push('${AppRoutes.businessPlan}?brandId=$brandId'),
+      onOpenAccount: () => context.push(AppRoutes.clientAccount),
+    );
+  }
 
   return GoRouter(
     navigatorKey: rootNavigatorKey,
@@ -290,6 +338,22 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessSettings,
+        builder: (context, state) => BrandSettingsScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessShareLink,
+        builder: (context, state) => ShareLinkScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
       ),
       GoRoute(
@@ -484,7 +548,7 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.muaMore,
-                builder: (context, state) => buildAccountHub(context),
+                builder: (context, state) => buildBusinessMore(context, false),
               ),
             ],
           ),
@@ -547,7 +611,7 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.centerMore,
-                builder: (context, state) => buildAccountHub(context),
+                builder: (context, state) => buildBusinessMore(context, true),
               ),
             ],
           ),

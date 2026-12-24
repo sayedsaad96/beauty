@@ -1875,4 +1875,91 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get brandOnboardingInvalidDuration =>
       'المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة.';
+
+  @override
+  String get businessMoreTitle => 'المزيد وإدارة البراند';
+
+  @override
+  String get businessMoreSettings => 'إعدادات البراند والسياسات';
+
+  @override
+  String get businessMoreCatalog => 'الخدمات والتسعير';
+
+  @override
+  String get businessMoreBranches => 'الفروع وموقع العمل';
+
+  @override
+  String get businessMoreResources => 'الموارد وحظر الأوقات';
+
+  @override
+  String get businessMoreTeam => 'الفريق والصلاحيات';
+
+  @override
+  String get businessMorePortfolio => 'معرض الأعمال';
+
+  @override
+  String get businessMorePlan => 'الخطة والمنح الترويجية';
+
+  @override
+  String get businessMoreShareLink => 'مشاركة رابط البراند';
+
+  @override
+  String get businessMoreAccount => 'حسابي وتبديل الدور';
+
+  @override
+  String get businessMoreTrustCard => 'حالة الثقة المهنية';
+
+  @override
+  String get businessMoreTrustRequest => 'طلب الوصول المهني';
+
+  @override
+  String get brandSettingsTitle => 'إعدادات البراند والسياسات';
+
+  @override
+  String get brandSettingsSlugReadOnly =>
+      'لا يمكن تعديل الرابط المخصّص (Slug) بعد نشر البراند حفاظاً على الروابط المشاركة.';
+
+  @override
+  String get brandSettingsSaveIdentity => 'حفظ الهوية';
+
+  @override
+  String get brandSettingsPublishState => 'حالة النشر';
+
+  @override
+  String get brandSettingsPauseCta => 'إيقاف البراند مؤقتاً';
+
+  @override
+  String get brandSettingsResumeCta => 'إعادة نشر البراند';
+
+  @override
+  String get brandSettingsPolicySection => 'السياسة النشطة';
+
+  @override
+  String get brandSettingsPublishPolicy => 'نشر إصدار سياسة جديد';
+
+  @override
+  String get brandSettingsSavedToast => 'تم حفظ إعدادات البراند بنجاح.';
+
+  @override
+  String get shareLinkTitle => 'رابط مشاركة البراند';
+
+  @override
+  String get shareLinkDescription =>
+      'شاركي رابط صفحتكِ العامة مباشرة مع العميلات عبر واتساب أو وسائل التواصل.';
+
+  @override
+  String get shareLinkCopyCta => 'نسخ الرابط';
+
+  @override
+  String get shareLinkCopied => 'تم نسخ الرابط.';
+
+  @override
+  String get shareLinkShareCta => 'مشاركة الرابط';
+
+  @override
+  String get shareLinkRotateCta => 'تجديد الرابط';
+
+  @override
+  String get shareLinkRotateNote =>
+      'تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً.';
 }

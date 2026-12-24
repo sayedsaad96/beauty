@@ -3629,6 +3629,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة.'**
   String get brandOnboardingInvalidDuration;
+
+  /// No description provided for @businessMoreTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد وإدارة البراند'**
+  String get businessMoreTitle;
+
+  /// No description provided for @businessMoreSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات البراند والسياسات'**
+  String get businessMoreSettings;
+
+  /// No description provided for @businessMoreCatalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات والتسعير'**
+  String get businessMoreCatalog;
+
+  /// No description provided for @businessMoreBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع وموقع العمل'**
+  String get businessMoreBranches;
+
+  /// No description provided for @businessMoreResources.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموارد وحظر الأوقات'**
+  String get businessMoreResources;
+
+  /// No description provided for @businessMoreTeam.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفريق والصلاحيات'**
+  String get businessMoreTeam;
+
+  /// No description provided for @businessMorePortfolio.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض الأعمال'**
+  String get businessMorePortfolio;
+
+  /// No description provided for @businessMorePlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة والمنح الترويجية'**
+  String get businessMorePlan;
+
+  /// No description provided for @businessMoreShareLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط البراند'**
+  String get businessMoreShareLink;
+
+  /// No description provided for @businessMoreAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي وتبديل الدور'**
+  String get businessMoreAccount;
+
+  /// No description provided for @businessMoreTrustCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة الثقة المهنية'**
+  String get businessMoreTrustCard;
+
+  /// No description provided for @businessMoreTrustRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب الوصول المهني'**
+  String get businessMoreTrustRequest;
+
+  /// No description provided for @brandSettingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات البراند والسياسات'**
+  String get brandSettingsTitle;
+
+  /// No description provided for @brandSettingsSlugReadOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تعديل الرابط المخصّص (Slug) بعد نشر البراند حفاظاً على الروابط المشاركة.'**
+  String get brandSettingsSlugReadOnly;
+
+  /// No description provided for @brandSettingsSaveIdentity.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الهوية'**
+  String get brandSettingsSaveIdentity;
+
+  /// No description provided for @brandSettingsPublishState.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة النشر'**
+  String get brandSettingsPublishState;
+
+  /// No description provided for @brandSettingsPauseCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف البراند مؤقتاً'**
+  String get brandSettingsPauseCta;
+
+  /// No description provided for @brandSettingsResumeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة نشر البراند'**
+  String get brandSettingsResumeCta;
+
+  /// No description provided for @brandSettingsPolicySection.
+  ///
+  /// In ar, this message translates to:
+  /// **'السياسة النشطة'**
+  String get brandSettingsPolicySection;
+
+  /// No description provided for @brandSettingsPublishPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر إصدار سياسة جديد'**
+  String get brandSettingsPublishPolicy;
+
+  /// No description provided for @brandSettingsSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ إعدادات البراند بنجاح.'**
+  String get brandSettingsSavedToast;
+
+  /// No description provided for @shareLinkTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط مشاركة البراند'**
+  String get shareLinkTitle;
+
+  /// No description provided for @shareLinkDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاركي رابط صفحتكِ العامة مباشرة مع العميلات عبر واتساب أو وسائل التواصل.'**
+  String get shareLinkDescription;
+
+  /// No description provided for @shareLinkCopyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get shareLinkCopyCta;
+
+  /// No description provided for @shareLinkCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الرابط.'**
+  String get shareLinkCopied;
+
+  /// No description provided for @shareLinkShareCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الرابط'**
+  String get shareLinkShareCta;
+
+  /// No description provided for @shareLinkRotateCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجديد الرابط'**
+  String get shareLinkRotateCta;
+
+  /// No description provided for @shareLinkRotateNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً.'**
+  String get shareLinkRotateNote;
 }
 
 class _AppLocalizationsDelegate
