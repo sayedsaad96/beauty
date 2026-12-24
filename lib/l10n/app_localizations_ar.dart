@@ -2464,4 +2464,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exploreApplyFilters => 'تطبيق الفلاتر';
+
+  @override
+  String get lookDetailTitle => 'تفاصيل الإطلالة';
+
+  @override
+  String get lookDetailSaveLabel => 'حفظ الإطلالة';
+
+  @override
+  String get lookDetailShareLabel => 'مشاركة الإطلالة';
+
+  @override
+  String get lookDetailReportLabel => 'إبلاغ عن المحتوى';
+
+  @override
+  String get lookDetailBranchLabel => 'اختاري الفرع المتاح';
+
+  @override
+  String get lookDetailOtherWorksTitle => 'أعمال أخرى للعلامة';
 }

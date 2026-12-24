@@ -22,6 +22,7 @@ import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
+import 'package:beauty/features/portfolio_view/presentation/look_detail_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
@@ -382,6 +383,19 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: '/looks/:id',
+        builder: (context, state) => LookDetailScreen(
+          lookId: state.pathParameters['id'] ?? '',
+          linkDomain: env.linkDomain,
+          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
+          onOpenOtherLook: (lookId) => context.push('/looks/$lookId'),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.businessResources,
         builder: (context, state) => ResourcesScreen(
           brandId: state.uri.queryParameters['brandId'] ?? '',
@@ -498,10 +512,14 @@ GoRouter createAppRouter({
                 routes: [
                   GoRoute(
                     path: 'detail/:id',
-                    builder: (context, state) => TabPlaceholderScreen(
-                      title: AppLocalizations.of(context)!.designDetails,
-                      backLabel: AppLocalizations.of(context)!.designBack,
+                    builder: (context, state) => LookDetailScreen(
+                      lookId: state.pathParameters['id'] ?? '',
+                      linkDomain: env.linkDomain,
                       onBack: () => context.pop(),
+                      onOpenBrand: (brandId) =>
+                          context.push('/brands/id/$brandId'),
+                      onOpenOtherLook: (lookId) =>
+                          context.push('/looks/$lookId'),
                     ),
                   ),
                 ],

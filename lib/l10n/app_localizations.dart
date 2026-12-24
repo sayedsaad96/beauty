@@ -4733,6 +4733,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تطبيق الفلاتر'**
   String get exploreApplyFilters;
+
+  /// No description provided for @lookDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الإطلالة'**
+  String get lookDetailTitle;
+
+  /// No description provided for @lookDetailSaveLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الإطلالة'**
+  String get lookDetailSaveLabel;
+
+  /// No description provided for @lookDetailShareLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الإطلالة'**
+  String get lookDetailShareLabel;
+
+  /// No description provided for @lookDetailReportLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن المحتوى'**
+  String get lookDetailReportLabel;
+
+  /// No description provided for @lookDetailBranchLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختاري الفرع المتاح'**
+  String get lookDetailBranchLabel;
+
+  /// No description provided for @lookDetailOtherWorksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعمال أخرى للعلامة'**
+  String get lookDetailOtherWorksTitle;
 }
 
 class _AppLocalizationsDelegate

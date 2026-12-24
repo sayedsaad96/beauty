@@ -927,5 +927,12 @@
   "exploreLocationHome": "زيارة منزلية",
   "explorePriceMinLabel": "الحد الأدنى للسعر",
   "explorePriceMaxLabel": "الحد الأقصى للسعر",
-  "exploreApplyFilters": "تطبيق الفلاتر"
+  "exploreApplyFilters": "تطبيق الفلاتر",
+
+  "lookDetailTitle": "تفاصيل الإطلالة",
+  "lookDetailSaveLabel": "حفظ الإطلالة",
+  "lookDetailShareLabel": "مشاركة الإطلالة",
+  "lookDetailReportLabel": "إبلاغ عن المحتوى",
+  "lookDetailBranchLabel": "اختاري الفرع المتاح",
+  "lookDetailOtherWorksTitle": "أعمال أخرى للعلامة"
 }
