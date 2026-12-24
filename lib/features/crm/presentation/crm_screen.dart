@@ -1,3 +1,4 @@
+import 'package:beauty/core/flags/feature_flags.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/components/form_fields.dart';
@@ -6,6 +7,7 @@ import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/crm/bulk_import/presentation/crm_bulk_import_sheet.dart';
 import 'package:beauty/features/crm/data/crm_repository.dart';
 import 'package:beauty/features/crm/domain/crm_models.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -118,6 +120,15 @@ class _CrmScreenState extends ConsumerState<CrmScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = BeautyTokens.of(context);
+    bool bulkImportEnabled;
+    try {
+      bulkImportEnabled = ref
+          .watch(featureFlagsProvider)
+          .value
+          .isEnabled('crm_bulk_import');
+    } catch (_) {
+      bulkImportEnabled = false;
+    }
     return Scaffold(
       appBar: AppTopBar(
         title: l10n.crmTitle,
@@ -158,6 +169,14 @@ class _CrmScreenState extends ConsumerState<CrmScreen> {
                     variant: AppButtonVariant.outline,
                     onPressed: _addCustomer,
                   ),
+                  if (bulkImportEnabled) ...[
+                    const SizedBox(height: BeautySpacing.space8),
+                    AppButton(
+                      label: 'استيراد CSV للعميلات',
+                      variant: AppButtonVariant.ghost,
+                      onPressed: () => CrmBulkImportSheet.show(context),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -168,4 +168,4 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 154 | P1-13 | Extra admin roles, bulk grants, SSO | TODO | | P1 |
 | 155 | P1-03 | CMS scheduling & review | TODO | | P1 |
 | 156 | P1-10 | Marketing campaigns | TODO | | P1 |
-| 157 | P1-14 | CRM bulk import & linking | TODO | | P1 |
+| 157 | P1-14 | CRM bulk import & linking | GATED | 2026-12-24 | Added flag-gated (`crm_bulk_import`, default OFF) Flutter CSV validator (`validateCrmCsv` reusing `normalizeEgyptianMobile`, rejecting invalid/duplicate phones), `CrmBulkImportSheet` (purpose notice acknowledgment + row preview, wired into `CrmScreen` hidden when OFF), and `ClientAccountLinkSheet` (client-initiated OTP proof + explicit consent; never automatic). Backend import/linking RPCs & staging proof remain gated before enabling flag. |
