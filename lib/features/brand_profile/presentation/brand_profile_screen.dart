@@ -7,6 +7,7 @@ import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/features/brand_profile/data/brand_profile_repository.dart';
 import 'package:beauty/features/brand_profile/domain/brand_profile_models.dart';
+import 'package:beauty/features/follow/presentation/follow_button.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -203,6 +204,7 @@ class _BrandProfileScreenState extends ConsumerState<BrandProfileScreen> {
                           onPressed: () => _openWhatsApp(data),
                         ),
                       ],
+                      FollowButton(brandId: data.id),
                     ],
                   ),
                 ),

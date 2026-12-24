@@ -5,6 +5,7 @@ import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/features/account/preferences/data/preferences_repository.dart';
+import 'package:beauty/features/follow/presentation/weekly_digest_section.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -185,6 +186,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                   ],
                 ),
               ),
+              const WeeklyDigestSection(),
               const SizedBox(height: BeautySpacing.space16),
               AppButton(
                 label: l10n.designSave,
