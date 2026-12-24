@@ -6365,6 +6365,258 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إرسال عرض البنود بنجاح.'**
   String get applicationsOfferSentToast;
+
+  /// No description provided for @sessionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات والاتفاقات'**
+  String get sessionsTitle;
+
+  /// No description provided for @sessionsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسات تعاون حالياً.'**
+  String get sessionsEmpty;
+
+  /// No description provided for @sessionDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الجلسة'**
+  String get sessionDetailTitle;
+
+  /// No description provided for @sessionOccupancyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقاعد المشغولة (تشمل المشاركات محل النزاع): {occupied} من {total}'**
+  String sessionOccupancyLabel(int occupied, int total);
+
+  /// No description provided for @sessionCompleteCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام الجلسة'**
+  String get sessionCompleteCta;
+
+  /// No description provided for @sessionCancelCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الجلسة'**
+  String get sessionCancelCta;
+
+  /// No description provided for @sessionAmendNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقى البنود الحالية سارية حتى موافقة جميع الأطراف المتأثرة.'**
+  String get sessionAmendNote;
+
+  /// No description provided for @sessionModelCardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفاق الموديل'**
+  String get sessionModelCardTitle;
+
+  /// No description provided for @agreementDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الاتفاق'**
+  String get agreementDetailTitle;
+
+  /// No description provided for @agreementVersionTimelineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الإصدارات والفروقات'**
+  String get agreementVersionTimelineTitle;
+
+  /// No description provided for @agreementDiffTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التغييرات عن الإصدار السابق'**
+  String get agreementDiffTitle;
+
+  /// No description provided for @agreementConfirmCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الاتفاق'**
+  String get agreementConfirmCta;
+
+  /// No description provided for @agreementApproveCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة على البنود'**
+  String get agreementApproveCta;
+
+  /// No description provided for @agreementSignerRequiredNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب تأكيد الاتفاق صلاحية التوقيع (SIGN_COLLABORATION) ورقم هاتف موثّق.'**
+  String get agreementSignerRequiredNote;
+
+  /// No description provided for @agreementEligibilityPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأهلية قيد المراجعة'**
+  String get agreementEligibilityPending;
+
+  /// No description provided for @agreementPaymentManualNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار يدوي — لا يمثل تحققًا بنكيًا'**
+  String get agreementPaymentManualNotice;
+
+  /// No description provided for @agreementPaymentHiddenNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبالغ المالية متاحة فقط لصاحب صلاحية COLLAB_FINANCE_ACK.'**
+  String get agreementPaymentHiddenNote;
+
+  /// No description provided for @agreementPaymentMarkSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدفع يدوياً'**
+  String get agreementPaymentMarkSent;
+
+  /// No description provided for @agreementPaymentConfirmReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الاستلام يدوياً'**
+  String get agreementPaymentConfirmReceived;
+
+  /// No description provided for @agreementPaymentDispute.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزاع على الدفع'**
+  String get agreementPaymentDispute;
+
+  /// No description provided for @agreementDeliverablesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسليمات'**
+  String get agreementDeliverablesTitle;
+
+  /// No description provided for @agreementSubmitLinkCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رابط التسليم (HTTPS)'**
+  String get agreementSubmitLinkCta;
+
+  /// No description provided for @agreementReceiveDeliverableCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الاستلام'**
+  String get agreementReceiveDeliverableCta;
+
+  /// No description provided for @agreementRevisionCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تعديل'**
+  String get agreementRevisionCta;
+
+  /// No description provided for @agreementWaiveCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعفاء'**
+  String get agreementWaiveCta;
+
+  /// No description provided for @agreementPhoneShareTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رقم الهاتف'**
+  String get agreementPhoneShareTitle;
+
+  /// No description provided for @agreementPhoneGrantCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'منح موافقة مشاركة الرقم'**
+  String get agreementPhoneGrantCta;
+
+  /// No description provided for @agreementPhoneRevokeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب موافقة مشاركة الرقم'**
+  String get agreementPhoneRevokeCta;
+
+  /// No description provided for @agreementPhoneRevealCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار وسيلة التواصل'**
+  String get agreementPhoneRevealCta;
+
+  /// No description provided for @agreementDisputesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النزاعات'**
+  String get agreementDisputesTitle;
+
+  /// No description provided for @agreementOpenDisputeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح نزاع'**
+  String get agreementOpenDisputeCta;
+
+  /// No description provided for @agreementReviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم التعاون'**
+  String get agreementReviewTitle;
+
+  /// No description provided for @agreementReviewFrozen.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات مجمّدة حالياً لوجود نزاع مفتوح.'**
+  String get agreementReviewFrozen;
+
+  /// No description provided for @agreementReviewWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم الأعمى قيد الانتظار حتى نشر تقييم الطرف الآخر أو انتهاء المهلة.'**
+  String get agreementReviewWaiting;
+
+  /// No description provided for @agreementCancelCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الاتفاق'**
+  String get agreementCancelCta;
+
+  /// No description provided for @agreementCancelReleaseNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم تحرير الموارد المشتركة فقط عند عدم بقاء اتفاق مؤكد أو متنازع عليه.'**
+  String get agreementCancelReleaseNote;
+
+  /// No description provided for @agreementReasonHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اذكري السبب بوضوح'**
+  String get agreementReasonHint;
+
+  /// No description provided for @agreementConfirmCastingFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل عدد المقاعد المتاحة في هذا الكاستينغ.'**
+  String get agreementConfirmCastingFull;
+
+  /// No description provided for @agreementConfirmSlotUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد أو المورد لم يعد متاحاً.'**
+  String get agreementConfirmSlotUnavailable;
+
+  /// No description provided for @agreementConfirmBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تأكيد الاتفاق حالياً. يرجى مراجعة حالة التحقق والأهلية.'**
+  String get agreementConfirmBlocked;
+
+  /// No description provided for @agreementRebookCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة لتعاون متكرر'**
+  String get agreementRebookCta;
+
+  /// No description provided for @agreementActionDoneToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تنفيذ الإجراء بنجاح.'**
+  String get agreementActionDoneToast;
 }
 
 class _AppLocalizationsDelegate

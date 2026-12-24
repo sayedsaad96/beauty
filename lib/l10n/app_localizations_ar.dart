@@ -3327,4 +3327,142 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get applicationsOfferSentToast => 'تم إرسال عرض البنود بنجاح.';
+
+  @override
+  String get sessionsTitle => 'الجلسات والاتفاقات';
+
+  @override
+  String get sessionsEmpty => 'لا توجد جلسات تعاون حالياً.';
+
+  @override
+  String get sessionDetailTitle => 'تفاصيل الجلسة';
+
+  @override
+  String sessionOccupancyLabel(int occupied, int total) {
+    return 'المقاعد المشغولة (تشمل المشاركات محل النزاع): $occupied من $total';
+  }
+
+  @override
+  String get sessionCompleteCta => 'إتمام الجلسة';
+
+  @override
+  String get sessionCancelCta => 'إلغاء الجلسة';
+
+  @override
+  String get sessionAmendNote =>
+      'تبقى البنود الحالية سارية حتى موافقة جميع الأطراف المتأثرة.';
+
+  @override
+  String get sessionModelCardTitle => 'اتفاق الموديل';
+
+  @override
+  String get agreementDetailTitle => 'تفاصيل الاتفاق';
+
+  @override
+  String get agreementVersionTimelineTitle => 'سجل الإصدارات والفروقات';
+
+  @override
+  String get agreementDiffTitle => 'التغييرات عن الإصدار السابق';
+
+  @override
+  String get agreementConfirmCta => 'تأكيد الاتفاق';
+
+  @override
+  String get agreementApproveCta => 'الموافقة على البنود';
+
+  @override
+  String get agreementSignerRequiredNote =>
+      'يتطلب تأكيد الاتفاق صلاحية التوقيع (SIGN_COLLABORATION) ورقم هاتف موثّق.';
+
+  @override
+  String get agreementEligibilityPending => 'الأهلية قيد المراجعة';
+
+  @override
+  String get agreementPaymentManualNotice =>
+      'إقرار يدوي — لا يمثل تحققًا بنكيًا';
+
+  @override
+  String get agreementPaymentHiddenNote =>
+      'المبالغ المالية متاحة فقط لصاحب صلاحية COLLAB_FINANCE_ACK.';
+
+  @override
+  String get agreementPaymentMarkSent => 'تسجيل الدفع يدوياً';
+
+  @override
+  String get agreementPaymentConfirmReceived => 'تأكيد الاستلام يدوياً';
+
+  @override
+  String get agreementPaymentDispute => 'نزاع على الدفع';
+
+  @override
+  String get agreementDeliverablesTitle => 'التسليمات';
+
+  @override
+  String get agreementSubmitLinkCta => 'إرسال رابط التسليم (HTTPS)';
+
+  @override
+  String get agreementReceiveDeliverableCta => 'تأكيد الاستلام';
+
+  @override
+  String get agreementRevisionCta => 'طلب تعديل';
+
+  @override
+  String get agreementWaiveCta => 'إعفاء';
+
+  @override
+  String get agreementPhoneShareTitle => 'مشاركة رقم الهاتف';
+
+  @override
+  String get agreementPhoneGrantCta => 'منح موافقة مشاركة الرقم';
+
+  @override
+  String get agreementPhoneRevokeCta => 'سحب موافقة مشاركة الرقم';
+
+  @override
+  String get agreementPhoneRevealCta => 'إظهار وسيلة التواصل';
+
+  @override
+  String get agreementDisputesTitle => 'النزاعات';
+
+  @override
+  String get agreementOpenDisputeCta => 'فتح نزاع';
+
+  @override
+  String get agreementReviewTitle => 'تقييم التعاون';
+
+  @override
+  String get agreementReviewFrozen =>
+      'التقييمات مجمّدة حالياً لوجود نزاع مفتوح.';
+
+  @override
+  String get agreementReviewWaiting =>
+      'التقييم الأعمى قيد الانتظار حتى نشر تقييم الطرف الآخر أو انتهاء المهلة.';
+
+  @override
+  String get agreementCancelCta => 'إلغاء الاتفاق';
+
+  @override
+  String get agreementCancelReleaseNote =>
+      'يتم تحرير الموارد المشتركة فقط عند عدم بقاء اتفاق مؤكد أو متنازع عليه.';
+
+  @override
+  String get agreementReasonHint => 'اذكري السبب بوضوح';
+
+  @override
+  String get agreementConfirmCastingFull =>
+      'اكتمل عدد المقاعد المتاحة في هذا الكاستينغ.';
+
+  @override
+  String get agreementConfirmSlotUnavailable =>
+      'الموعد أو المورد لم يعد متاحاً.';
+
+  @override
+  String get agreementConfirmBlocked =>
+      'تعذّر تأكيد الاتفاق حالياً. يرجى مراجعة حالة التحقق والأهلية.';
+
+  @override
+  String get agreementRebookCta => 'دعوة لتعاون متكرر';
+
+  @override
+  String get agreementActionDoneToast => 'تم تنفيذ الإجراء بنجاح.';
 }

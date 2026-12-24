@@ -4,6 +4,7 @@ import 'package:beauty/app/router/shells/client_shell.dart';
 import 'package:beauty/app/router/shells/model_shell.dart';
 import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
 import 'package:beauty/core/env/env.dart';
+import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/features/account/presentation/account_deletion_screen.dart';
 import 'package:beauty/features/account/presentation/account_hub_screen.dart';
 import 'package:beauty/features/account/presentation/data_export_screen.dart';
@@ -35,6 +36,9 @@ import 'package:beauty/features/collab_business/castings/presentation/casting_ed
 import 'package:beauty/features/collab_business/directory/presentation/business_model_profile_screen.dart';
 import 'package:beauty/features/collab_business/directory/presentation/model_directory_screen.dart';
 import 'package:beauty/features/collab_business/hub/presentation/business_collab_hub_screen.dart';
+import 'package:beauty/features/collab_business/sessions/presentation/business_session_detail_screen.dart';
+import 'package:beauty/features/collab_business/sessions/presentation/business_sessions_screen.dart';
+import 'package:beauty/features/collab_shared/agreement/presentation/agreement_detail_view.dart';
 import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
@@ -389,13 +393,63 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/collabs/:id',
-        builder: (context, state) => TabPlaceholderScreen(
-          title: AppLocalizations.of(context)!.navBusinessCollabs,
-          backLabel: AppLocalizations.of(context)!.designBack,
-          onBack: () => context.canPop()
-              ? context.pop()
-              : context.go(AppRoutes.clientHome),
-        ),
+        builder: (context, state) {
+          final isBrand = state.uri.queryParameters['view'] != 'model';
+          final agreementId = state.pathParameters['id'] ?? '';
+          return Scaffold(
+            appBar: AppTopBar(
+              title: AppLocalizations.of(context)!.agreementDetailTitle,
+              onBack: () => context.canPop()
+                  ? context.pop()
+                  : context.go(AppRoutes.muaCollabs),
+            ),
+            body: SafeArea(
+              top: false,
+              child: AgreementDetailView(
+                agreementId: agreementId,
+                isBrandView: isBrand,
+                onRebook: isBrand
+                    ? () => context.push(
+                        '${AppRoutes.businessRebookCollab}?agreementId=$agreementId',
+                      )
+                    : null,
+              ),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.businessSessions,
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return BusinessSessionsScreen(
+            brandId: brandId,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.muaCollabs),
+            onOpenSession: (sessionId) => context.push(
+              '${AppRoutes.businessSessions}/$sessionId?brandId=$brandId',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessSessions}/:id',
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return BusinessSessionDetailScreen(
+            brandId: brandId,
+            sessionId: state.pathParameters['id'] ?? '',
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.businessSessions),
+            onOpenAgreement: (agId) =>
+                context.push('/collabs/$agId?view=brand'),
+            onRebook: (agId) => context.push(
+              '${AppRoutes.businessRebookCollab}?agreementId=$agId',
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.businessApplications,

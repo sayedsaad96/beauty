@@ -1271,5 +1271,58 @@
   "applicationsDeclineCta": "رفض",
   "applicationsOfferCta": "إرسال عرض",
   "applicationsUpdatedToast": "تم تحديث حالة الطلب.",
-  "applicationsOfferSentToast": "تم إرسال عرض البنود بنجاح."
+  "applicationsOfferSentToast": "تم إرسال عرض البنود بنجاح.",
+
+  "sessionsTitle": "الجلسات والاتفاقات",
+  "sessionsEmpty": "لا توجد جلسات تعاون حالياً.",
+  "sessionDetailTitle": "تفاصيل الجلسة",
+  "sessionOccupancyLabel": "المقاعد المشغولة (تشمل المشاركات محل النزاع): {occupied} من {total}",
+  "@sessionOccupancyLabel": {
+    "placeholders": {
+      "occupied": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionCompleteCta": "إتمام الجلسة",
+  "sessionCancelCta": "إلغاء الجلسة",
+  "sessionAmendNote": "تبقى البنود الحالية سارية حتى موافقة جميع الأطراف المتأثرة.",
+  "sessionModelCardTitle": "اتفاق الموديل",
+  "agreementDetailTitle": "تفاصيل الاتفاق",
+  "agreementVersionTimelineTitle": "سجل الإصدارات والفروقات",
+  "agreementDiffTitle": "التغييرات عن الإصدار السابق",
+  "agreementConfirmCta": "تأكيد الاتفاق",
+  "agreementApproveCta": "الموافقة على البنود",
+  "agreementSignerRequiredNote": "يتطلب تأكيد الاتفاق صلاحية التوقيع (SIGN_COLLABORATION) ورقم هاتف موثّق.",
+  "agreementEligibilityPending": "الأهلية قيد المراجعة",
+  "agreementPaymentManualNotice": "إقرار يدوي — لا يمثل تحققًا بنكيًا",
+  "agreementPaymentHiddenNote": "المبالغ المالية متاحة فقط لصاحب صلاحية COLLAB_FINANCE_ACK.",
+  "agreementPaymentMarkSent": "تسجيل الدفع يدوياً",
+  "agreementPaymentConfirmReceived": "تأكيد الاستلام يدوياً",
+  "agreementPaymentDispute": "نزاع على الدفع",
+  "agreementDeliverablesTitle": "التسليمات",
+  "agreementSubmitLinkCta": "إرسال رابط التسليم (HTTPS)",
+  "agreementReceiveDeliverableCta": "تأكيد الاستلام",
+  "agreementRevisionCta": "طلب تعديل",
+  "agreementWaiveCta": "إعفاء",
+  "agreementPhoneShareTitle": "مشاركة رقم الهاتف",
+  "agreementPhoneGrantCta": "منح موافقة مشاركة الرقم",
+  "agreementPhoneRevokeCta": "سحب موافقة مشاركة الرقم",
+  "agreementPhoneRevealCta": "إظهار وسيلة التواصل",
+  "agreementDisputesTitle": "النزاعات",
+  "agreementOpenDisputeCta": "فتح نزاع",
+  "agreementReviewTitle": "تقييم التعاون",
+  "agreementReviewFrozen": "التقييمات مجمّدة حالياً لوجود نزاع مفتوح.",
+  "agreementReviewWaiting": "التقييم الأعمى قيد الانتظار حتى نشر تقييم الطرف الآخر أو انتهاء المهلة.",
+  "agreementCancelCta": "إلغاء الاتفاق",
+  "agreementCancelReleaseNote": "يتم تحرير الموارد المشتركة فقط عند عدم بقاء اتفاق مؤكد أو متنازع عليه.",
+  "agreementReasonHint": "اذكري السبب بوضوح",
+  "agreementConfirmCastingFull": "اكتمل عدد المقاعد المتاحة في هذا الكاستينغ.",
+  "agreementConfirmSlotUnavailable": "الموعد أو المورد لم يعد متاحاً.",
+  "agreementConfirmBlocked": "تعذّر تأكيد الاتفاق حالياً. يرجى مراجعة حالة التحقق والأهلية.",
+  "agreementRebookCta": "دعوة لتعاون متكرر",
+  "agreementActionDoneToast": "تم تنفيذ الإجراء بنجاح."
 }
