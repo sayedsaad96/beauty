@@ -7,28 +7,44 @@ import {
 } from "../../design/components";
 import { useAdminAuth } from "../auth/useAdminAuth";
 import {
+  ALLOWED_STAFF_PERMISSIONS,
   loadStaff,
   makeCommand,
   sendStaffCommand,
   StaffCommandError,
   type StaffCommand,
+  type StaffGrantablePermission,
   type StaffMember,
+  type StaffRole,
 } from "./staffApi";
 
 const reasons = [
   { code: "STAFF_ONBOARDING", label: "انضمام عضو للفريق" },
+  { code: "ROLE_CHANGE", label: "تغيير الدور الإداري" },
+  { code: "PERMISSION_UPDATE", label: "تحديث الصلاحيات" },
   { code: "MFA_DEVICE_LOST", label: "فقدان جهاز التحقق" },
   { code: "SECURITY", label: "سبب أمني" },
+  { code: "OFFBOARDING", label: "إنهاء صلاحية عضو" },
   { code: "OTHER", label: "سبب آخر" },
 ];
+
+type StaffModalState =
+  | { kind: "invite" }
+  | { kind: "resetMfa"; member: StaffMember }
+  | { kind: "suspend"; member: StaffMember }
+  | { kind: "setRole"; member: StaffMember }
+  | { kind: "grantPermission" | "revokePermission"; member: StaffMember };
 
 export function StaffPage() {
   const { adminMe, requireRecentMfa } = useAdminAuth();
   const allowed = adminMe?.permissions.includes("STAFF_MANAGE") ?? false;
   const [rows, setRows] = useState<StaffMember[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [target, setTarget] = useState<StaffMember | "invite" | null>(null);
+  const [modal, setModal] = useState<StaffModalState | null>(null);
   const [email, setEmail] = useState("");
+  const [staffRole, setStaffRole] = useState<StaffRole>("TRUST_SAFETY");
+  const [permission, setPermission] =
+    useState<StaffGrantablePermission>("MODERATION_DECIDE");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<"ambiguous" | "definitive" | null>(
@@ -36,6 +52,10 @@ export function StaffPage() {
   );
   const [pending, setPending] = useState<StaffCommand | null>(null);
   const [success, setSuccess] = useState("");
+
+  const activeOwnerCount = (rows ?? []).filter(
+    (r) => r.staff_role === "OWNER_SUPERADMIN" && r.status === "ACTIVE",
+  ).length;
 
   const refresh = useCallback(async () => {
     try {
@@ -46,6 +66,7 @@ export function StaffPage() {
       setLoadError(true);
     }
   }, []);
+
   useEffect(() => {
     if (!allowed) return;
     let active = true;
@@ -65,11 +86,12 @@ export function StaffPage() {
   }, [allowed]);
 
   function close() {
-    setTarget(null);
+    setModal(null);
     setEmail("");
     setReason("");
     setFailure(null);
   }
+
   async function execute(command: StaffCommand) {
     setBusy(true);
     setFailure(null);
@@ -96,37 +118,86 @@ export function StaffPage() {
       setBusy(false);
     }
   }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!target || !reason || busy) return;
-    const command =
-      target === "invite"
-        ? makeCommand({
-            action: "invite",
-            email: email.trim(),
-            staff_role: "TRUST_SAFETY",
-            reason_code: reason,
-          })
-        : makeCommand({ action: "resetMfa", reason_code: reason }, target);
+    if (!modal || !reason || busy) return;
+    let command: StaffCommand;
+    switch (modal.kind) {
+      case "invite":
+        command = makeCommand({
+          action: "invite",
+          email: email.trim(),
+          staff_role: "TRUST_SAFETY",
+          reason_code: reason,
+        });
+        break;
+      case "resetMfa":
+        command = makeCommand(
+          { action: "resetMfa", reason_code: reason },
+          modal.member,
+        );
+        break;
+      case "suspend":
+        command = makeCommand(
+          { action: "suspend", reason_code: reason },
+          modal.member,
+        );
+        break;
+      case "setRole":
+        command = makeCommand(
+          { action: "setRole", staff_role: staffRole, reason_code: reason },
+          modal.member,
+        );
+        break;
+      case "grantPermission":
+      case "revokePermission":
+        command = makeCommand(
+          { action: modal.kind, permission, reason_code: reason },
+          modal.member,
+        );
+        break;
+    }
     void execute(command);
   }
 
   if (!allowed) return <PageState status="forbidden" />;
+
+  const modalTitle =
+    modal?.kind === "invite"
+      ? "دعوة عضو للفريق"
+      : modal?.kind === "resetMfa"
+        ? "إعادة ضبط التحقق الثنائي"
+        : modal?.kind === "suspend"
+          ? "إيقاف عضو الفريق"
+          : modal?.kind === "setRole"
+            ? "تغيير الدور الإداري"
+            : modal?.kind === "grantPermission"
+              ? "منح صلاحية"
+              : "سحب صلاحية";
+
   return (
     <section dir="rtl">
       <h1>إدارة الفريق</h1>
       <p className="intro">
-        إدارة أعضاء الفريق وحالة التحقق الثنائي والصلاحيات.
+        إدارة أعضاء الفريق وحالة التحقق الثنائي والصلاحيات (دوران معتمدان فقط
+        في V1: المالك الأعلى والثقة والسلامة).
       </p>
+
+      <div className="alert alert-info" role="note">
+        حالة قائمة السماح للشبكة (Allowlist — OD-19): إعداد معلوماتي يُدار على
+        مستوى البنية التحتية قبل النشر للإنتاج.
+      </div>
+
       <div className="auth-actions">
         <button
           className="btn btn-primary"
           disabled={!!pending && pending.payload.action !== "invite"}
           onClick={() => {
             setSuccess("");
-            setTarget("invite");
+            setModal({ kind: "invite" });
             if (pending?.payload.action === "invite") {
-              setEmail(pending.payload.email ?? "");
+              setEmail(pending.payload.email);
               setReason(pending.payload.reason_code);
               setFailure("ambiguous");
             }
@@ -222,40 +293,112 @@ export function StaffPage() {
             {
               key: "actions",
               header: "الإجراءات",
-              render: (row) => (
-                <button
-                  className="btn btn-ghost btn-sm"
-                  disabled={
-                    (!row.has_verified_totp &&
-                      pending?.aggregate_id !== row.user_id) ||
-                    row.status !== "ACTIVE" ||
-                    (!!pending && pending.aggregate_id !== row.user_id)
-                  }
-                  onClick={() => {
-                    setSuccess("");
-                    setTarget(row);
-                    if (pending?.aggregate_id === row.user_id) {
-                      setReason(pending.payload.reason_code);
-                      setFailure("ambiguous");
-                    }
-                  }}
-                >
-                  إعادة ضبط التحقق الثنائي
-                </button>
-              ),
+              render: (row) => {
+                const isLastOwner =
+                  row.staff_role === "OWNER_SUPERADMIN" &&
+                  row.status === "ACTIVE" &&
+                  activeOwnerCount <= 1;
+                const lockedByPending =
+                  !!pending && pending.aggregate_id !== row.user_id;
+                return (
+                  <div className="auth-actions">
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      disabled={
+                        (!row.has_verified_totp &&
+                          pending?.aggregate_id !== row.user_id) ||
+                        row.status !== "ACTIVE" ||
+                        lockedByPending
+                      }
+                      onClick={() => {
+                        setSuccess("");
+                        setModal({ kind: "resetMfa", member: row });
+                        if (pending?.aggregate_id === row.user_id) {
+                          setReason(pending.payload.reason_code);
+                          setFailure("ambiguous");
+                        }
+                      }}
+                    >
+                      إعادة ضبط التحقق الثنائي
+                    </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      disabled={
+                        row.status !== "ACTIVE" || isLastOwner || lockedByPending
+                      }
+                      onClick={() => {
+                        setSuccess("");
+                        setStaffRole(
+                          row.staff_role === "OWNER_SUPERADMIN"
+                            ? "OWNER_SUPERADMIN"
+                            : "TRUST_SAFETY",
+                        );
+                        setReason("");
+                        setModal({ kind: "setRole", member: row });
+                      }}
+                    >
+                      تغيير الدور
+                    </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      disabled={row.status !== "ACTIVE" || lockedByPending}
+                      onClick={() => {
+                        setSuccess("");
+                        setPermission("MODERATION_DECIDE");
+                        setReason("");
+                        setModal({ kind: "grantPermission", member: row });
+                      }}
+                    >
+                      منح صلاحية
+                    </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      disabled={
+                        row.status !== "ACTIVE" ||
+                        row.permissions.length === 0 ||
+                        lockedByPending
+                      }
+                      onClick={() => {
+                        setSuccess("");
+                        const firstGrant = ALLOWED_STAFF_PERMISSIONS.find((p) =>
+                          row.permissions.includes(p),
+                        );
+                        if (firstGrant) setPermission(firstGrant);
+                        setReason("");
+                        setModal({ kind: "revokePermission", member: row });
+                      }}
+                    >
+                      سحب صلاحية
+                    </button>
+                    <button
+                      className="btn btn-danger btn-sm"
+                      disabled={
+                        row.status !== "ACTIVE" || isLastOwner || lockedByPending
+                      }
+                      onClick={() => {
+                        setSuccess("");
+                        setReason("");
+                        setModal({ kind: "suspend", member: row });
+                      }}
+                    >
+                      إيقاف العضو
+                    </button>
+                  </div>
+                );
+              },
             },
           ]}
         />
       </PageState>
       <Dialog
-        open={target !== null}
-        title={
-          target === "invite" ? "دعوة عضو للفريق" : "إعادة ضبط التحقق الثنائي"
-        }
+        open={modal !== null}
+        title={modalTitle}
         description={
-          target === "invite"
+          modal?.kind === "invite"
             ? "ستُرسل دعوة إلى البريد الإلكتروني بدور الثقة والسلامة."
-            : `سيحتاج ${target?.email ?? ""} إلى إعداد التحقق الثنائي مجددًا.`
+            : modal?.kind === "suspend"
+              ? `سيتم إيقاف ${modal.member.email ?? ""} وسحب جلسته فورًا.`
+              : `سيُطبَّق الإجراء على ${modal?.member.email ?? ""} مع تسجيله في التدقيق.`
         }
         onClose={() => {
           if (!busy) close();
@@ -269,7 +412,7 @@ export function StaffPage() {
           </div>
         )}
         <form className="auth-form" onSubmit={submit}>
-          {target === "invite" && (
+          {modal?.kind === "invite" && (
             <div className="field">
               <label htmlFor="staff-email">البريد الإلكتروني</label>
               <input
@@ -282,6 +425,46 @@ export function StaffPage() {
                 disabled={busy || !!pending}
                 onChange={(event) => setEmail(event.target.value)}
               />
+            </div>
+          )}
+          {modal?.kind === "setRole" && (
+            <div className="field">
+              <label htmlFor="staff-role">الدور الإداري</label>
+              <select
+                id="staff-role"
+                value={staffRole}
+                disabled={busy || !!pending}
+                onChange={(event) =>
+                  setStaffRole(event.target.value as StaffRole)
+                }
+              >
+                <option value="OWNER_SUPERADMIN">
+                  المالك الأعلى (OWNER_SUPERADMIN)
+                </option>
+                <option value="TRUST_SAFETY">
+                  الثقة والسلامة (TRUST_SAFETY)
+                </option>
+              </select>
+            </div>
+          )}
+          {(modal?.kind === "grantPermission" ||
+            modal?.kind === "revokePermission") && (
+            <div className="field">
+              <label htmlFor="staff-permission">الصلاحية</label>
+              <select
+                id="staff-permission"
+                value={permission}
+                disabled={busy || !!pending}
+                onChange={(event) =>
+                  setPermission(event.target.value as StaffGrantablePermission)
+                }
+              >
+                {ALLOWED_STAFF_PERMISSIONS.map((perm) => (
+                  <option key={perm} value={perm}>
+                    {perm}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
           <div className="field">
@@ -313,7 +496,11 @@ export function StaffPage() {
               </button>
             ) : (
               <button
-                className="btn btn-primary"
+                className={
+                  modal?.kind === "suspend"
+                    ? "btn btn-danger"
+                    : "btn btn-primary"
+                }
                 type="submit"
                 disabled={busy || !reason}
               >

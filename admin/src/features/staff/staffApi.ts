@@ -1,9 +1,23 @@
 import { getAdminSupabaseClient } from "../../lib/supabase";
 
+export type StaffRole = "OWNER_SUPERADMIN" | "TRUST_SAFETY";
+
+export const ALLOWED_STAFF_PERMISSIONS = [
+  "MODERATION_DECIDE",
+  "CASTING_REVIEW",
+  "ACCOUNT_RESTRICT",
+  "AUDIT_READ",
+  "RECOVERY_REVIEW",
+  "SENSITIVE_REVEAL",
+] as const;
+
+export type StaffGrantablePermission =
+  (typeof ALLOWED_STAFF_PERMISSIONS)[number];
+
 export interface StaffMember {
   user_id: string;
   email: string | null;
-  staff_role: string;
+  staff_role: StaffRole | string;
   status: string;
   version: number;
   permissions: string[];
@@ -12,22 +26,43 @@ export interface StaffMember {
   last_sign_in_at: string | null;
 }
 
+export type StaffActionPayload =
+  | {
+      action: "invite";
+      email: string;
+      staff_role: "TRUST_SAFETY";
+      reason_code: string;
+    }
+  | {
+      action: "resetMfa";
+      reason_code: string;
+    }
+  | {
+      action: "suspend";
+      reason_code: string;
+    }
+  | {
+      action: "setRole";
+      staff_role: StaffRole;
+      reason_code: string;
+    }
+  | {
+      action: "grantPermission" | "revokePermission";
+      permission: StaffGrantablePermission;
+      reason_code: string;
+    };
+
 export interface StaffCommand {
   command: "admin.manageStaff";
   request_id: string;
   idempotency_key: string;
   aggregate_id: string | null;
   expected_version: number | null;
-  payload: {
-    action: "invite" | "resetMfa";
-    reason_code: string;
-    email?: string;
-    staff_role?: "TRUST_SAFETY";
-  };
+  payload: StaffActionPayload;
 }
 
 export function makeCommand(
-  payload: StaffCommand["payload"],
+  payload: StaffActionPayload,
   member?: StaffMember,
 ): StaffCommand {
   return {

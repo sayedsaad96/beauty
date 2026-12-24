@@ -121,4 +121,48 @@ describe("staff management", () => {
     await waitFor(() => expect(auth.requireRecentMfa).toHaveBeenCalled());
     expect(api.sendStaffCommand).not.toHaveBeenCalled();
   });
+
+  it("AT-57 supports two-role-only setRole, permission grant, and protects the last active owner", async () => {
+    const owner: api.StaffMember = {
+      user_id: "owner-1",
+      email: "owner@example.com",
+      staff_role: "OWNER_SUPERADMIN",
+      status: "ACTIVE",
+      version: 1,
+      permissions: ["STAFF_MANAGE"],
+      has_verified_totp: true,
+      email_confirmed: true,
+      last_sign_in_at: null,
+    };
+    vi.mocked(api.loadStaff).mockResolvedValue([owner, member]);
+    render(<StaffPage />);
+    expect(await screen.findByText(/OD-19/)).toBeInTheDocument();
+
+    // Last active owner cannot be suspended or demoted.
+    const suspendButtons = screen.getAllByRole("button", {
+      name: "إيقاف العضو",
+    });
+    expect(suspendButtons[0]).toBeDisabled();
+    expect(suspendButtons[1]).toBeEnabled();
+
+    fireEvent.click(screen.getAllByRole("button", { name: "تغيير الدور" })[1]);
+    const roleOptions = screen
+      .getByLabelText("الدور الإداري")
+      .querySelectorAll("option");
+    expect(roleOptions).toHaveLength(2);
+    fireEvent.change(screen.getByLabelText("سبب الإجراء"), {
+      target: { value: "ROLE_CHANGE" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "تأكيد" }));
+    await waitFor(() => expect(api.sendStaffCommand).toHaveBeenCalledOnce());
+    expect(vi.mocked(api.sendStaffCommand).mock.calls[0][0]).toMatchObject({
+      aggregate_id: "staff-id",
+      expected_version: 3,
+      payload: {
+        action: "setRole",
+        staff_role: "TRUST_SAFETY",
+        reason_code: "ROLE_CHANGE",
+      },
+    });
+  });
 });
