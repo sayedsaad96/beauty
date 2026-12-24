@@ -1100,5 +1100,18 @@
   "crmEraseConfirmBody": "سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.",
 
   "reviewsManageTitle": "إدارة التقييمات",
-  "reviewsManageReplyCta": "رد على التقييم"
+  "reviewsManageReplyCta": "رد على التقييم",
+
+  "insightsTitle": "تحليلات البراند",
+  "insightsNoGuaranteedEarnings": "هذه الأرقام للمتابعة فقط ولا تضمن أرباحاً محددة.",
+  "insights30d": "30 يوماً",
+  "insights90d": "90 يوماً",
+  "insightsExternalLabel": "خارج المنصة",
+  "insightsConfirmed": "مؤكدة",
+  "insightsCompleted": "مكتملة",
+  "insightsCancelled": "ملغاة",
+  "insightsNoShow": "عدم حضور",
+  "insightsPending": "بانتظار الموافقة",
+  "insightsReturningPct": "نسبة العميلات العائدات",
+  "insightsOccupancyPct": "نسبة الإشغال"
 }

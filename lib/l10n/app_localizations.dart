@@ -5525,6 +5525,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رد على التقييم'**
   String get reviewsManageReplyCta;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليلات البراند'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsNoGuaranteedEarnings.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الأرقام للمتابعة فقط ولا تضمن أرباحاً محددة.'**
+  String get insightsNoGuaranteedEarnings;
+
+  /// No description provided for @insights30d.
+  ///
+  /// In ar, this message translates to:
+  /// **'30 يوماً'**
+  String get insights30d;
+
+  /// No description provided for @insights90d.
+  ///
+  /// In ar, this message translates to:
+  /// **'90 يوماً'**
+  String get insights90d;
+
+  /// No description provided for @insightsExternalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'خارج المنصة'**
+  String get insightsExternalLabel;
+
+  /// No description provided for @insightsConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكدة'**
+  String get insightsConfirmed;
+
+  /// No description provided for @insightsCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get insightsCompleted;
+
+  /// No description provided for @insightsCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get insightsCancelled;
+
+  /// No description provided for @insightsNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم حضور'**
+  String get insightsNoShow;
+
+  /// No description provided for @insightsPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get insightsPending;
+
+  /// No description provided for @insightsReturningPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة العميلات العائدات'**
+  String get insightsReturningPct;
+
+  /// No description provided for @insightsOccupancyPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الإشغال'**
+  String get insightsOccupancyPct;
 }
 
 class _AppLocalizationsDelegate

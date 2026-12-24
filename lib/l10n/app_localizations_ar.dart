@@ -2887,4 +2887,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewsManageReplyCta => 'رد على التقييم';
+
+  @override
+  String get insightsTitle => 'تحليلات البراند';
+
+  @override
+  String get insightsNoGuaranteedEarnings =>
+      'هذه الأرقام للمتابعة فقط ولا تضمن أرباحاً محددة.';
+
+  @override
+  String get insights30d => '30 يوماً';
+
+  @override
+  String get insights90d => '90 يوماً';
+
+  @override
+  String get insightsExternalLabel => 'خارج المنصة';
+
+  @override
+  String get insightsConfirmed => 'مؤكدة';
+
+  @override
+  String get insightsCompleted => 'مكتملة';
+
+  @override
+  String get insightsCancelled => 'ملغاة';
+
+  @override
+  String get insightsNoShow => 'عدم حضور';
+
+  @override
+  String get insightsPending => 'بانتظار الموافقة';
+
+  @override
+  String get insightsReturningPct => 'نسبة العميلات العائدات';
+
+  @override
+  String get insightsOccupancyPct => 'نسبة الإشغال';
 }
