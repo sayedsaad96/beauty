@@ -62,6 +62,7 @@ import 'package:beauty/features/model/profile/presentation/model_profile_screen.
 import 'package:beauty/features/notifications/presentation/notifications_inbox_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
+import 'package:beauty/features/plans/subscriptions_p1/presentation/paid_subscription_shell_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
 import 'package:beauty/features/portfolio_view/presentation/look_detail_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
@@ -873,6 +874,13 @@ GoRouter createAppRouter({
       GoRoute(
         path: '/business/commission',
         builder: (context, state) => CommissionLedgerScreen(
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: '/business/subscriptions-p1',
+        builder: (context, state) => PaidSubscriptionShellScreen(
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
