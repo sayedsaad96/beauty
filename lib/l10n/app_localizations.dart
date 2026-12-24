@@ -3233,6 +3233,402 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم رفع التقييد عن حسابك.'**
   String get safety_account_restriction_lifted;
+
+  /// No description provided for @founderCodeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل لديكِ كود مؤسس؟'**
+  String get founderCodeTitle;
+
+  /// No description provided for @founderCodeSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي الكود المكوّن من ٣٢ حرفاً ورقماً لحجز مقعدكِ. المطالبة بالكود لا تمنح مزايا Pro تلقائياً؛ تُفعّل المنحة بشكل مستقل بعد مراجعة التفعيل.'**
+  String get founderCodeSubtitle;
+
+  /// No description provided for @founderCodeFieldLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود المؤسس'**
+  String get founderCodeFieldLabel;
+
+  /// No description provided for @founderCodeInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي كود مؤسس صحيحاً مكوّناً من ٣٢ رمزاً (0-9 و A-F).'**
+  String get founderCodeInvalid;
+
+  /// No description provided for @founderCodeClaimCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الكود'**
+  String get founderCodeClaimCta;
+
+  /// No description provided for @founderCodeClaimSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل مطالبتكِ بنجاح. لا تُمنح باقة Pro تلقائياً قبل التفعيل والمراجعة.'**
+  String get founderCodeClaimSuccess;
+
+  /// No description provided for @founderCodeClaimFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تفعيل الكود. تحققي من صلاحيته أو انتهاء مقاعده.'**
+  String get founderCodeClaimFailed;
+
+  /// No description provided for @brandOnboardingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء علامتكِ التجارية'**
+  String get brandOnboardingTitle;
+
+  /// No description provided for @brandOnboardingStepType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع النشاط'**
+  String get brandOnboardingStepType;
+
+  /// No description provided for @brandOnboardingStepIdentity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهوية والرابط'**
+  String get brandOnboardingStepIdentity;
+
+  /// No description provided for @brandOnboardingStepMedia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشعار والغلاف'**
+  String get brandOnboardingStepMedia;
+
+  /// No description provided for @brandOnboardingStepContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم واتساب'**
+  String get brandOnboardingStepContact;
+
+  /// No description provided for @brandOnboardingStepLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع أو الفرع الأول'**
+  String get brandOnboardingStepLocation;
+
+  /// No description provided for @brandOnboardingStepService.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول خدمة'**
+  String get brandOnboardingStepService;
+
+  /// No description provided for @brandOnboardingStepPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السياسات'**
+  String get brandOnboardingStepPolicy;
+
+  /// No description provided for @brandOnboardingStepReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة والنشر'**
+  String get brandOnboardingStepReview;
+
+  /// No description provided for @brandOnboardingNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get brandOnboardingNext;
+
+  /// No description provided for @brandOnboardingPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get brandOnboardingPrevious;
+
+  /// No description provided for @brandOnboardingTypeMuaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبيرة تجميل (Makeup Artist)'**
+  String get brandOnboardingTypeMuaTitle;
+
+  /// No description provided for @brandOnboardingTypeMuaDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل فردي مع مورد شخصي يُنشأ تلقائياً باسمكِ.'**
+  String get brandOnboardingTypeMuaDesc;
+
+  /// No description provided for @brandOnboardingTypeCenterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز تجميل (Beauty Center)'**
+  String get brandOnboardingTypeCenterTitle;
+
+  /// No description provided for @brandOnboardingTypeCenterDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة فرع أو أكثر مع موارد كراسٍ وغرف قابلة للتعديل.'**
+  String get brandOnboardingTypeCenterDesc;
+
+  /// No description provided for @brandOnboardingNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم البراند'**
+  String get brandOnboardingNameLabel;
+
+  /// No description provided for @brandOnboardingSlugLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرابط المخصّص (Slug)'**
+  String get brandOnboardingSlugLabel;
+
+  /// No description provided for @brandOnboardingSlugHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحرف إنجليزية صغيرة وأرقام وشرطة (٣–٤٠ رمزاً).'**
+  String get brandOnboardingSlugHelper;
+
+  /// No description provided for @brandOnboardingDescriptionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عن البراند'**
+  String get brandOnboardingDescriptionLabel;
+
+  /// No description provided for @brandOnboardingDraftSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المسودة على الخادم ويمكنكِ المتابعة في أي وقت.'**
+  String get brandOnboardingDraftSaved;
+
+  /// No description provided for @brandOnboardingResumeBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديكِ مسودة براند محفوظة؛ يمكنكِ استكمال الخطوات المتبقية.'**
+  String get brandOnboardingResumeBanner;
+
+  /// No description provided for @brandOnboardingLogoLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'شعار البراند'**
+  String get brandOnboardingLogoLabel;
+
+  /// No description provided for @brandOnboardingCoverLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الغلاف'**
+  String get brandOnboardingCoverLabel;
+
+  /// No description provided for @brandOnboardingPickImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار وضغط الصورة'**
+  String get brandOnboardingPickImage;
+
+  /// No description provided for @brandOnboardingMediaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُضغط الملف تلقائياً (الحد الأقصى 2048px للنسخة الكاملة و480px للمصغرة) مع حذف بيانات الموقع الجغرافي (EXIF).'**
+  String get brandOnboardingMediaHint;
+
+  /// No description provided for @brandOnboardingImageReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجهيز الصورة وضغطها بدون بيانات موقع.'**
+  String get brandOnboardingImageReady;
+
+  /// No description provided for @brandOnboardingWhatsappLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم واتساب للأعمال'**
+  String get brandOnboardingWhatsappLabel;
+
+  /// No description provided for @brandOnboardingBranchNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الفرع الأول'**
+  String get brandOnboardingBranchNameLabel;
+
+  /// No description provided for @brandOnboardingAreaLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة'**
+  String get brandOnboardingAreaLabel;
+
+  /// No description provided for @brandOnboardingAddressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان التفصيلي'**
+  String get brandOnboardingAddressLabel;
+
+  /// No description provided for @brandOnboardingAcceptsHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الزيارات المنزلية'**
+  String get brandOnboardingAcceptsHome;
+
+  /// No description provided for @brandOnboardingServiceNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الخدمة الأولى'**
+  String get brandOnboardingServiceNameLabel;
+
+  /// No description provided for @brandOnboardingCategoryLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get brandOnboardingCategoryLabel;
+
+  /// No description provided for @brandOnboardingPriceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر (ج.م)'**
+  String get brandOnboardingPriceLabel;
+
+  /// No description provided for @brandOnboardingDurationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة (بالدقائق)'**
+  String get brandOnboardingDurationLabel;
+
+  /// No description provided for @brandOnboardingDepositModeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة العربون'**
+  String get brandOnboardingDepositModeLabel;
+
+  /// No description provided for @brandOnboardingDepositNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون عربون'**
+  String get brandOnboardingDepositNone;
+
+  /// No description provided for @brandOnboardingDepositFixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغ ثابت'**
+  String get brandOnboardingDepositFixed;
+
+  /// No description provided for @brandOnboardingDepositPercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة مئوية'**
+  String get brandOnboardingDepositPercent;
+
+  /// No description provided for @brandOnboardingDepositValueLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة العربون'**
+  String get brandOnboardingDepositValueLabel;
+
+  /// No description provided for @brandOnboardingRequiresApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب تأكيداً يدوياً قبل تثبيت الحجز'**
+  String get brandOnboardingRequiresApproval;
+
+  /// No description provided for @brandOnboardingAutoResourceMua.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُنشأ مورد شخصي (PERSON) مرتبط بكِ تلقائياً.'**
+  String get brandOnboardingAutoResourceMua;
+
+  /// No description provided for @brandOnboardingAutoResourceCenter.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُنشأ مورد كرسي (CHAIR) افتراضي للفرع، ويمكنكِ تعديله لاحقاً.'**
+  String get brandOnboardingAutoResourceCenter;
+
+  /// No description provided for @brandOnboardingPolicyCancelLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الإلغاء المجاني'**
+  String get brandOnboardingPolicyCancelLabel;
+
+  /// No description provided for @brandOnboardingPolicyRescheduleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات إعادة الجدولة المجانية'**
+  String get brandOnboardingPolicyRescheduleLabel;
+
+  /// No description provided for @brandOnboardingPolicyInstructionsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليمات دفع العربون (اختياري)'**
+  String get brandOnboardingPolicyInstructionsLabel;
+
+  /// No description provided for @brandOnboardingTrustNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة مهمة: نشر البراند يتيح استقبال حجوزات العميلات، لكنه لا يفتح دليل الموديلز أو الكاستينغ تلقائياً (يتطلب بوابة الثقة المهنية).'**
+  String get brandOnboardingTrustNotice;
+
+  /// No description provided for @brandOnboardingPublishCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر البراند الآن'**
+  String get brandOnboardingPublishCta;
+
+  /// No description provided for @brandOnboardingPublishedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر علامتكِ التجارية بنجاح'**
+  String get brandOnboardingPublishedTitle;
+
+  /// No description provided for @brandOnboardingPublishedSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصبح براندكِ ظاهراً للعميلات الآن. يمكنكِ إضافة حجز خارجي أو مشاركة رابط صفحتكِ.'**
+  String get brandOnboardingPublishedSubtitle;
+
+  /// No description provided for @brandOnboardingAddManualBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حجز خارجي الآن'**
+  String get brandOnboardingAddManualBooking;
+
+  /// No description provided for @brandOnboardingShareLinkCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط البراند'**
+  String get brandOnboardingShareLinkCta;
+
+  /// No description provided for @brandOnboardingBackToHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتقال إلى لوحة الأعمال'**
+  String get brandOnboardingBackToHome;
+
+  /// No description provided for @brandOnboardingFixStepError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى مراجعة الخطوة المحددة وإكمال الحقول المطلوبة قبل النشر.'**
+  String get brandOnboardingFixStepError;
+
+  /// No description provided for @brandOnboardingSlugInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدمي ٣–٤٠ حرفاً إنجليزياً صغيراً أو رقماً أو شرطة (-).'**
+  String get brandOnboardingSlugInvalid;
+
+  /// No description provided for @brandOnboardingNameInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي اسم براند بين حرفين و١٠٠ حرف.'**
+  String get brandOnboardingNameInvalid;
+
+  /// No description provided for @brandOnboardingRequiredField.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب.'**
+  String get brandOnboardingRequiredField;
+
+  /// No description provided for @brandOnboardingInvalidPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي سعراً صحيحاً أكبر من أو يساوي صفراً.'**
+  String get brandOnboardingInvalidPrice;
+
+  /// No description provided for @brandOnboardingInvalidDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة.'**
+  String get brandOnboardingInvalidDuration;
 }
 
 class _AppLocalizationsDelegate

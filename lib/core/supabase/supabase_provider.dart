@@ -53,6 +53,20 @@ Future<Map<String, dynamic>> _invokeCommand(
   final function = switch (envelope.command.split('.').first) {
     'account' => 'account-command',
     'system' => 'system-command',
+    'brand' ||
+    'branch' ||
+    'branchService' ||
+    'service' ||
+    'resource' ||
+    'policy' ||
+    'timeBlock' ||
+    'crm' => 'brand-command',
+    'review' => envelope.command == 'review.reply' ? 'brand-command' : null,
+    'media' || 'portfolio' => 'media-command',
+    'model' =>
+      envelope.command == 'model.portfolioUpsert' ? 'media-command' : null,
+    'share' || 'attribution' => 'link-command',
+    'founder' => 'founder-command',
     _ => null,
   };
   if (function == null) {

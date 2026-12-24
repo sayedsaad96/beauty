@@ -1654,4 +1654,225 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safety_account_restriction_lifted => 'تم رفع التقييد عن حسابك.';
+
+  @override
+  String get founderCodeTitle => 'هل لديكِ كود مؤسس؟';
+
+  @override
+  String get founderCodeSubtitle =>
+      'أدخلي الكود المكوّن من ٣٢ حرفاً ورقماً لحجز مقعدكِ. المطالبة بالكود لا تمنح مزايا Pro تلقائياً؛ تُفعّل المنحة بشكل مستقل بعد مراجعة التفعيل.';
+
+  @override
+  String get founderCodeFieldLabel => 'كود المؤسس';
+
+  @override
+  String get founderCodeInvalid =>
+      'أدخلي كود مؤسس صحيحاً مكوّناً من ٣٢ رمزاً (0-9 و A-F).';
+
+  @override
+  String get founderCodeClaimCta => 'تفعيل الكود';
+
+  @override
+  String get founderCodeClaimSuccess =>
+      'تم تسجيل مطالبتكِ بنجاح. لا تُمنح باقة Pro تلقائياً قبل التفعيل والمراجعة.';
+
+  @override
+  String get founderCodeClaimFailed =>
+      'تعذّر تفعيل الكود. تحققي من صلاحيته أو انتهاء مقاعده.';
+
+  @override
+  String get brandOnboardingTitle => 'إنشاء علامتكِ التجارية';
+
+  @override
+  String get brandOnboardingStepType => 'نوع النشاط';
+
+  @override
+  String get brandOnboardingStepIdentity => 'الهوية والرابط';
+
+  @override
+  String get brandOnboardingStepMedia => 'الشعار والغلاف';
+
+  @override
+  String get brandOnboardingStepContact => 'رقم واتساب';
+
+  @override
+  String get brandOnboardingStepLocation => 'الموقع أو الفرع الأول';
+
+  @override
+  String get brandOnboardingStepService => 'أول خدمة';
+
+  @override
+  String get brandOnboardingStepPolicy => 'السياسات';
+
+  @override
+  String get brandOnboardingStepReview => 'المراجعة والنشر';
+
+  @override
+  String get brandOnboardingNext => 'التالي';
+
+  @override
+  String get brandOnboardingPrevious => 'السابق';
+
+  @override
+  String get brandOnboardingTypeMuaTitle => 'خبيرة تجميل (Makeup Artist)';
+
+  @override
+  String get brandOnboardingTypeMuaDesc =>
+      'عمل فردي مع مورد شخصي يُنشأ تلقائياً باسمكِ.';
+
+  @override
+  String get brandOnboardingTypeCenterTitle => 'مركز تجميل (Beauty Center)';
+
+  @override
+  String get brandOnboardingTypeCenterDesc =>
+      'إدارة فرع أو أكثر مع موارد كراسٍ وغرف قابلة للتعديل.';
+
+  @override
+  String get brandOnboardingNameLabel => 'اسم البراند';
+
+  @override
+  String get brandOnboardingSlugLabel => 'الرابط المخصّص (Slug)';
+
+  @override
+  String get brandOnboardingSlugHelper =>
+      'أحرف إنجليزية صغيرة وأرقام وشرطة (٣–٤٠ رمزاً).';
+
+  @override
+  String get brandOnboardingDescriptionLabel => 'نبذة عن البراند';
+
+  @override
+  String get brandOnboardingDraftSaved =>
+      'تم حفظ المسودة على الخادم ويمكنكِ المتابعة في أي وقت.';
+
+  @override
+  String get brandOnboardingResumeBanner =>
+      'لديكِ مسودة براند محفوظة؛ يمكنكِ استكمال الخطوات المتبقية.';
+
+  @override
+  String get brandOnboardingLogoLabel => 'شعار البراند';
+
+  @override
+  String get brandOnboardingCoverLabel => 'صورة الغلاف';
+
+  @override
+  String get brandOnboardingPickImage => 'اختيار وضغط الصورة';
+
+  @override
+  String get brandOnboardingMediaHint =>
+      'يُضغط الملف تلقائياً (الحد الأقصى 2048px للنسخة الكاملة و480px للمصغرة) مع حذف بيانات الموقع الجغرافي (EXIF).';
+
+  @override
+  String get brandOnboardingImageReady =>
+      'تم تجهيز الصورة وضغطها بدون بيانات موقع.';
+
+  @override
+  String get brandOnboardingWhatsappLabel => 'رقم واتساب للأعمال';
+
+  @override
+  String get brandOnboardingBranchNameLabel => 'اسم الفرع الأول';
+
+  @override
+  String get brandOnboardingAreaLabel => 'المنطقة';
+
+  @override
+  String get brandOnboardingAddressLabel => 'العنوان التفصيلي';
+
+  @override
+  String get brandOnboardingAcceptsHome => 'قبول الزيارات المنزلية';
+
+  @override
+  String get brandOnboardingServiceNameLabel => 'اسم الخدمة الأولى';
+
+  @override
+  String get brandOnboardingCategoryLabel => 'التصنيف';
+
+  @override
+  String get brandOnboardingPriceLabel => 'السعر (ج.م)';
+
+  @override
+  String get brandOnboardingDurationLabel => 'المدة (بالدقائق)';
+
+  @override
+  String get brandOnboardingDepositModeLabel => 'سياسة العربون';
+
+  @override
+  String get brandOnboardingDepositNone => 'بدون عربون';
+
+  @override
+  String get brandOnboardingDepositFixed => 'مبلغ ثابت';
+
+  @override
+  String get brandOnboardingDepositPercent => 'نسبة مئوية';
+
+  @override
+  String get brandOnboardingDepositValueLabel => 'قيمة العربون';
+
+  @override
+  String get brandOnboardingRequiresApproval =>
+      'يتطلب تأكيداً يدوياً قبل تثبيت الحجز';
+
+  @override
+  String get brandOnboardingAutoResourceMua =>
+      'سيُنشأ مورد شخصي (PERSON) مرتبط بكِ تلقائياً.';
+
+  @override
+  String get brandOnboardingAutoResourceCenter =>
+      'سيُنشأ مورد كرسي (CHAIR) افتراضي للفرع، ويمكنكِ تعديله لاحقاً.';
+
+  @override
+  String get brandOnboardingPolicyCancelLabel => 'ساعات الإلغاء المجاني';
+
+  @override
+  String get brandOnboardingPolicyRescheduleLabel =>
+      'ساعات إعادة الجدولة المجانية';
+
+  @override
+  String get brandOnboardingPolicyInstructionsLabel =>
+      'تعليمات دفع العربون (اختياري)';
+
+  @override
+  String get brandOnboardingTrustNotice =>
+      'ملاحظة مهمة: نشر البراند يتيح استقبال حجوزات العميلات، لكنه لا يفتح دليل الموديلز أو الكاستينغ تلقائياً (يتطلب بوابة الثقة المهنية).';
+
+  @override
+  String get brandOnboardingPublishCta => 'نشر البراند الآن';
+
+  @override
+  String get brandOnboardingPublishedTitle => 'تم نشر علامتكِ التجارية بنجاح';
+
+  @override
+  String get brandOnboardingPublishedSubtitle =>
+      'أصبح براندكِ ظاهراً للعميلات الآن. يمكنكِ إضافة حجز خارجي أو مشاركة رابط صفحتكِ.';
+
+  @override
+  String get brandOnboardingAddManualBooking => 'إضافة حجز خارجي الآن';
+
+  @override
+  String get brandOnboardingShareLinkCta => 'مشاركة رابط البراند';
+
+  @override
+  String get brandOnboardingBackToHome => 'الانتقال إلى لوحة الأعمال';
+
+  @override
+  String get brandOnboardingFixStepError =>
+      'يرجى مراجعة الخطوة المحددة وإكمال الحقول المطلوبة قبل النشر.';
+
+  @override
+  String get brandOnboardingSlugInvalid =>
+      'استخدمي ٣–٤٠ حرفاً إنجليزياً صغيراً أو رقماً أو شرطة (-).';
+
+  @override
+  String get brandOnboardingNameInvalid =>
+      'أدخلي اسم براند بين حرفين و١٠٠ حرف.';
+
+  @override
+  String get brandOnboardingRequiredField => 'هذا الحقل مطلوب.';
+
+  @override
+  String get brandOnboardingInvalidPrice =>
+      'أدخلي سعراً صحيحاً أكبر من أو يساوي صفراً.';
+
+  @override
+  String get brandOnboardingInvalidDuration =>
+      'المدة يجب أن تكون بين ٥ و٦٠٠ دقيقة.';
 }

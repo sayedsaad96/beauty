@@ -138,4 +138,51 @@ void main() {
     expect(store.values, hasLength(1));
     verifyZeroInteractions(functions);
   });
+
+  test(
+    'routes brand, media, link, and founder commands to their Edge endpoints',
+    () async {
+      final cases = <(String, String)>[
+        ('brand.create', 'brand-command'),
+        ('branch.upsert', 'brand-command'),
+        ('policy.publishVersion', 'brand-command'),
+        ('media.requestUpload', 'media-command'),
+        ('portfolio.publish', 'media-command'),
+        ('share.createLink', 'link-command'),
+        ('founder.claimInvite', 'founder-command'),
+      ];
+      for (final (command, endpoint) in cases) {
+        when(
+          () => functions.invoke(
+            endpoint,
+            headers: _headers,
+            body: any(named: 'body'),
+          ),
+        ).thenAnswer(
+          (_) async => FunctionResponse(
+            status: 200,
+            data: {
+              'request_id': '00000000-0000-4000-8000-000000000001',
+              'entity_id': '00000000-0000-4000-8000-000000000002',
+              'state': 'OK',
+              'version': 1,
+              'next_action': null,
+              'audit_event_id': '00000000-0000-4000-8000-000000000003',
+            },
+          ),
+        );
+        final res = await container
+            .read(commandClientProvider)
+            .send(command, const {}, intentId: 'route-$command');
+        expect(res.isSuccess, isTrue, reason: 'Failed routing $command');
+        verify(
+          () => functions.invoke(
+            endpoint,
+            headers: _headers,
+            body: any(named: 'body'),
+          ),
+        ).called(1);
+      }
+    },
+  );
 }

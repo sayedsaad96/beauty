@@ -13,6 +13,7 @@ import 'package:beauty/features/account/presentation/legal_documents_hub_screen.
 import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
+import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
 import 'package:beauty/features/onboarding/presentation/welcome_screen.dart';
@@ -219,16 +220,17 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: AppRoutes.onboardingBrand,
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context)!;
-          return TabPlaceholderScreen(
-            title: l10n.onboardingBrandPlaceholderTitle,
-            backLabel: l10n.designBack,
-            onBack: () => context.canPop()
-                ? context.pop()
-                : context.go(AppRoutes.clientHome),
-          );
-        },
+        builder: (context, state) => BrandOnboardingScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onPublished: (draft) {
+            ref.invalidate(userCapabilitiesProvider);
+            context.go(
+              draft.isBeautyCenter ? AppRoutes.centerHome : AppRoutes.muaHome,
+            );
+          },
+        ),
       ),
       GoRoute(
         path: AppRoutes.onboardingModel,
