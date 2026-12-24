@@ -144,7 +144,7 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 130 | M9-15 | Staff management | GATED | 2026-12-24 | Extended M1-14 staff management UI to full P0 scope: two-role-only `setRole` (`OWNER_SUPERADMIN`/`TRUST_SAFETY`), `grantPermission`/`revokePermission` across the 6 allowed permissions, `suspend` with last-owner protection, MFA reset, invite, and informational Allowlist status (`OD-19`). Added `admin/e2e/admin-console.spec.ts` covering all P0 protected routes. Admin lint, typecheck, build, `service_role` scan (0 hits), 47 Vitest tests (16 files), and Playwright Chrome E2E (18 passed, 1 skipped without live credentials) all passed. Real invite delivery and staging release evidence remain pending. |
 | 131 | M10-01 | RLS/Storage/privilege adversarial suite | TODO | | |
 | 132 | M10-02 | Failure, retry, recovery drills | TODO | | |
-| 133 | M10-03 | Time & DST sweep | TODO | | |
+| 133 | M10-03 | Time & DST sweep | GATED | 2026-12-24 | Added dynamic `Africa/Cairo` DST sweep across current and next year in `supabase/tests/database/booking/dst.test.sql` and `test/core/time/dst_ui_test.dart` (tagged AT-17; no hard-coded transition dates). Recorded `timezone` package version `0.11.2` from `pubspec.lock`. `dart format`, `flutter analyze` (0 issues), and `flutter test test/core/time/dst_ui_test.dart` (2/2 passed) succeeded. PostgreSQL pgTAP replay (`dst.test.sql`) awaits a disposable database target. |
 | 134 | M10-04 | Performance & load | TODO | | |
 | 135 | M10-05 | Accessibility & RTL audit | TODO | | |
 | 136 | M10-06 | Low-bandwidth & low-end QA | TODO | | |
