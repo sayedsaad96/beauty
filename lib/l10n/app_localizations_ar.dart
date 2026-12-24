@@ -3610,4 +3610,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get modelAppsTermsChanged =>
       'تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً.';
+
+  @override
+  String get modelCollabsTitle => 'تعاوناتي';
+
+  @override
+  String get modelCollabsEmpty => 'لا توجد اتفاقات تعاون مسجّلة بعد.';
+
+  @override
+  String get modelCollabsBusySlotsTitle => 'جدولي المحجوز';
+
+  @override
+  String get modelCollabsIsolationBanner =>
+      'تظهر لكِ هنا بنودكِ وأجركِ ووقتكِ الخاص فقط.';
+
+  @override
+  String get modelCollabsVerifyCta => 'بدء توثيق الصورة';
+
+  @override
+  String get modelCollabsEligibilityPending =>
+      'أهليتكِ قيد المراجعة بانتظار اعتماد السياسة القانونية. لا يمكن تأكيد اتفاقات جديدة الآن.';
+
+  @override
+  String get modelCollabsAdditionalEvidence =>
+      'مطلوب مستندات إضافية — لا يوجد رفع ملفات في هذا الإصدار؛ يرجى التواصل مع الدعم.';
+
+  @override
+  String get modelCollabsPhotoVerifiedLabel => 'تم توثيق الصورة فقط';
 }

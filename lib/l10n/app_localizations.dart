@@ -6881,6 +6881,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً.'**
   String get modelAppsTermsChanged;
+
+  /// No description provided for @modelCollabsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعاوناتي'**
+  String get modelCollabsTitle;
+
+  /// No description provided for @modelCollabsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد اتفاقات تعاون مسجّلة بعد.'**
+  String get modelCollabsEmpty;
+
+  /// No description provided for @modelCollabsBusySlotsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدولي المحجوز'**
+  String get modelCollabsBusySlotsTitle;
+
+  /// No description provided for @modelCollabsIsolationBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر لكِ هنا بنودكِ وأجركِ ووقتكِ الخاص فقط.'**
+  String get modelCollabsIsolationBanner;
+
+  /// No description provided for @modelCollabsVerifyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء توثيق الصورة'**
+  String get modelCollabsVerifyCta;
+
+  /// No description provided for @modelCollabsEligibilityPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهليتكِ قيد المراجعة بانتظار اعتماد السياسة القانونية. لا يمكن تأكيد اتفاقات جديدة الآن.'**
+  String get modelCollabsEligibilityPending;
+
+  /// No description provided for @modelCollabsAdditionalEvidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب مستندات إضافية — لا يوجد رفع ملفات في هذا الإصدار؛ يرجى التواصل مع الدعم.'**
+  String get modelCollabsAdditionalEvidence;
+
+  /// No description provided for @modelCollabsPhotoVerifiedLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم توثيق الصورة فقط'**
+  String get modelCollabsPhotoVerifiedLabel;
 }
 
 class _AppLocalizationsDelegate

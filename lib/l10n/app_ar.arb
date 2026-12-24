@@ -1379,5 +1379,14 @@
   "modelAppsAcceptOfferCta": "قبول العرض",
   "modelAppsCounterCta": "عرض مضاد",
   "modelAppsPendingProposal": "بانتظار إرسال البنود من الموقّع المصرَّح له لدى البراند.",
-  "modelAppsTermsChanged": "تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً."
+  "modelAppsTermsChanged": "تم تعديل البنود — راجعي الفروقات قبل الموافقة مجدداً.",
+
+  "modelCollabsTitle": "تعاوناتي",
+  "modelCollabsEmpty": "لا توجد اتفاقات تعاون مسجّلة بعد.",
+  "modelCollabsBusySlotsTitle": "جدولي المحجوز",
+  "modelCollabsIsolationBanner": "تظهر لكِ هنا بنودكِ وأجركِ ووقتكِ الخاص فقط.",
+  "modelCollabsVerifyCta": "بدء توثيق الصورة",
+  "modelCollabsEligibilityPending": "أهليتكِ قيد المراجعة بانتظار اعتماد السياسة القانونية. لا يمكن تأكيد اتفاقات جديدة الآن.",
+  "modelCollabsAdditionalEvidence": "مطلوب مستندات إضافية — لا يوجد رفع ملفات في هذا الإصدار؛ يرجى التواصل مع الدعم.",
+  "modelCollabsPhotoVerifiedLabel": "تم توثيق الصورة فقط"
 }

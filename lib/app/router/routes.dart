@@ -47,6 +47,8 @@ import 'package:beauty/features/manual_booking/presentation/manual_booking_scree
 import 'package:beauty/features/model/applications/presentation/model_applications_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_casting_detail_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_opportunities_screen.dart';
+import 'package:beauty/features/model/collaborations/presentation/model_agreement_detail_screen.dart';
+import 'package:beauty/features/model/collaborations/presentation/model_collaborations_screen.dart';
 import 'package:beauty/features/model/onboarding/presentation/model_onboarding_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
@@ -1352,9 +1354,25 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.modelCollabs,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navModelCollabs,
+                builder: (context, state) => ModelCollaborationsScreen(
+                  onOpenAgreement: (agId) =>
+                      context.push('${AppRoutes.modelCollabs}/$agId'),
+                  onStartVerification: () =>
+                      context.push('/model/verification'),
                 ),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => ModelAgreementDetailScreen(
+                      agreementId: state.pathParameters['id'] ?? '',
+                      onBack: () => context.canPop()
+                          ? context.pop()
+                          : context.go(AppRoutes.modelCollabs),
+                      onStartVerification: () =>
+                          context.push('/model/verification'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
