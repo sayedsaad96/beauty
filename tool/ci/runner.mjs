@@ -110,6 +110,12 @@ function verify() {
     "--allow-read",
     "tool/codegen/contracts_check.ts",
   );
+  deno(
+    "run",
+    "--allow-read",
+    "tool/codegen/rls_matrix_from_md.ts",
+    "--check",
+  );
   run("npm", ["ci"], { cwd: resolve(root, "admin") });
   for (const script of ["lint", "typecheck", "test"]) {
     run("npm", ["run", script], { cwd: resolve(root, "admin") });
