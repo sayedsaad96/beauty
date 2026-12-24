@@ -1030,5 +1030,15 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "reviewSheetTitle": "تقييم الخدمة",
+  "reviewBodyLabel": "اكتبي رأيك (اختياري)",
+  "reviewSubmitCta": "إرسال التقييم",
+  "reviewMaxLengthError": "يجب ألا يتجاوز التقييم ١٠٠٠ حرف.",
+  "reviewSubmittedToast": "تم إرسال تقييمك بنجاح.",
+  "reviewReportTitle": "الإبلاغ عن تقييم",
+  "reviewReportNoteLabel": "تفاصيل إضافية (اختياري)",
+  "reviewReportSubmitCta": "إرسال البلاغ",
+  "reviewReportedToast": "تم إرسال البلاغ لفريق السلامة."
 }

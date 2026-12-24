@@ -2711,4 +2711,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String rebookRemovedServicesWarning(String services) {
     return 'خدمات لم تعد متاحة: $services';
   }
+
+  @override
+  String get reviewSheetTitle => 'تقييم الخدمة';
+
+  @override
+  String get reviewBodyLabel => 'اكتبي رأيك (اختياري)';
+
+  @override
+  String get reviewSubmitCta => 'إرسال التقييم';
+
+  @override
+  String get reviewMaxLengthError => 'يجب ألا يتجاوز التقييم ١٠٠٠ حرف.';
+
+  @override
+  String get reviewSubmittedToast => 'تم إرسال تقييمك بنجاح.';
+
+  @override
+  String get reviewReportTitle => 'الإبلاغ عن تقييم';
+
+  @override
+  String get reviewReportNoteLabel => 'تفاصيل إضافية (اختياري)';
+
+  @override
+  String get reviewReportSubmitCta => 'إرسال البلاغ';
+
+  @override
+  String get reviewReportedToast => 'تم إرسال البلاغ لفريق السلامة.';
 }

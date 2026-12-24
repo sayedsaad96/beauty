@@ -5189,6 +5189,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'خدمات لم تعد متاحة: {services}'**
   String rebookRemovedServicesWarning(String services);
+
+  /// No description provided for @reviewSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الخدمة'**
+  String get reviewSheetTitle;
+
+  /// No description provided for @reviewBodyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبي رأيك (اختياري)'**
+  String get reviewBodyLabel;
+
+  /// No description provided for @reviewSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال التقييم'**
+  String get reviewSubmitCta;
+
+  /// No description provided for @reviewMaxLengthError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب ألا يتجاوز التقييم ١٠٠٠ حرف.'**
+  String get reviewMaxLengthError;
+
+  /// No description provided for @reviewSubmittedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال تقييمك بنجاح.'**
+  String get reviewSubmittedToast;
+
+  /// No description provided for @reviewReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن تقييم'**
+  String get reviewReportTitle;
+
+  /// No description provided for @reviewReportNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل إضافية (اختياري)'**
+  String get reviewReportNoteLabel;
+
+  /// No description provided for @reviewReportSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال البلاغ'**
+  String get reviewReportSubmitCta;
+
+  /// No description provided for @reviewReportedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال البلاغ لفريق السلامة.'**
+  String get reviewReportedToast;
 }
 
 class _AppLocalizationsDelegate

@@ -29,6 +29,8 @@ import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
 import 'package:beauty/features/portfolio_view/presentation/look_detail_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
+import 'package:beauty/features/reviews/presentation/report_review_dialog.dart';
+import 'package:beauty/features/reviews/presentation/submit_service_review_sheet.dart';
 import 'package:beauty/features/saves/presentation/saves_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
@@ -401,6 +403,10 @@ GoRouter createAppRouter({
           onBookService: (brandId, branchId, serviceId) => context.push(
             '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
           ),
+          onReportReview: (reviewId) => showDialog<bool>(
+            context: context,
+            builder: (_) => ReportReviewDialog(reviewId: reviewId),
+          ),
         ),
       ),
       GoRoute(
@@ -415,6 +421,10 @@ GoRouter createAppRouter({
           onOpenLook: (lookId) => context.push('/looks/$lookId'),
           onBookService: (brandId, branchId, serviceId) => context.push(
             '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
+          ),
+          onReportReview: (reviewId) => showDialog<bool>(
+            context: context,
+            builder: (_) => ReportReviewDialog(reviewId: reviewId),
           ),
         ),
       ),
@@ -453,6 +463,11 @@ GoRouter createAppRouter({
               : context.go(AppRoutes.clientBookings),
           onRebook: (detail) => context.push(
             '/book/${detail.brandId}?branchId=${detail.branchId}&rebookSourceType=BOOKING&rebookSourceId=${detail.id}',
+          ),
+          onWriteReview: (detail) => showModalBottomSheet<bool>(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) => SubmitServiceReviewSheet(bookingId: detail.id),
           ),
         ),
       ),
