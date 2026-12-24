@@ -161,7 +161,7 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 147 | P1-05 | Paid digital subscriptions | TODO | | P1, GATED OD-13 |
 | 148 | P1-06 | Featured placement | TODO | | P1 |
 | 149 | P1-07 | Promoted casting | TODO | | P1 |
-| 150 | P1-08 | Loyalty offers | TODO | | P1 |
+| 150 | P1-08 | Loyalty offers | GATED | 2026-12-24 | Added flag-gated (`loyalty_offers`, default OFF) Flutter `LoyaltyOffer` (`lib/features/loyalty/domain/loyalty_offer.dart`, explicitly excludes `isReviewReward` and exhausted budgets) and `LoyaltyOffersScreen` wired to `/account/loyalty` in `routes.dart`. Verified `flutter analyze` (0 issues) and 2/2 tests (`test/features/loyalty/loyalty_offers_screen_test.dart`, tagged AT-56). Backend abuse/budget rules & staging proof remain gated before enabling flag. |
 | 151 | P1-09 | Follow & weekly digest | TODO | | P1 |
 | 152 | P1-11 | Referral program | TODO | | P1 |
 | 153 | P1-12 | Advanced analytics | TODO | | P1 |
