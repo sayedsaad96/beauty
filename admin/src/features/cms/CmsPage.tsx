@@ -22,6 +22,7 @@ import {
   type EditorialItemInput,
   type LicensedPortfolioItem,
 } from "./cmsApi";
+import { CmsSchedulingPanel } from "./CmsSchedulingPanel";
 
 const PLACEMENT_LABELS: Record<CmsPlacement, string> = {
   HOME_HERO: "الواجهة الرئيسية (Hero)",
@@ -29,7 +30,11 @@ const PLACEMENT_LABELS: Record<CmsPlacement, string> = {
   COLLECTION: "مجموعة مختارة",
 };
 
-export function CmsPage() {
+export function CmsPage({
+  cmsSchedulingEnabled = false,
+}: {
+  cmsSchedulingEnabled?: boolean;
+}) {
   const { adminMe } = useAdminAuth();
   const allowed = hasAdminPermission(adminMe, "CMS_PUBLISH");
 
@@ -397,6 +402,12 @@ export function CmsPage() {
           ]}
         />
       </PageState>
+
+      <CmsSchedulingPanel
+        enabled={cmsSchedulingEnabled}
+        currentAdminId={adminMe?.role ?? ""}
+        authorId=""
+      />
 
       <Dialog
         open={editorOpen}
