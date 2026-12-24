@@ -5597,6 +5597,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نسبة الإشغال'**
   String get insightsOccupancyPct;
+
+  /// No description provided for @activityLogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل نشاط البراند'**
+  String get activityLogTitle;
+
+  /// No description provided for @activityLogEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أنشطة مسجّلة حتى الآن.'**
+  String get activityLogEmpty;
+
+  /// No description provided for @businessMoreBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزات البراند'**
+  String get businessMoreBookings;
+
+  /// No description provided for @businessMoreCrm.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملاء (CRM)'**
+  String get businessMoreCrm;
+
+  /// No description provided for @businessMoreReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة التقييمات'**
+  String get businessMoreReviews;
+
+  /// No description provided for @businessMoreInsights.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليلات البراند'**
+  String get businessMoreInsights;
+
+  /// No description provided for @businessMoreActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل النشاط'**
+  String get businessMoreActivity;
 }
 
 class _AppLocalizationsDelegate

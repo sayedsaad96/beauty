@@ -2924,4 +2924,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get insightsOccupancyPct => 'نسبة الإشغال';
+
+  @override
+  String get activityLogTitle => 'سجل نشاط البراند';
+
+  @override
+  String get activityLogEmpty => 'لا توجد أنشطة مسجّلة حتى الآن.';
+
+  @override
+  String get businessMoreBookings => 'حجوزات البراند';
+
+  @override
+  String get businessMoreCrm => 'العملاء (CRM)';
+
+  @override
+  String get businessMoreReviews => 'إدارة التقييمات';
+
+  @override
+  String get businessMoreInsights => 'تحليلات البراند';
+
+  @override
+  String get businessMoreActivity => 'سجل النشاط';
 }

@@ -19,6 +19,7 @@ import 'package:beauty/features/booking_admin/presentation/business_booking_deta
 import 'package:beauty/features/booking_admin/presentation/business_bookings_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.dart';
+import 'package:beauty/features/brand_settings/presentation/activity_log_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
@@ -221,6 +222,16 @@ GoRouter createAppRouter({
           context.push('${AppRoutes.businessPortfolio}?brandId=$brandId'),
       onOpenPlan: () =>
           context.push('${AppRoutes.businessPlan}?brandId=$brandId'),
+      onOpenBookings: () =>
+          context.push('${AppRoutes.businessBookings}?brandId=$brandId'),
+      onOpenCrm: () =>
+          context.push('${AppRoutes.businessCrm}?brandId=$brandId'),
+      onOpenReviews: () =>
+          context.push('${AppRoutes.businessReviews}?brandId=$brandId'),
+      onOpenInsights: () =>
+          context.push('${AppRoutes.businessInsights}?brandId=$brandId'),
+      onOpenActivity: () =>
+          context.push('${AppRoutes.businessActivity}?brandId=$brandId'),
       onOpenAccount: () => context.push(AppRoutes.clientAccount),
     );
   }
@@ -369,6 +380,14 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessActivity,
+        builder: (context, state) => BrandActivityLogScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
       ),
       GoRoute(

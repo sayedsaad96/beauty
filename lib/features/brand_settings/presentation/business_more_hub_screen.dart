@@ -23,6 +23,11 @@ class BusinessMoreHubScreen extends ConsumerStatefulWidget {
     this.onOpenPortfolio,
     this.onOpenPlan,
     this.onOpenShareLink,
+    this.onOpenBookings,
+    this.onOpenCrm,
+    this.onOpenReviews,
+    this.onOpenInsights,
+    this.onOpenActivity,
     this.onOpenAccount,
     this.onOpenTrust,
     super.key,
@@ -37,6 +42,11 @@ class BusinessMoreHubScreen extends ConsumerStatefulWidget {
   final VoidCallback? onOpenPortfolio;
   final VoidCallback? onOpenPlan;
   final VoidCallback? onOpenShareLink;
+  final VoidCallback? onOpenBookings;
+  final VoidCallback? onOpenCrm;
+  final VoidCallback? onOpenReviews;
+  final VoidCallback? onOpenInsights;
+  final VoidCallback? onOpenActivity;
   final VoidCallback? onOpenAccount;
   final VoidCallback? onOpenTrust;
 
@@ -158,6 +168,36 @@ class _BusinessMoreHubScreenState extends ConsumerState<BusinessMoreHubScreen> {
                   label: l10n.businessMoreTeam,
                   onTap: widget.onOpenTeam!,
                 ),
+              if (widget.onOpenBookings != null)
+                _HubTile(
+                  icon: LucideIcons.calendarCheck,
+                  label: l10n.businessMoreBookings,
+                  onTap: widget.onOpenBookings!,
+                ),
+              if (widget.onOpenCrm != null)
+                _HubTile(
+                  icon: LucideIcons.contact,
+                  label: l10n.businessMoreCrm,
+                  onTap: widget.onOpenCrm!,
+                ),
+              if (widget.onOpenReviews != null)
+                _HubTile(
+                  icon: LucideIcons.star,
+                  label: l10n.businessMoreReviews,
+                  onTap: widget.onOpenReviews!,
+                ),
+              if (widget.onOpenInsights != null)
+                _HubTile(
+                  icon: LucideIcons.chartColumn,
+                  label: l10n.businessMoreInsights,
+                  onTap: widget.onOpenInsights!,
+                ),
+              if (model.canManageTeam && widget.onOpenActivity != null)
+                _HubTile(
+                  icon: LucideIcons.history,
+                  label: l10n.businessMoreActivity,
+                  onTap: widget.onOpenActivity!,
+                ),
               if (widget.onOpenShareLink != null)
                 _HubTile(
                   icon: LucideIcons.share2,
@@ -205,9 +245,8 @@ class _MiniBadge extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: positive ? colors.success : colors.onSurface,
-          ),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: positive ? colors.success : colors.onSurface),
         ),
       ),
     );
