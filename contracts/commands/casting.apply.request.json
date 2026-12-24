@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/casting.apply.request.json",
+  "allOf": [{ "$ref": "https://beauty.invalid/contracts/envelope.request.json" }],
+  "type": "object",
+  "properties": {
+    "command": { "const": "casting.apply" },
+    "aggregate_id": { "type": "null" },
+    "expected_version": { "type": "null" },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "casting_id": { "$ref": "#/$defs/uuid" },
+        "note": { "type": ["string", "null"], "maxLength": 2000 }
+      },
+      "required": ["casting_id"],
+      "additionalProperties": false
+    }
+  },
+  "$defs": { "uuid": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$" } }
+}

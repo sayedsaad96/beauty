@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/attribution.touch.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "attribution.touch"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "DISCOVERY"
+            },
+            "brand_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "required": [
+            "kind",
+            "brand_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "SHARE_LINK"
+            },
+            "token": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{48}$"
+            },
+            "brand_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "required": [
+            "kind",
+            "token"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

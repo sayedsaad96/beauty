@@ -1,0 +1,8 @@
+{
+  "command": "portfolio.hide",
+  "request_id": "20800000-0000-4000-8000-000000000023",
+  "idempotency_key": "20800000-0000-4000-8000-000000000033",
+  "aggregate_id": "20800000-0000-4000-8000-000000000004",
+  "expected_version": 3,
+  "payload": {}
+}

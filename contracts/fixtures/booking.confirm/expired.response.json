@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ILLEGAL_TRANSITION",
+    "message_key": "REQUEST_EXPIRED",
+    "retryable": false
+  }
+}

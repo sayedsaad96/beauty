@@ -1,5 +1,6 @@
 import 'package:beauty/app/app.dart' show appLocalizationDelegates;
 import 'package:beauty/core/env/env.dart';
+import 'package:beauty/core/env/env_provider.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
 import 'package:beauty/core/time/cairo_time.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
@@ -25,7 +26,7 @@ void main() {
   const newCode = String.fromEnvironment('TEST_NEW_OTP_CODE');
 
   testWidgets(
-    'AT-42 phone change requires OTP verification on the new number',
+    'AT-42 phone change verifies current and destination phone ownership',
     (tester) async {
       await initializeTimeFormatting();
       final env = Env.fromEnvironment(expectedFlavor: 'dev');
@@ -43,6 +44,7 @@ void main() {
       var changed = false;
       await tester.pumpWidget(
         ProviderScope(
+          overrides: [envProvider.overrideWithValue(env)],
           child: MaterialApp(
             theme: AppTheme.light(),
             locale: const Locale('ar'),
@@ -52,6 +54,13 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+
+      expect(find.text('إرسال رمز التحقق للرقم الجديد'), findsNothing);
+      await tester.tap(find.text('إرسال رمز التحقق للرقم الحالي'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), initialCode);
+      await tester.tap(find.text('تأكيد الرقم الحالي'));
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), newPhone);

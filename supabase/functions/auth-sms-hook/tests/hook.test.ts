@@ -82,6 +82,23 @@ Deno.test("signed GoTrue payload sends the exact leading-zero OTP and reserves o
   assert(reserved[0].deviceKey === null);
 });
 
+Deno.test("OTP outcome telemetry receives an opaque receipt after a signed send", async () => {
+  const { deps, reserved } = fixture();
+  const recorded: unknown[] = [];
+  const response = await createSmsHook({
+    ...deps,
+    async recordOutcome(eventKey, outcome) {
+      recorded.push({ eventKey, outcome });
+    },
+  })(request());
+  assert(response.status === 200);
+  assert(JSON.stringify(recorded) === JSON.stringify([
+    { eventKey: reserved[0].eventKey, outcome: "SENT" },
+  ]));
+  assert(!JSON.stringify(recorded).includes(phone));
+  assert(!JSON.stringify(recorded).includes(otp));
+});
+
 Deno.test("signed metadata supplies a stable opaque device key, including IP alone", async () => {
   const { deps, reserved } = fixture();
   const handler = createSmsHook(deps);

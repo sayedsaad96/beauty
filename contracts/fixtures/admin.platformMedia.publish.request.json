@@ -1,0 +1,11 @@
+{
+  "command": "admin.platformMedia.publish",
+  "request_id": "90700000-0000-4000-8000-000000000115",
+  "idempotency_key": "90700000-0000-4000-8000-000000000116",
+  "aggregate_id": "90700000-0000-4000-8000-000000000114",
+  "expected_version": null,
+  "payload": {
+    "rights_attested": true,
+    "rights_attestation": "Verified platform editorial rights."
+  }
+}

@@ -19,6 +19,8 @@ on conflict (slug) do nothing;
 insert into public.app_config (key, value, value_type, description, client_visible) values
   ('booking_request_ttl_hours', '24', 'number', 'Booking request lifetime in hours', false),
   ('hold_ttl_minutes', '60', 'number', 'Temporary hold lifetime in minutes', false),
+  ('no_show_grace_minutes', '30', 'number', 'Minutes after scheduled start before a no-show can be marked', false),
+  ('command_idempotency_retention_days', '30', 'number', 'Days to retain completed command idempotency outcomes', false),
   ('service_completion_dispute_window_hours', '72', 'number', 'Service completion dispute window in hours', false),
   ('collab_review_max_wait_days', '14', 'number', 'Maximum collaboration review wait in days', false),
   ('collab_review_blind_days', '7', 'number', 'Collaboration blind review window in days', false),

@@ -1,0 +1,10 @@
+{
+  "command": "booking.refundEvent",
+  "request_id": "37000000-0000-4000-8000-000000000001",
+  "idempotency_key": "37000000-0000-4000-8000-000000000004",
+  "aggregate_id": "37000000-0000-4000-8000-000000000002",
+  "expected_version": 2,
+  "payload": {
+    "event": "REFUND_PENDING"
+  }
+}

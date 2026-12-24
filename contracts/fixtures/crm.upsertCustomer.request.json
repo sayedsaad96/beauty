@@ -1,0 +1,12 @@
+{
+  "command": "crm.upsertCustomer",
+  "request_id": "50500000-0000-4000-8000-000000000006",
+  "idempotency_key": "50500000-0000-4000-8000-000000000007",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "brand_id": "50500000-0000-4000-8000-000000000001",
+    "display_name": "Synthetic customer",
+    "phone_e164": "+201234567890"
+  }
+}

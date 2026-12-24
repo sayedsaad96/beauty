@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/brand.create.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "brand.create"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "brand_type": {
+          "enum": [
+            "MAKEUP_ARTIST",
+            "BEAUTY_CENTER"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{3,40}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "brand_type",
+        "name",
+        "slug"
+      ]
+    }
+  }
+}

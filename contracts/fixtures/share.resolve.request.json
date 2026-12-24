@@ -1,0 +1,10 @@
+{
+  "command": "share.resolve",
+  "request_id": "21000000-0000-4000-8000-000000000012",
+  "idempotency_key": "21000000-0000-4000-8000-000000000022",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "token": "abababababababababababababababababababababababab"
+  }
+}

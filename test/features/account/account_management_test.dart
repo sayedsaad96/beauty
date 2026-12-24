@@ -60,6 +60,24 @@ class _FakeAccountRepo implements AccountRepository {
     return onUpdateName?.call(displayName, intentId) ?? const Result.success(4);
   }
 
+  int reauthSends = 0;
+  final reauthCodes = <String>[];
+  Result<bool, AuthOtpError> Function(String code)? onReauth;
+
+  @override
+  Future<Result<bool, AuthOtpError>> sendPhoneChangeReauth() async {
+    reauthSends++;
+    return const Result.success(true);
+  }
+
+  @override
+  Future<Result<bool, AuthOtpError>> verifyPhoneChangeReauth(
+    String code,
+  ) async {
+    reauthCodes.add(code);
+    return onReauth?.call(code) ?? const Result.success(true);
+  }
+
   @override
   Future<Result<bool, AuthOtpError>> initiatePhoneChange(
     String newPhoneE164,
@@ -224,6 +242,21 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('•••• 5678'), findsOneWidget);
 
+      expect(find.text('إرسال رمز التحقق للرقم الجديد'), findsNothing);
+      await tester.tap(find.text('إرسال رمز التحقق للرقم الحالي'));
+      await tester.pumpAndSettle();
+      expect(repo.reauthSends, 1);
+      repo.onReauth = (_) => const Result.failure(AuthOtpError.wrongCode);
+      await tester.enterText(find.byType(TextField), '000000');
+      await tester.tap(find.text('تأكيد الرقم الحالي'));
+      await tester.pump();
+      expect(repo.initiatedPhones, isEmpty);
+      expect(find.text('إرسال رمز التحقق للرقم الجديد'), findsNothing);
+      repo.onReauth = (_) => const Result.success(true);
+      await tester.enterText(find.byType(TextField), '123456');
+      await tester.tap(find.text('تأكيد الرقم الحالي'));
+      await tester.pumpAndSettle();
+      expect(repo.reauthCodes, ['000000', '123456']);
       // Rejects identical number
       await tester.enterText(find.byType(TextField), '01012345678');
       await tester.tap(find.text('إرسال رمز التحقق للرقم الجديد'));

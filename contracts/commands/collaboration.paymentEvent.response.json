@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/collaboration.paymentEvent.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "next_action": {
+      "description": "On success, JSON text with fulfillment_status and payment_wording set to إقرار يدوي. A receipt dispute also returns reference_id."
+    },
+    "state": {
+      "enum": [
+        "MARKED_SENT",
+        "RECEIVED_CONFIRMED",
+        "DISPUTED",
+        "REFUNDED"
+      ]
+    }
+  }
+}

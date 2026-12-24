@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.platformMedia.requestUpload"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mime",
+        "bytes"
+      ],
+      "properties": {
+        "mime": {
+          "const": "image/webp"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "$id": "https://beauty.invalid/contracts/commands/admin.platformMedia.requestUpload.request.json"
+}

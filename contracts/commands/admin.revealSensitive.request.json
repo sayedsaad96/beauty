@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.revealSensitive.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.revealSensitive"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "reason_code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "reason_text": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "kind": {
+          "enum": [
+            "ACCOUNT_PHONE",
+            "VERIFICATION_REFERENCE",
+            "CRM_PHONE"
+          ]
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "reason_code",
+        "reason_text",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ACCOUNT_PHONE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "resource_id": false
+            }
+          },
+          "else": {
+            "properties": {
+              "resource_id": true
+            },
+            "required": [
+              "resource_id"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.manageStaff.request.json",
+  "allOf": [
+    { "$ref": "https://beauty.invalid/contracts/envelope.request.json" },
+    {
+      "if": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": { "action": { "const": "invite" } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregate_id": { "type": "null" },
+          "expected_version": { "type": "null" }
+        }
+      },
+      "else": { "properties": { "aggregate_id": { "type": "string" } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": { "action": { "const": "resetMfa" } }
+          }
+        }
+      },
+      "then": { "properties": { "expected_version": { "type": "integer" } } }
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": { "const": "admin.manageStaff" },
+    "aggregate_id": { "type": ["string", "null"] },
+    "expected_version": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "type": "object",
+      "required": ["action", "reason_code"],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "setRole",
+            "grantPermission",
+            "revokePermission",
+            "suspend",
+            "invite",
+            "resetMfa"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        },
+        "staff_role": { "enum": ["OWNER_SUPERADMIN", "TRUST_SAFETY"] },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "permission": {
+          "enum": [
+            "MODERATION_DECIDE",
+            "CASTING_REVIEW",
+            "ACCOUNT_RESTRICT",
+            "AUDIT_READ",
+            "RECOVERY_REVIEW",
+            "SENSITIVE_REVEAL"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "action": { "const": "setRole" },
+            "staff_role": true,
+            "permission": false,
+            "email": false
+          },
+          "required": ["staff_role"]
+        },
+        {
+          "properties": {
+            "action": { "enum": ["grantPermission", "revokePermission"] },
+            "staff_role": false,
+            "permission": true,
+            "email": false
+          },
+          "required": ["permission"]
+        },
+        {
+          "properties": {
+            "action": { "enum": ["suspend", "resetMfa"] },
+            "staff_role": false,
+            "permission": false,
+            "email": false
+          }
+        },
+        {
+          "properties": {
+            "action": { "const": "invite" },
+            "staff_role": { "const": "TRUST_SAFETY" },
+            "permission": false,
+            "email": true
+          },
+          "required": ["email", "staff_role"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "command": "admin.upsertBenefitBundleDraft",
+  "request_id": "91000000-0000-4000-8000-000000000100",
+  "idempotency_key": "91000000-0000-4000-8000-000000000110",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "code": "PRO",
+    "limits": {
+      "portfolio_published_max": 18,
+      "branches_max": 3,
+      "managers_max": 2,
+      "castings_published_per_month": 4,
+      "insights_level": "EXTENDED_90D"
+    },
+    "reason_text": "Draft for the synthetic pilot."
+  }
+}

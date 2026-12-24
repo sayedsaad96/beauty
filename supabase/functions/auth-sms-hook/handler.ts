@@ -10,11 +10,14 @@ export interface OtpQuotaKeys {
   eventKey: string;
 }
 
+export type OtpOutcome = "SENT" | "FAILED" | "RATE_LIMITED";
+
 interface SmsHookOptions {
   signingSecret: string;
   quotaSecret: string;
   provider?: SmsProvider;
   reserve?: (keys: OtpQuotaKeys) => Promise<void>;
+  recordOutcome?: (eventKey: string, outcome: OtpOutcome) => Promise<void>;
   template?: string;
 }
 
@@ -49,6 +52,7 @@ export function createSmsHook({
   quotaSecret,
   provider,
   reserve,
+  recordOutcome,
   template = defaultTemplate,
 }: SmsHookOptions): (request: Request) => Promise<Response> {
   if (
@@ -130,20 +134,31 @@ export function createSmsHook({
     // Use the signed IP signal when GoTrue supplies it. A changing User-Agent
     // cannot reset the limit, and proxy headers do not become a device signal.
     const ip = object(event?.metadata)?.ip_address;
+    let eventKey: string | undefined;
+    async function record(outcome: OtpOutcome) {
+      if (!eventKey || !recordOutcome) return;
+      try {
+        await recordOutcome(eventKey, outcome);
+      } catch {
+        console.warn("SMS outcome telemetry unavailable");
+      }
+    }
     try {
       if (provider.allowsRecipient?.(recipient) === false) {
         return smsHookError(403, "SMS_TEST_RECIPIENT_NOT_ALLOWED");
       }
-      const [phoneKey, deviceKey, eventKey] = await Promise.all([
+      const [phoneKey, deviceKey, eventReference] = await Promise.all([
         opaqueKey("phone", recipient),
         typeof ip === "string" && isIP(ip)
           ? opaqueKey("device", ip.toLowerCase())
           : null,
         opaqueKey("event", eventId),
       ]);
+      eventKey = eventReference;
       await reserve({ phoneKey, deviceKey, eventKey });
     } catch (error) {
       if (error instanceof CommandError && error.code === "RATE_LIMITED") {
+        await record("RATE_LIMITED");
         return smsHookError(429, "OTP_RATE_LIMIT_EXCEEDED");
       }
       if (
@@ -152,14 +167,17 @@ export function createSmsHook({
       ) {
         return smsHookError(409, "SMS_EVENT_ALREADY_CLAIMED");
       }
+      await record("FAILED");
       return smsHookError(503, "SMS_QUOTA_UNAVAILABLE");
     }
 
     try {
       await provider.send(recipient, template.replace("{otp}", otp));
     } catch {
+      await record("FAILED");
       return smsHookError(503, "SMS_DELIVERY_UNAVAILABLE");
     }
+    await record("SENT");
     return Response.json({}, { headers: { "Cache-Control": "no-store" } });
   };
 }

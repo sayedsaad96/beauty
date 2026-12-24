@@ -35,6 +35,8 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
   AccountProfile? _profile;
   String? _pendingNewPhone;
   bool _submitting = false;
+  bool _reauthSent = false;
+  bool _reauthVerified = false;
   String? _fieldError;
   AuthOtpError? _otpError;
 
@@ -64,6 +66,59 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       if (!mounted) return;
       setState(() => _loadStatus = AsyncViewStatus.error);
     }
+  }
+
+  Future<void> _sendReauth() async {
+    if (_submitting) return;
+    setState(() {
+      _submitting = true;
+      _fieldError = null;
+      _otpError = null;
+    });
+    final result = await ref
+        .read(accountRepositoryProvider)
+        .sendPhoneChangeReauth();
+    if (!mounted) return;
+    setState(() {
+      _submitting = false;
+      if (result.isSuccess) {
+        _reauthSent = true;
+        _otpController.clear();
+      } else {
+        _otpError = result.error;
+      }
+    });
+  }
+
+  Future<void> _confirmReauth() async {
+    if (_submitting) return;
+    final code = _otpController.text.trim();
+    if (!RegExp(r'^[0-9]{6}$').hasMatch(code)) {
+      setState(
+        () =>
+            _fieldError = AppLocalizations.of(context)!
+                .authOtpErrorCodeIncomplete,
+      );
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _fieldError = null;
+      _otpError = null;
+    });
+    final result = await ref
+        .read(accountRepositoryProvider)
+        .verifyPhoneChangeReauth(code);
+    if (!mounted) return;
+    setState(() {
+      _submitting = false;
+      if (result.isSuccess) {
+        _reauthVerified = true;
+        _otpController.clear();
+      } else {
+        _otpError = result.error;
+      }
+    });
   }
 
   Future<void> _sendOtpToNewPhone() async {
@@ -103,6 +158,10 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       setState(() {
         _submitting = false;
         _otpError = result.error;
+        if (result.error == AuthOtpError.expired) {
+          _reauthSent = false;
+          _reauthVerified = false;
+        }
       });
       return;
     }
@@ -138,6 +197,12 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       setState(() {
         _submitting = false;
         _otpError = result.error;
+        if (result.error == AuthOtpError.expired) {
+          _pendingNewPhone = null;
+          _reauthSent = false;
+          _reauthVerified = false;
+          _otpController.clear();
+        }
       });
       return;
     }
@@ -146,6 +211,8 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       _submitting = false;
       _profile = _profile?.copyWith(phoneE164: newPhone);
       _pendingNewPhone = null;
+      _reauthSent = false;
+      _reauthVerified = false;
       _phoneController.clear();
       _otpController.clear();
     });
@@ -182,9 +249,11 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
               children: [
                 if (_otpError == AuthOtpError.networkError) ...[
                   OfflineBanner(
-                    onReconnect: _pendingNewPhone == null
-                        ? _sendOtpToNewPhone
-                        : _confirmNewPhone,
+                    onReconnect: !_reauthVerified
+                        ? (_reauthSent ? _confirmReauth : _sendReauth)
+                        : (_pendingNewPhone == null
+                              ? _sendOtpToNewPhone
+                              : _confirmNewPhone),
                   ),
                   const SizedBox(height: BeautySpacing.space16),
                 ] else if (_otpError != null) ...[
@@ -209,7 +278,54 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
                   const SizedBox(height: BeautySpacing.space16),
                 ],
                 AppCard(
-                  child: _pendingNewPhone == null
+                  child: !_reauthVerified
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (profile.phoneE164 != null) ...[
+                              Text(l10n.accountPhoneChangeCurrentLabel),
+                              const SizedBox(height: BeautySpacing.space4),
+                              PhoneText(profile.phoneE164!, masked: true),
+                              const SizedBox(height: BeautySpacing.space16),
+                            ],
+                            Text(
+                              _reauthSent
+                                  ? l10n.accountPhoneReauthHeading
+                                  : l10n.accountPhoneReauthIntro,
+                            ),
+                            const SizedBox(height: BeautySpacing.space20),
+                            if (_reauthSent) ...[
+                              OtpField(
+                                label: l10n.authOtpFieldLabel,
+                                controller: _otpController,
+                                length: 6,
+                                errorText: _fieldError,
+                                enabled: !_submitting,
+                              ),
+                              const SizedBox(height: BeautySpacing.space20),
+                            ],
+                            AppButton(
+                              label: _reauthSent
+                                  ? l10n.accountPhoneReauthConfirm
+                                  : l10n.accountPhoneReauthSend,
+                              loading: _submitting,
+                              onPressed: _submitting
+                                  ? null
+                                  : (_reauthSent
+                                        ? _confirmReauth
+                                        : _sendReauth),
+                            ),
+                            if (_reauthSent) ...[
+                              const SizedBox(height: BeautySpacing.space8),
+                              AppButton(
+                                label: l10n.authOtpResend,
+                                variant: AppButtonVariant.ghost,
+                                onPressed: _submitting ? null : _sendReauth,
+                              ),
+                            ],
+                          ],
+                        )
+                      : _pendingNewPhone == null
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

@@ -1,0 +1,13 @@
+{
+  "command": "admin.issueFounderInvite",
+  "request_id": "90800000-0000-4000-8000-000000000110",
+  "idempotency_key": "90800000-0000-4000-8000-000000000111",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "seat_limit": 1,
+    "expires_at": "2100-01-01T00:00:00Z",
+    "invitation_batch_id": "90800000-0000-4000-8000-000000000105",
+    "target_role": "MAKEUP_ARTIST"
+  }
+}

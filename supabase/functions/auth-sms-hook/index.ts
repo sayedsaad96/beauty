@@ -1,7 +1,7 @@
 import { createLogOnlyProvider } from "../_shared/adapters/sms/log_only.ts";
 import { connectCommandDatabase } from "../_shared/db.ts";
 import { createSmsHook, smsHookError } from "./handler.ts";
-import { createOtpReservation } from "./quota.ts";
+import { createOtpOutcomeRecorder, createOtpReservation } from "./quota.ts";
 
 function configuredHandler() {
   const signingSecret = Deno.env.get("SEND_SMS_HOOK_SECRET");
@@ -30,17 +30,19 @@ function configuredHandler() {
       : undefined;
 
   try {
+    const sql = provider && databaseUrl
+      ? connectCommandDatabase(
+        databaseUrl,
+        Deno.env.get("EDGE_COMMAND_DB_CA_BASE64"),
+      )
+      : undefined;
     return createSmsHook({
       signingSecret,
       quotaSecret: quotaSecret.toLowerCase(),
       template: Deno.env.get("SMS_OTP_MESSAGE_AR"),
       provider,
-      reserve: provider && databaseUrl
-        ? createOtpReservation(connectCommandDatabase(
-          databaseUrl,
-          Deno.env.get("EDGE_COMMAND_DB_CA_BASE64"),
-        ))
-        : undefined,
+      reserve: sql ? createOtpReservation(sql) : undefined,
+      recordOutcome: sql ? createOtpOutcomeRecorder(sql, true) : undefined,
     });
   } catch {
     return () => smsHookError(503, "PROVIDER_NOT_CONFIGURED");

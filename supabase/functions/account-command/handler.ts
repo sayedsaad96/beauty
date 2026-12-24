@@ -1,10 +1,19 @@
 import updateProfile from "../../../contracts/commands/account.updateProfile.request.json" with {
   type: "json",
 };
+import modelRegister from "../../../contracts/commands/model.register.request.json" with {
+  type: "json",
+};
+import modelUpdateProfile from "../../../contracts/commands/model.updateProfile.request.json" with {
+  type: "json",
+};
 import acceptConsents from "../../../contracts/commands/account.acceptConsents.request.json" with {
   type: "json",
 };
 import requestDeletion from "../../../contracts/commands/account.requestDeletion.request.json" with {
+  type: "json",
+};
+import requestDataExport from "../../../contracts/commands/account.requestDataExport.request.json" with {
   type: "json",
 };
 import registerDevice from "../../../contracts/commands/account.registerPushDevice.request.json" with {
@@ -23,6 +32,14 @@ import { compileRequest } from "../_shared/validate.ts";
 import type { createPushTokenProtector } from "./push_token.ts";
 
 const routes = new Map<string, CommandRoute>([
+  ["model.register", {
+    principals: ["authenticated"],
+    validate: compileRequest(modelRegister),
+  }],
+  ["model.updateProfile", {
+    principals: ["authenticated"],
+    validate: compileRequest(modelUpdateProfile),
+  }],
   ["account.updateProfile", {
     principals: ["authenticated"],
     validate: compileRequest(updateProfile),
@@ -34,6 +51,10 @@ const routes = new Map<string, CommandRoute>([
   ["account.requestDeletion", {
     principals: ["authenticated"],
     validate: compileRequest(requestDeletion),
+  }],
+  ["account.requestDataExport", {
+    principals: ["authenticated"],
+    validate: compileRequest(requestDataExport),
   }],
   ["account.registerPushDevice", {
     principals: ["authenticated"],

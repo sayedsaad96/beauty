@@ -1,0 +1,14 @@
+{
+  "command": "model.portfolioUpsert",
+  "request_id": "20800000-0000-4000-8000-000000000020",
+  "idempotency_key": "20800000-0000-4000-8000-000000000030",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "media_asset_id": "20800000-0000-4000-8000-000000000002",
+    "caption": null,
+    "work_type": "BRIDAL",
+    "sort": 0,
+    "is_hidden": false
+  }
+}

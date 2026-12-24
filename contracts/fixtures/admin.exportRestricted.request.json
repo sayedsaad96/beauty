@@ -1,0 +1,11 @@
+{
+  "command": "admin.exportRestricted",
+  "request_id": "91300000-0000-4000-8000-000000000011",
+  "idempotency_key": "91300000-0000-4000-8000-000000000021",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "kind": "AUDIT",
+    "reason_text": "Verify the synthetic audit extract."
+  }
+}

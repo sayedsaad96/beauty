@@ -1,0 +1,12 @@
+{
+  "command": "portfolio.publish",
+  "request_id": "20800000-0000-4000-8000-000000000022",
+  "idempotency_key": "20800000-0000-4000-8000-000000000032",
+  "aggregate_id": "20800000-0000-4000-8000-000000000004",
+  "expected_version": 2,
+  "payload": {
+    "legal_document_id": "20800000-0000-4000-8000-000000000005",
+    "all_subjects_consented": true,
+    "photographer_rights_declared": true
+  }
+}

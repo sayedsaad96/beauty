@@ -1,0 +1,13 @@
+{
+  "command": "admin.manageCategories",
+  "request_id": "90700000-0000-4000-8000-000000000110",
+  "idempotency_key": "90700000-0000-4000-8000-000000000111",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "slug": "test-cms",
+    "icon_key": "cms",
+    "name_ar": "فئة اختبار",
+    "reason_text": "New catalog category."
+  }
+}

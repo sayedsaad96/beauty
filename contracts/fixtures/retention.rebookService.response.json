@@ -1,0 +1,8 @@
+{
+  "request_id": "40900000-0000-4000-8000-000000000001",
+  "entity_id": "40900000-0000-4000-8000-000000000003",
+  "state": "DRAFT",
+  "version": 1,
+  "next_action": "{\"source_type\":\"BOOKING\",\"source_id\":\"40900000-0000-4000-8000-000000000003\",\"brand_id\":\"40900000-0000-4000-8000-000000000004\",\"branch_id\":\"40900000-0000-4000-8000-000000000005\",\"location_mode\":\"IN_BRANCH\",\"client_area_id\":null,\"date\":\"2026-12-29\",\"timezone\":\"Africa/Cairo\",\"catalog\":[],\"items\":[],\"removed_items\":[],\"quote\":null,\"slots\":[],\"preview_error\":null}",
+  "audit_event_id": "40900000-0000-4000-8000-000000000006"
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.upsertBenefitBundleDraft.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.upsertBenefitBundleDraft"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "FREE",
+            "PRO"
+          ]
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "portfolio_published_max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999999
+            },
+            "branches_max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999999
+            },
+            "managers_max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999999
+            },
+            "castings_published_per_month": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999999
+            },
+            "insights_level": {
+              "enum": [
+                "BASIC",
+                "EXTENDED_90D"
+              ]
+            }
+          },
+          "required": [
+            "portfolio_published_max",
+            "branches_max",
+            "managers_max",
+            "castings_published_per_month",
+            "insights_level"
+          ],
+          "additionalProperties": false
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "code",
+        "limits",
+        "reason_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "aggregate_id": {
+          "type": "null"
+        },
+        "expected_version": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "aggregate_id": {
+          "type": "string"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    }
+  ]
+}

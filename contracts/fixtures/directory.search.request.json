@@ -1,0 +1,12 @@
+{
+  "command": "directory.search",
+  "request_id": "20800000-0000-4000-8000-000000000020",
+  "idempotency_key": "20800000-0000-4000-8000-000000000030",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "brand_id": "20800000-0000-4000-8000-000000000001",
+    "limit": 20,
+    "offset": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": "admin.reviewRecovery",
+  "request_id": "80900000-0000-4000-8000-000000000002",
+  "idempotency_key": "80900000-0000-4000-8000-000000000003",
+  "aggregate_id": "80900000-0000-4000-8000-000000000001",
+  "expected_version": 1,
+  "payload": {
+    "step": "FIRST",
+    "decision": "APPROVE",
+    "reason_code": "EVIDENCE_VERIFIED"
+  }
+}

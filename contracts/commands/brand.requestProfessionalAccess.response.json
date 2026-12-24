@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/brand.requestProfessionalAccess.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "state": {
+      "enum": [
+        "ACTIVE",
+        "PENDING_REVIEW"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

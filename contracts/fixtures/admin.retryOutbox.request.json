@@ -1,0 +1,10 @@
+{
+  "command": "admin.retryOutbox",
+  "request_id": "91200000-0000-4000-8000-000000000010",
+  "idempotency_key": "91200000-0000-4000-8000-000000000011",
+  "aggregate_id": "91200000-0000-4000-8000-000000000012",
+  "expected_version": null,
+  "payload": {
+    "reason_text": "Retry the synthetic failed dispatch."
+  }
+}

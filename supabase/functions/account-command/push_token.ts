@@ -51,3 +51,26 @@ export function createPushTokenProtector(keyHex?: string) {
     return { token_fingerprint: hex(digest), token_ciphertext: hex(packed) };
   };
 }
+
+export function createPushTokenReader(keyHex: string) {
+  if (!/^[a-fA-F0-9]{64}$/.test(keyHex)) throw new Error("Invalid push token key");
+  const fromHex = (value: string) =>
+    Uint8Array.from(value.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16));
+  let key: Promise<CryptoKey> | undefined;
+  return async (tokenCiphertext: string, fingerprint: string) => {
+    if (
+      !/^01(?:[a-f0-9]{2}){29,}$/i.test(tokenCiphertext) ||
+      !/^[a-f0-9]{64}$/i.test(fingerprint)
+    ) throw new Error("Invalid stored push token");
+    const packed = fromHex(tokenCiphertext);
+    key ??= crypto.subtle.importKey("raw", fromHex(keyHex), "AES-GCM", false, [
+      "decrypt",
+    ]);
+    const token = await crypto.subtle.decrypt({
+      name: "AES-GCM",
+      iv: packed.subarray(1, 13),
+      additionalData: fromHex(fingerprint),
+    }, await key, packed.subarray(13));
+    return new TextDecoder().decode(token);
+  };
+}

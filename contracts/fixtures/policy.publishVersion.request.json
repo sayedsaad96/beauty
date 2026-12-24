@@ -1,0 +1,12 @@
+{
+  "command": "policy.publishVersion",
+  "request_id": "20600000-0000-4000-8000-000000000026",
+  "idempotency_key": "20600000-0000-4000-8000-000000000046",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "cancellation_rules": {},
+    "reschedule_rules": {},
+    "refund_rules": {}
+  }
+}

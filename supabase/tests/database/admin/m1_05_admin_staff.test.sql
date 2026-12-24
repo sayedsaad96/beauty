@@ -42,12 +42,12 @@ select is(enum_range(null::public.admin_staff_role)::text,
 set local request.jwt.claim.sub = '10500000-0000-4000-8000-000000000001';
 set local request.jwt.claims = '{"sub":"10500000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}';
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select authz.auth_admin_can('AUDIT_READ')$$)), 'false', 'AT-57 owner at aal1 is denied');
-select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.audit_events where action_code = 'm105-test'$$)), '0', 'owner at aal1 cannot read audit');
+select is((select result_value from pg_temp.admin_probe('authenticated', $$select jsonb_array_length(public.admin_audit_search(p_action=>'m105-test'))$$)), '0', 'owner at aal1 cannot read audit');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.v_admin_me$$)), '0', 'owner at aal1 cannot read the staff projection');
 set local request.jwt.claims = '{"sub":"10500000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal2"}';
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select authz.auth_admin_can('STAFF_MANAGE')$$)), 'true', 'owner at aal2 has implicit permissions');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select authz.auth_admin_can('UNKNOWN_PERMISSION')$$)), 'false', 'implicit authority covers only known permissions');
-select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.audit_events where action_code = 'm105-test'$$)), '1', 'owner at aal2 can read audit');
+select is((select result_value from pg_temp.admin_probe('authenticated', $$select jsonb_array_length(public.admin_audit_search(p_action=>'m105-test'))$$)), '1', 'owner at aal2 can read audit');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select role from public.v_admin_me$$)), 'OWNER_SUPERADMIN', 'admin view identifies the current owner');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select aal from public.v_admin_me$$)), 'aal2', 'admin view reports verified assurance');
 
@@ -62,10 +62,10 @@ select is((select result_value from pg_temp.admin_probe('authenticated', $$selec
 select set_config('beauty.command_context', jsonb_build_object('principal_kind', 'authenticated', 'actor_id', '10500000-0000-4000-8000-000000000002', 'aal', 'aal2', 'scope', 'admin.test', 'transaction_id', pg_current_xact_id()::text)::text, true);
 select throws_ok($$select command._require_admin('admin.test', 'GRANTS_MANAGE')$$, 'P0001', null, 'command helper denies owner-only grant for trust safety');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select 'AUDIT_READ' = any(permissions) from public.v_admin_me$$)), 'true', 'admin view includes effective grants');
-select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.audit_events where action_code = 'm105-test'$$)), '1', 'audit grant permits audit read');
+select is((select result_value from pg_temp.admin_probe('authenticated', $$select jsonb_array_length(public.admin_audit_search(p_action=>'m105-test'))$$)), '1', 'audit grant permits audit read');
 update public.admin_permission_grants set revoked_at = now() where user_id = '10500000-0000-4000-8000-000000000002' and permission = 'AUDIT_READ';
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select authz.auth_admin_can('AUDIT_READ')$$)), 'false', 'grant revocation takes effect without a new JWT');
-select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.audit_events where action_code = 'm105-test'$$)), '0', 'revoked grant removes audit access');
+select is((select result_value from pg_temp.admin_probe('authenticated', $$select jsonb_array_length(public.admin_audit_search(p_action=>'m105-test'))$$)), '0', 'revoked grant removes audit access');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select 'AUDIT_READ' = any(permissions) from public.v_admin_me$$)), 'false', 'admin view removes revoked permission');
 select set_config('beauty.command_context', jsonb_build_object('principal_kind', 'authenticated', 'actor_id', '10500000-0000-4000-8000-000000000002', 'aal', 'aal2', 'scope', 'admin.test', 'transaction_id', pg_current_xact_id()::text)::text, true);
 select throws_ok($$select command._require_admin('admin.test', 'AUDIT_READ')$$, 'P0001', null, 'command helper rechecks revoked grants');
@@ -78,7 +78,7 @@ set local request.jwt.claim.sub = '10500000-0000-4000-8000-000000000003';
 set local request.jwt.claims = '{"sub":"10500000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2","user_metadata":{"role":"OWNER_SUPERADMIN","is_admin":true},"app_metadata":{"role":"OWNER_SUPERADMIN","permissions":["AUDIT_READ"]}}';
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select authz.auth_admin_can('AUDIT_READ')$$)), 'false', 'metadata and JWT claims cannot promote a non-staff user');
 select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.v_admin_me$$)), '0', 'non-staff receives no admin view row');
-select is((select result_value from pg_temp.admin_probe('authenticated', $$select count(*) from public.audit_events where action_code = 'm105-test'$$)), '0', 'metadata spoof cannot read audit');
+select is((select result_value from pg_temp.admin_probe('authenticated', $$select jsonb_array_length(public.admin_audit_search(p_action=>'m105-test'))$$)), '0', 'metadata spoof cannot read audit');
 select is((select result_state from pg_temp.admin_probe('authenticated', $$insert into public.admin_staff_memberships (user_id, staff_role, status) values ('10500000-0000-4000-8000-000000000003', 'OWNER_SUPERADMIN', 'ACTIVE') returning user_id$$)), '42501', 'client cannot self-promote with raw membership write');
 select is((select result_state from pg_temp.admin_probe('authenticated', $$insert into public.admin_permission_grants (user_id, permission) values ('10500000-0000-4000-8000-000000000002', 'AUDIT_READ') returning id$$)), '42501', 'client cannot insert permissions for an existing staff member');
 select is((select result_state from pg_temp.admin_probe('authenticated', $$select count(*) from public.admin_staff_memberships$$)), '42501', 'authenticated role cannot read the raw staff table');

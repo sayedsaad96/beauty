@@ -1,0 +1,10 @@
+{
+  "command": "booking.reportDispute",
+  "request_id": "3a000000-0000-4000-8000-000000000001",
+  "idempotency_key": "3a000000-0000-4000-8000-000000000003",
+  "aggregate_id": "3a000000-0000-4000-8000-000000000002",
+  "expected_version": 2,
+  "payload": {
+    "reason_code": "NO_SHOW_CONTESTED"
+  }
+}

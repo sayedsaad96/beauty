@@ -1,0 +1,31 @@
+.operations-page .operations-filters,
+.operations-page .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+
+.operations-page .operations-filters > button {
+  align-self: end;
+  justify-self: start;
+}
+
+.operations-page .metrics-grid > div {
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 0.5rem;
+}
+
+.operations-page .metrics-grid dd {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0;
+  font-weight: 700;
+}
+
+.operations-page details code {
+  overflow-wrap: anywhere;
+}

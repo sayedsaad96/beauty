@@ -1,0 +1,48 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path=extensions,public,pg_catalog;
+select no_plan();
+\ir ../../../seed/plans.sql
+create function pg_temp.ctx(actor uuid, scope text) returns text language sql as $$ select set_config('beauty.command_context',jsonb_build_object('principal_kind','authenticated','actor_id',actor,'aal','aal1','scope',scope,'transaction_id',pg_current_xact_id()::text)::text,true) $$;
+create function pg_temp.req(n text,k uuid,id uuid,p jsonb) returns jsonb language sql as $$ select jsonb_build_object('command',n,'request_id','20700000-0000-4000-8000-000000000090','idempotency_key',k,'aggregate_id',id,'expected_version',null,'payload',p) $$;
+insert into auth.users(id) values ('20700000-0000-4000-8000-000000000001'),('20700000-0000-4000-8000-000000000002'),('20700000-0000-4000-8000-000000000003');
+insert into public.brands(id,brand_type,name,slug) values ('20700000-0000-4000-8000-000000000010','BEAUTY_CENTER','Team','team-test'),('20700000-0000-4000-8000-000000000011','BEAUTY_CENTER','Other','team-other');
+insert into public.brand_memberships(brand_id,user_id,member_role,status) values ('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000001','OWNER','ACTIVE');
+insert into public.branches(id,brand_id,name) values ('20700000-0000-4000-8000-000000000020','20700000-0000-4000-8000-000000000010','A'),('20700000-0000-4000-8000-000000000021','20700000-0000-4000-8000-000000000010','B'),('20700000-0000-4000-8000-000000000022','20700000-0000-4000-8000-000000000011','Other');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.inviteMember');
+create temp table invited as select command.brand_invite_member(pg_temp.req('brand.inviteMember','20700000-0000-4000-8000-000000000030','20700000-0000-4000-8000-000000000010','{}')) r;
+select is(command.brand_invite_member(pg_temp.req('brand.inviteMember','20700000-0000-4000-8000-000000000030','20700000-0000-4000-8000-000000000010','{}')),(select r from invited),'invite replay reconstructs token');
+select ok(not exists(select 1 from private.command_idempotency where response::text like '%'||(select r->>'next_action' from invited)||'%'),'idempotency contains no raw token');
+select throws_ok($$select command.brand_invite_member(pg_temp.req('brand.inviteMember','20700000-0000-4000-8000-000000000031','20700000-0000-4000-8000-000000000010','{}'))$$,'P0001','QUOTA_EXCEEDED','pending invite counts toward quota');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000002','brand.acceptInvite');
+select is(command.brand_accept_invite(pg_temp.req('brand.acceptInvite','20700000-0000-4000-8000-000000000032',null,jsonb_build_object('token',(select r->>'next_action' from invited))))->>'state','ACTIVE','invite binds signed in user');
+select throws_ok($$select command.brand_accept_invite(pg_temp.req('brand.acceptInvite','20700000-0000-4000-8000-000000000033',null,jsonb_build_object('token',(select r->>'next_action' from invited))))$$,'P0001','INVITE_UNAVAILABLE','used token rejected');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000002','brand.setMemberAccess');
+select throws_ok($$select command.brand_set_member_access(pg_temp.req('brand.setMemberAccess','20700000-0000-4000-8000-000000000034','20700000-0000-4000-8000-000000000010',jsonb_build_object('membership_id',(select r->>'entity_id' from invited),'branch_id','20700000-0000-4000-8000-000000000020','permissions',jsonb_build_array('BOOKINGS_VIEW'))))$$,'P0001','BRAND_OWNER_REQUIRED','manager cannot grant permissions');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.setMemberAccess');
+select throws_ok($$select command.brand_set_member_access(pg_temp.req('brand.setMemberAccess','20700000-0000-4000-8000-000000000035','20700000-0000-4000-8000-000000000010',jsonb_build_object('membership_id',(select r->>'entity_id' from invited),'branch_id','20700000-0000-4000-8000-000000000022','permissions',jsonb_build_array('BOOKINGS_VIEW'))))$$,'P0001','INVALID_BRANCH','foreign branch rejected');
+select lives_ok($$select command.brand_set_member_access(pg_temp.req('brand.setMemberAccess','20700000-0000-4000-8000-000000000036','20700000-0000-4000-8000-000000000010',jsonb_build_object('membership_id',(select r->>'entity_id' from invited),'branch_id','20700000-0000-4000-8000-000000000020','permissions',jsonb_build_array('BOOKINGS_VIEW'))))$$,'owner grants branch A access');
+select set_config('request.jwt.claim.sub','20700000-0000-4000-8000-000000000002',true);
+select ok(authz.auth_brand_can('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000020','BOOKINGS_VIEW'),'manager allowed branch A');
+select ok(not authz.auth_brand_can('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000021','BOOKINGS_VIEW'),'manager denied branch B');
+update public.branches set status='INACTIVE' where id='20700000-0000-4000-8000-000000000020';
+select ok(not authz.auth_brand_can('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000020','BOOKINGS_VIEW'),'inactive branch grant stops immediately');
+update public.branches set status='ACTIVE' where id='20700000-0000-4000-8000-000000000020';
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.revokeMember');
+select lives_ok($$select command.brand_revoke_member(pg_temp.req('brand.revokeMember','20700000-0000-4000-8000-000000000037','20700000-0000-4000-8000-000000000010',jsonb_build_object('membership_id',(select r->>'entity_id' from invited))))$$,'owner revokes manager');
+select ok(not authz.auth_brand_can('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000020','BOOKINGS_VIEW'),'revocation takes effect immediately');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.inviteMember');
+create temp table reinvited as select command.brand_invite_member(pg_temp.req('brand.inviteMember','20700000-0000-4000-8000-000000000040','20700000-0000-4000-8000-000000000010','{}')) r;
+select pg_temp.ctx('20700000-0000-4000-8000-000000000002','brand.acceptInvite');
+select is(command.brand_accept_invite(pg_temp.req('brand.acceptInvite','20700000-0000-4000-8000-000000000041',null,jsonb_build_object('token',(select r->>'next_action' from reinvited))))->>'state','ACTIVE','revoked manager can accept a fresh invite');
+select ok(not authz.auth_brand_can('20700000-0000-4000-8000-000000000010','20700000-0000-4000-8000-000000000020','BOOKINGS_VIEW'),'reinvitation restores no old permission');
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.revokeMember');
+select command.brand_revoke_member(pg_temp.req('brand.revokeMember','20700000-0000-4000-8000-000000000042','20700000-0000-4000-8000-000000000010',jsonb_build_object('membership_id',(select r->>'entity_id' from reinvited))));
+select pg_temp.ctx('20700000-0000-4000-8000-000000000001','brand.inviteMember');
+create temp table expired as select command.brand_invite_member(pg_temp.req('brand.inviteMember','20700000-0000-4000-8000-000000000038','20700000-0000-4000-8000-000000000010','{}')) r;
+update public.brand_memberships set invite_expires_at=now()-interval '1 second' where id=(select (r->>'entity_id')::uuid from expired);
+select pg_temp.ctx('20700000-0000-4000-8000-000000000003','brand.acceptInvite');
+select throws_ok($$select command.brand_accept_invite(pg_temp.req('brand.acceptInvite','20700000-0000-4000-8000-000000000039',null,jsonb_build_object('token',(select r->>'next_action' from expired))))$$,'P0001','INVITE_UNAVAILABLE','expired token rejected');
+select * from finish(); rollback;
+
+

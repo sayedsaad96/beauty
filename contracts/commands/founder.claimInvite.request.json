@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/founder.claimInvite.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "founder.claimInvite"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^\\s*[0-9A-Fa-f]{32}\\s*$",
+          "maxLength": 48
+        },
+        "target_role": {
+          "enum": [
+            "MAKEUP_ARTIST",
+            "BEAUTY_CENTER",
+            "MODEL"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "target_role"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

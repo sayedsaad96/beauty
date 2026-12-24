@@ -1,0 +1,22 @@
+{
+  "command": "booking.request",
+  "request_id": "30500000-0000-4000-8000-000000000001",
+  "idempotency_key": "30500000-0000-4000-8000-000000000002",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "branch_id": "30500000-0000-4000-8000-000000000003",
+    "items": [
+      {
+        "branch_service_id": "30500000-0000-4000-8000-000000000004",
+        "quantity": 1,
+        "execution_mode": "SEQUENTIAL",
+        "schedule_group": 0
+      }
+    ],
+    "location_mode": "IN_BRANCH",
+    "start_at_utc": "2100-01-02T08:00:00Z",
+    "plan_kind": "REQUESTED",
+    "quote_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

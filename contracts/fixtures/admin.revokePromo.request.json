@@ -1,0 +1,10 @@
+{
+  "command": "admin.revokePromo",
+  "request_id": "90900000-0000-4000-8000-000000000110",
+  "idempotency_key": "90900000-0000-4000-8000-000000000111",
+  "aggregate_id": "90900000-0000-4000-8000-000000000112",
+  "expected_version": 2,
+  "payload": {
+    "reason_text": "Synthetic revoke decision."
+  }
+}

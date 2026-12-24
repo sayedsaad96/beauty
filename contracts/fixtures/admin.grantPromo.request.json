@@ -1,0 +1,14 @@
+{
+  "command": "admin.grantPromo",
+  "request_id": "90900000-0000-4000-8000-000000000110",
+  "idempotency_key": "90900000-0000-4000-8000-000000000111",
+  "aggregate_id": "90900000-0000-4000-8000-000000000112",
+  "expected_version": null,
+  "payload": {
+    "benefit_bundle_id": "90900000-0000-4000-8000-000000000120",
+    "bundle_version": 2,
+    "starts_at": "2100-01-01T00:00:00Z",
+    "expires_at": "2100-02-01T00:00:00Z",
+    "reason_text": "Synthetic founder pilot approval."
+  }
+}

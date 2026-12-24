@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.approveBenefitBundle.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.approveBenefitBundle"
+    },
+    "aggregate_id": {
+      "type": "string"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "approval_ref": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "apply_to_plan": {
+          "type": "boolean"
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "apply_to_plan",
+        "reason_text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

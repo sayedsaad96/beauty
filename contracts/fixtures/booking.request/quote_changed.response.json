@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message_key": "QUOTE_CHANGED",
+    "retryable": false
+  },
+  "next_action": "{\"quote_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"currency\":\"EGP\",\"total\":500}"
+}

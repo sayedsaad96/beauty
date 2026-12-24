@@ -1,0 +1,8 @@
+{
+  "request_id": "33333333-3333-4333-8333-333333333333",
+  "entity_id": "55555555-5555-4555-8555-555555555555",
+  "state": "READY",
+  "next_action": "https://example.invalid/read",
+  "version": 1,
+  "audit_event_id": "66666666-6666-4666-8666-666666666666"
+}

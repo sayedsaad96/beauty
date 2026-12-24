@@ -1,0 +1,11 @@
+{
+  "command": "attribution.touch",
+  "request_id": "21000000-0000-4000-8000-000000000013",
+  "idempotency_key": "21000000-0000-4000-8000-000000000023",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "kind": "DISCOVERY",
+    "brand_id": "21000000-0000-4000-8000-000000000001"
+  }
+}

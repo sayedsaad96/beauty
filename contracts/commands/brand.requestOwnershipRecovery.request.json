@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/brand.requestOwnershipRecovery.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "brand.requestOwnershipRecovery"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "brand_slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "BRAND_OWNERSHIP",
+                  "PREVIOUS_BRAND_CONTROL",
+                  "ADDITIONAL_REFERENCE"
+                ]
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "type",
+              "reference"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "brand_slug",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

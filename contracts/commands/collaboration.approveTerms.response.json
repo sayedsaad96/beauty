@@ -1,0 +1,1 @@
+{ "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://beauty.invalid/contracts/commands/collaboration.approveTerms.response.json", "allOf": [{ "$ref": "https://beauty.invalid/contracts/envelope.response.json" }], "type": "object", "properties": { "state": { "enum": ["AWAITING_APPROVALS", "AWAITING_VERIFICATION", "READY_TO_CONFIRM"] } } }

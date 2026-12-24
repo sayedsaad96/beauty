@@ -1,0 +1,8 @@
+{
+  "request_id": "21000000-0000-4000-8000-000000000011",
+  "entity_id": "21000000-0000-4000-8000-000000000001",
+  "state": "ACTIVE",
+  "version": 1,
+  "next_action": "https://beauty-test.invalid/b/abababababababababababababababababababababababab",
+  "audit_event_id": "21000000-0000-4000-8000-000000000031"
+}

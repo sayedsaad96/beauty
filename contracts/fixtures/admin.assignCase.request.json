@@ -1,0 +1,10 @@
+{
+  "command": "admin.assignCase",
+  "request_id": "90400000-0000-4000-8000-000000000101",
+  "idempotency_key": "90400000-0000-4000-8000-000000000102",
+  "aggregate_id": "90400000-0000-4000-8000-000000000103",
+  "expected_version": 1,
+  "payload": {
+    "target_type": "CASE"
+  }
+}

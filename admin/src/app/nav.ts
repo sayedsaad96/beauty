@@ -170,6 +170,12 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
         requiredPermission: "FLAGS_MANAGE",
       },
       {
+        id: "system-emergency",
+        path: "/system/emergency",
+        label: "إجراءات الطوارئ",
+        requiredPermission: "FLAGS_MANAGE",
+      },
+      {
         id: "system-legal",
         path: "/system/legal",
         label: "الوثائق القانونية",

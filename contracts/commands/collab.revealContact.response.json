@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/collab.revealContact.response.json",
+  "allOf": [
+    { "$ref": "https://beauty.invalid/contracts/envelope.response.json" }
+  ],
+  "type": "object",
+  "properties": {
+    "state": { "const": "REVEALED" },
+    "next_action": {
+      "type": "string",
+      "description": "On success, a JSON string containing the counterparty's verified phone_e164 and its whatsapp_url."
+    }
+  }
+}

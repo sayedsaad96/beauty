@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/collaboration-terms.json",
+  "type": "object",
+  "properties": {
+    "model_window": { "$ref": "#/$defs/window" }, "venue": { "$ref": "#/$defs/venue" }, "compensation": { "$ref": "#/$defs/compensation" },
+    "deliverables": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/deliverable" } }, "responsibilities": { "$ref": "#/$defs/responsibilities" }, "rights": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/right" } }
+  },
+  "required": ["model_window", "venue", "compensation", "deliverables", "responsibilities", "rights"], "additionalProperties": false,
+  "$defs": {
+    "window": { "type": "object", "properties": { "starts_at": { "type": "string", "minLength": 1, "maxLength": 64 }, "ends_at": { "type": "string", "minLength": 1, "maxLength": 64 } }, "required": ["starts_at", "ends_at"], "additionalProperties": false },
+    "venue": { "type": "object", "properties": { "type": { "type": "string", "minLength": 1, "maxLength": 100 }, "name": { "type": "string", "minLength": 1, "maxLength": 500 }, "address_text": { "type": "string", "minLength": 1, "maxLength": 2000 } }, "required": ["type", "name", "address_text"], "additionalProperties": false },
+    "compensation": { "type": "object", "properties": { "type": { "enum": ["PAID", "TFP", "NEGOTIABLE"] }, "payer": { "enum": ["BRAND", "MODEL", null] }, "payee": { "enum": ["BRAND", "MODEL", null] }, "amount": { "type": ["number", "null"], "minimum": 0 }, "currency": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" }, "due_at": { "type": ["string", "null"], "maxLength": 64 } }, "required": ["type", "payer", "payee", "amount", "currency", "due_at"], "additionalProperties": false },
+    "deliverable": { "type": "object", "properties": { "type": { "type": "string", "minLength": 1, "maxLength": 100 }, "quantity": { "type": "integer", "minimum": 1, "maximum": 2147483647 }, "owed_by": { "enum": ["BRAND", "MODEL"] }, "due_at": { "type": ["string", "null"], "maxLength": 64 } }, "required": ["type", "quantity", "owed_by", "due_at"], "additionalProperties": false },
+    "responsibilities": { "type": "object", "properties": { "brand": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 1000 } }, "model": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 1000 } } }, "required": ["brand", "model"], "additionalProperties": false },
+    "right": { "type": "object", "properties": { "scope": { "enum": ["PORTFOLIO", "SOCIAL_MEDIA", "PAID_ADVERTISING", "OTHER_COMMERCIAL"] }, "allowed": { "type": "boolean" }, "limits": { "type": "object" } }, "required": ["scope", "allowed", "limits"], "additionalProperties": false }
+  }
+}

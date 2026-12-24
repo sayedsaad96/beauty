@@ -19,7 +19,13 @@ export interface CommandSuccess {
 }
 
 export interface CommandFailure {
-  error: { code: ErrorCode; message_key: string; retryable: boolean };
+  error: {
+    code: ErrorCode;
+    message_key: string;
+    retryable: boolean;
+    missing?: string[];
+    conflicts?: string[];
+  };
   next_action?: string;
 }
 

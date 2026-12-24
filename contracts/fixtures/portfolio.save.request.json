@@ -1,0 +1,12 @@
+{
+  "command": "portfolio.save",
+  "request_id": "21000000-0000-4000-8000-000000000011",
+  "idempotency_key": "21000000-0000-4000-8000-000000000021",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "target_type": "BRAND",
+    "target_id": "21000000-0000-4000-8000-000000000001",
+    "saved": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.resolveBookingDispute.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.resolveBookingDispute"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "dispute_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "action": {
+          "enum": [
+            "START_REVIEW",
+            "RESOLVE"
+          ]
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 1000
+        },
+        "resolution_code": {
+          "enum": [
+            "UPHELD_CLIENT",
+            "UPHELD_BRAND",
+            "MUTUAL",
+            "WITHDRAWN",
+            "INSUFFICIENT_EVIDENCE",
+            "REFUND_DUE"
+          ]
+        }
+      },
+      "required": [
+        "dispute_id",
+        "action",
+        "reason_text"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "action": {
+            "const": "RESOLVE"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "resolution_code": {}
+        },
+        "required": [
+          "resolution_code"
+        ]
+      },
+      "else": {
+        "maxProperties": 3
+      }
+    }
+  }
+}

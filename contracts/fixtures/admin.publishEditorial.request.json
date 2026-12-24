@@ -1,0 +1,11 @@
+{
+  "command": "admin.publishEditorial",
+  "request_id": "90700000-0000-4000-8000-000000000110",
+  "idempotency_key": "90700000-0000-4000-8000-000000000111",
+  "aggregate_id": "90700000-0000-4000-8000-000000000112",
+  "expected_version": 1,
+  "payload": {
+    "rights_verified": true,
+    "reason_text": "Production rights reviewed."
+  }
+}

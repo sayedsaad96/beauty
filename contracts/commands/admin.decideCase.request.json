@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.decideCase.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.decideCase"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "enum": [
+            "NO_ACTION",
+            "HIDE_CONTENT",
+            "REQUEST_CHANGES",
+            "RESTRICT_SCOPE",
+            "SUSPEND_ACCOUNT",
+            "ESCALATE",
+            "UPHOLD",
+            "MODIFY",
+            "REVERSE"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "scope": {
+          "enum": [
+            "BOOKING_CREATE",
+            "MODEL_DIRECTORY",
+            "CASTING_PUBLISH",
+            "CONTENT_PUBLISH",
+            "COLLAB_CONFIRM"
+          ]
+        }
+      },
+      "required": [
+        "decision",
+        "reason_code",
+        "reason_text"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "RESTRICT_SCOPE",
+              "MODIFY"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": { "scope": {} },
+        "required": [
+          "scope"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": { "scope": {} },
+          "required": [
+            "scope"
+          ]
+        }
+      }
+    }
+  }
+}

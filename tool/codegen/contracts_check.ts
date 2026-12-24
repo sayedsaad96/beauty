@@ -8,6 +8,7 @@ const shared = new Set([
   "envelope.response.json",
   "error.json",
   "enums.json",
+  "collaboration-terms.json",
 ]);
 const defaultRoot = new URL("../../", import.meta.url);
 

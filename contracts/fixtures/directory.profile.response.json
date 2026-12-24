@@ -1,0 +1,8 @@
+{
+  "request_id": "20800000-0000-4000-8000-000000000020",
+  "entity_id": "20800000-0000-4000-8000-000000000002",
+  "state": "AVAILABLE",
+  "version": 1,
+  "next_action": "{\"profile\":{\"portfolio\":[],\"profile_photo_url\":null}}",
+  "audit_event_id": "20800000-0000-4000-8000-000000000040"
+}

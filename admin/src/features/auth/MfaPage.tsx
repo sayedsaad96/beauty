@@ -19,13 +19,8 @@ function mfaErrorMessage(code: AdminMfaErrorCode): string {
 }
 
 export function MfaPage() {
-  const {
-    status,
-    verifiedFactorId,
-    startTotpEnrollment,
-    verifyTotp,
-    signOut,
-  } = useAdminAuth();
+  const { status, verifiedFactorId, startTotpEnrollment, verifyTotp, signOut } =
+    useAdminAuth();
 
   const [enrollment, setEnrollment] = useState<TotpEnrollment | null>(null);
   const [enrolling, setEnrolling] = useState(false);
@@ -33,11 +28,12 @@ export function MfaPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorCode, setErrorCode] = useState<AdminMfaErrorCode | null>(null);
   const [showLostDeviceHelp, setShowLostDeviceHelp] = useState(false);
+  const [enrollmentAttempt, setEnrollmentAttempt] = useState(0);
 
   const isEnrollmentMode = status === "needs_mfa_enroll";
 
   useEffect(() => {
-    if (!isEnrollmentMode || enrollment || enrolling) return;
+    if (!isEnrollmentMode) return;
     let active = true;
     Promise.resolve().then(async () => {
       if (!active) return;
@@ -54,7 +50,7 @@ export function MfaPage() {
     return () => {
       active = false;
     };
-  }, [enrolling, enrollment, isEnrollmentMode, startTotpEnrollment]);
+  }, [enrollmentAttempt, isEnrollmentMode, startTotpEnrollment]);
 
   if (status === "authorized") {
     return <Navigate to="/" replace />;
@@ -70,7 +66,7 @@ export function MfaPage() {
   }
 
   const activeFactorId = isEnrollmentMode
-    ? enrollment?.factorId ?? null
+    ? (enrollment?.factorId ?? null)
     : verifiedFactorId;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -117,6 +113,18 @@ export function MfaPage() {
         {isEnrollmentMode && (
           <section className="mfa-enroll-box" aria-label="بيانات ربط المصادقة">
             {enrolling && <p>جاري تجهيز رمز الربط...</p>}
+            {!enrolling && errorCode === "ENROLL_FAILED" && (
+              <button
+                className="btn btn-secondary"
+                type="button"
+                onClick={() => {
+                  setErrorCode(null);
+                  setEnrollmentAttempt((attempt) => attempt + 1);
+                }}
+              >
+                إعادة تجهيز رمز الربط
+              </button>
+            )}
             {enrollment && (
               <>
                 <div className="qr-frame">
@@ -128,7 +136,9 @@ export function MfaPage() {
                   />
                 </div>
                 <div className="secret-box">
-                  <span className="secret-label">المفتاح اليدوي الاحتياطي:</span>
+                  <span className="secret-label">
+                    المفتاح اليدوي الاحتياطي:
+                  </span>
                   <code dir="ltr">{enrollment.secret}</code>
                 </div>
               </>

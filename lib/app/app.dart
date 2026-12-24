@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:beauty/app/router/routes.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/core/env/env_provider.dart';
+import 'package:beauty/core/flags/feature_flags.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
 import 'package:beauty/features/role_switch/presentation/capabilities_provider.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -66,7 +69,22 @@ class _RoutedApp extends ConsumerStatefulWidget {
   ConsumerState<_RoutedApp> createState() => _RoutedAppState();
 }
 
-class _RoutedAppState extends ConsumerState<_RoutedApp> {
+class _RoutedAppState extends ConsumerState<_RoutedApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(ref.read(featureFlagsProvider).refresh());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(ref.read(featureFlagsProvider).refresh());
+    }
+  }
+
   late final GoRouter _router = createAppRouter(
     env: widget.env,
     ref: ref,
@@ -77,6 +95,7 @@ class _RoutedAppState extends ConsumerState<_RoutedApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
     super.dispose();
   }

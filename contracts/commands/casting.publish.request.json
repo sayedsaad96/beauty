@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/casting.publish.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "casting.publish"
+    },
+    "aggregate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_version": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "aggregate_id": {
+          "type": "null"
+        },
+        "expected_version": {
+          "type": "null"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "work_type": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "venue_name": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "venue_address_text": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "compensation_summary": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2000
+            },
+            "brand_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            "branch_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            "area_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            "venue_type": {
+              "enum": [
+                "STUDIO",
+                "SALON_PREMISES",
+                "PROFESSIONAL_VENUE"
+              ]
+            },
+            "visibility": {
+              "enum": [
+                "PUBLIC_PROFESSIONAL",
+                "INVITE_ONLY"
+              ]
+            },
+            "compensation_type": {
+              "enum": [
+                "PAID",
+                "TFP",
+                "NEGOTIABLE"
+              ]
+            },
+            "starts_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ends_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model_slots": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "draft_only": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resource_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                  },
+                  "units": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "resource_id",
+                  "units"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "work_type",
+            "venue_name",
+            "venue_address_text",
+            "compensation_summary",
+            "brand_id",
+            "branch_id",
+            "area_id",
+            "venue_type",
+            "visibility",
+            "compensation_type",
+            "starts_at",
+            "ends_at",
+            "model_slots"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "description": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "work_type": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "venue_name": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "venue_address_text": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "compensation_summary": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2000
+                },
+                "brand_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                },
+                "branch_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                },
+                "area_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                },
+                "venue_type": {
+                  "enum": [
+                    "STUDIO",
+                    "SALON_PREMISES",
+                    "PROFESSIONAL_VENUE"
+                  ]
+                },
+                "visibility": {
+                  "enum": [
+                    "PUBLIC_PROFESSIONAL",
+                    "INVITE_ONLY"
+                  ]
+                },
+                "compensation_type": {
+                  "enum": [
+                    "PAID",
+                    "TFP",
+                    "NEGOTIABLE"
+                  ]
+                },
+                "starts_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ends_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model_slots": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "draft_only": {
+                  "type": "boolean"
+                },
+                "resources": {
+                  "type": "array",
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "resource_id": {
+                        "type": "string",
+                        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                      },
+                      "units": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "resource_id",
+                      "units"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "work_type",
+                "venue_name",
+                "venue_address_text",
+                "compensation_summary",
+                "brand_id",
+                "branch_id",
+                "area_id",
+                "venue_type",
+                "visibility",
+                "compensation_type",
+                "starts_at",
+                "ends_at",
+                "model_slots"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "maxProperties": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

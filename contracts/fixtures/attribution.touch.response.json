@@ -1,0 +1,8 @@
+{
+  "request_id": "21000000-0000-4000-8000-000000000013",
+  "entity_id": "21000000-0000-4000-8000-000000000001",
+  "state": "ISSUED",
+  "version": 1,
+  "next_action": "v1.eyJraW5kIjoiRElTQ09WRVJZIn0.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "audit_event_id": "21000000-0000-4000-8000-000000000033"
+}

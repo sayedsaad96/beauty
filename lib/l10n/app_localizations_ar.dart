@@ -1344,6 +1344,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountPhoneChangeCurrentLabel => 'الرقم الحالي';
 
   @override
+  String get accountPhoneReauthIntro =>
+      'لأمان حسابكِ، تحققي أولاً من رقمكِ الحالي قبل تغييره.';
+
+  @override
+  String get accountPhoneReauthSend => 'إرسال رمز التحقق للرقم الحالي';
+
+  @override
+  String get accountPhoneReauthHeading =>
+      'أدخلي رمز التحقق المرسل للرقم الحالي';
+
+  @override
+  String get accountPhoneReauthConfirm => 'تأكيد الرقم الحالي';
+
+  @override
   String get accountPhoneChangeIntro =>
       'سنرسل رمز تحقق من ٦ أرقام إلى رقمكِ الجديد لتأكيد ملكيته قبل استبدال الرقم الحالي.';
 
@@ -1479,4 +1493,165 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountLegalHubSubtitle =>
       'اطّلعي على أحدث الإصدارات المنشورة للوثائق والسياسات.';
+
+  @override
+  String get booking_requested => 'تم إرسال طلب الحجز.';
+
+  @override
+  String get booking_confirmed => 'تم تأكيد الحجز.';
+
+  @override
+  String get booking_rejected => 'تم رفض طلب الحجز.';
+
+  @override
+  String get booking_awaiting_deposit => 'الحجز في انتظار العربون.';
+
+  @override
+  String get booking_deposit_marked_sent => 'تم تسجيل إرسال العربون.';
+
+  @override
+  String get booking_deposit_verified_manually => 'تم التحقق من العربون.';
+
+  @override
+  String get booking_deposit_failed_or_disputed =>
+      'تحتاج حالة العربون إلى مراجعة.';
+
+  @override
+  String get booking_refund_pending => 'استرداد العربون قيد المتابعة.';
+
+  @override
+  String get booking_refund_marked_sent => 'تم تسجيل إرسال الاسترداد.';
+
+  @override
+  String get booking_refund_acknowledged => 'تم تأكيد استلام الاسترداد.';
+
+  @override
+  String get booking_refund_closed_by_moderation =>
+      'تم إغلاق متابعة الاسترداد.';
+
+  @override
+  String get booking_expired => 'انتهت مهلة الحجز.';
+
+  @override
+  String get booking_rescheduled => 'تم تغيير موعد الحجز.';
+
+  @override
+  String get booking_cancelled => 'تم إلغاء الحجز.';
+
+  @override
+  String get booking_completed => 'اكتمل الحجز.';
+
+  @override
+  String get booking_no_show => 'تم تسجيل عدم الحضور.';
+
+  @override
+  String get booking_client_ack_completion => 'تم تأكيد إتمام الحجز.';
+
+  @override
+  String get booking_dispute_opened => 'تم فتح نزاع بخصوص الحجز.';
+
+  @override
+  String get booking_dispute_resolved => 'تم إغلاق نزاع الحجز.';
+
+  @override
+  String get booking_review_available => 'يمكنك الآن تقييم الحجز.';
+
+  @override
+  String get casting_application_changed => 'تم تحديث طلب المشاركة أو الدعوة.';
+
+  @override
+  String get collaboration_terms_changed => 'تم تحديث عرض التعاون.';
+
+  @override
+  String get collaboration_agreement_confirmed => 'تم تأكيد اتفاق التعاون.';
+
+  @override
+  String get collaboration_agreement_cancelled => 'تم إلغاء اتفاق التعاون.';
+
+  @override
+  String get collaboration_agreement_amendment_applied =>
+      'تم تطبيق تعديل اتفاق التعاون.';
+
+  @override
+  String get collaboration_agreement_amendment_proposed =>
+      'هناك تعديل مقترح لاتفاق التعاون.';
+
+  @override
+  String get collaboration_dispute_opened => 'تم فتح نزاع بخصوص التعاون.';
+
+  @override
+  String get collaboration_dispute_resolved => 'تم إغلاق نزاع التعاون.';
+
+  @override
+  String get collaboration_reviews_published => 'تم نشر تقييمات التعاون.';
+
+  @override
+  String get collaboration_payment_changed => 'تم تحديث حالة الدفع في التعاون.';
+
+  @override
+  String get collaboration_deliverable_changed =>
+      'تم تحديث حالة التسليم في التعاون.';
+
+  @override
+  String get collaboration_review_available => 'يمكنك الآن تقييم التعاون.';
+
+  @override
+  String get collaboration_session_cancelled => 'تم إلغاء جلسة التعاون.';
+
+  @override
+  String get collaboration_session_completed => 'اكتملت جلسة التعاون.';
+
+  @override
+  String get collaboration_session_amendment_applied =>
+      'تم تطبيق تعديل موعد الجلسة.';
+
+  @override
+  String get collaboration_session_amendment_proposed =>
+      'هناك تعديل مقترح لموعد الجلسة.';
+
+  @override
+  String get verification_succeeded => 'تم التحقق من الحساب.';
+
+  @override
+  String get verification_failed => 'هناك تحديث لنتيجة التحقق.';
+
+  @override
+  String get notification_push_title => 'بيوتي';
+
+  @override
+  String get notification_push_body => 'لديك تحديث جديد في بيوتي.';
+
+  @override
+  String get brand_ownership_recovery_completed =>
+      'اكتملت مراجعة استرداد ملكية البراند.';
+
+  @override
+  String get booking_reminder => 'اقترب موعد الحجز.';
+
+  @override
+  String get booking_deposit_hold_expiring =>
+      'مهلة دفع العربون قاربت على الانتهاء.';
+
+  @override
+  String get collaboration_session_reminder => 'اقترب موعد جلسة التعاون.';
+
+  @override
+  String get collaboration_deliverable_due => 'اقترب موعد تسليم التعاون.';
+
+  @override
+  String get safety_case_decided => 'اتّخذ فريق السلامة قرارًا بشأن الحالة.';
+
+  @override
+  String get collaboration_verification_required =>
+      'يلزم التحقق من الهوية قبل تأكيد التعاون.';
+
+  @override
+  String get collaboration_approvals_complete =>
+      'تمت الموافقة على شروط التعاون.';
+
+  @override
+  String get casting_invitation_received => 'لديك دعوة جديدة للمشاركة.';
+
+  @override
+  String get safety_account_restriction_lifted => 'تم رفع التقييد عن حسابك.';
 }

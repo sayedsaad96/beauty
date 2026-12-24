@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.emergencyWithdraw.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.emergencyWithdraw"
+    },
+    "aggregate_id": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "WITHDRAW_FOUNDER_BATCH",
+            "REVOKE_FOUNDER_INVITE",
+            "REVOKE_PROMO_GRANT",
+            "PAUSE_CMS_PLACEMENT",
+            "RESUME_CMS_PLACEMENT",
+            "DISABLE_FLAG"
+          ]
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "action",
+        "reason_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "if": {
+    "properties": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "WITHDRAW_FOUNDER_BATCH"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "expected_version": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "expected_version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2147483647
+      }
+    }
+  }
+}

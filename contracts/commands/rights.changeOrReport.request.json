@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/rights.changeOrReport.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "aggregate_id",
+    "expected_version"
+  ],
+  "properties": {
+    "command": {
+      "const": "rights.changeOrReport"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "DECLARE_SUBJECTS"
+            },
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            "model_user_ids": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 30,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "session_id",
+            "model_user_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "WITHDRAW"
+            },
+            "scope": {
+              "enum": [
+                "PORTFOLIO",
+                "SOCIAL_MEDIA",
+                "PAID_ADVERTISING",
+                "OTHER_COMMERCIAL"
+              ]
+            },
+            "reason_text": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "action",
+            "scope",
+            "reason_text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "REPORT"
+            },
+            "reason_text": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "action",
+            "reason_text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "RESOLVE_REPORT"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            "decision": {
+              "enum": [
+                "UPHOLD",
+                "DISMISS"
+              ]
+            },
+            "reason_text": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "action",
+            "case_id",
+            "decision",
+            "reason_text"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

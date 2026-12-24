@@ -1,0 +1,17 @@
+{
+  "command": "retention.updatePreferences",
+  "request_id": "80300000-0000-4000-8000-000000000001",
+  "idempotency_key": "80300000-0000-4000-8000-000000000002",
+  "aggregate_id": null,
+  "expected_version": 1,
+  "payload": {
+    "collaboration_operational": false,
+    "rebook_reminders_opt_in": true,
+    "quiet_hours_start": "22:00",
+    "quiet_hours_end": "07:00",
+    "weekly_marketing_cap": 0,
+    "analytics": {
+      "enabled": false
+    }
+  }
+}

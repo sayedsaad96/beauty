@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/verification.start.request.json",
+  "allOf": [{ "$ref": "https://beauty.invalid/contracts/envelope.request.json" }],
+  "type": "object",
+  "properties": {
+    "command": { "const": "verification.start" },
+    "aggregate_id": { "type": "null" },
+    "expected_version": { "type": "null" },
+    "payload": { "type": "object", "maxProperties": 0 }
+  }
+}

@@ -119,6 +119,52 @@ function verify() {
     deno("test", "--allow-read", "--allow-write", "--allow-run", ...guardTests);
   }
 }
+function backendConcurrency() {
+  const databaseVars = [
+    "TEST_CONCURRENCY_ADMIN_DB_URL",
+    "TEST_EDGE_COMMAND_DB_URL",
+  ];
+  if (process.env.TEST_CONCURRENCY_DISPOSABLE !== "1") {
+    fail("Set TEST_CONCURRENCY_DISPOSABLE=1 for an isolated local database");
+  }
+  const endpoints = databaseVars.map((name) => {
+    let url;
+    try {
+      url = new URL(process.env[name]);
+    } catch {
+      fail(`${name} must be a PostgreSQL connection URI`);
+    }
+    if (
+      !["postgres:", "postgresql:"].includes(url.protocol) ||
+      !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) ||
+      !url.username || !url.password || url.pathname.length <= 1 ||
+      url.search || url.hash
+    ) fail(`${name} must connect to PostgreSQL on loopback`);
+    return `${url.hostname}:${url.port || "5432"}`;
+  });
+  const tests = files("supabase/tests/concurrency", "test.ts")
+    .filter((path) => /[._]test\.ts$/.test(path));
+  if (!tests.length) fail("Expected local concurrency tests");
+  // postgres.js reads driver defaults from process.env. Give the test process
+  // only its local test connection variables and runtime paths.
+  const runtimeVars =
+    /^(path|deno_dir|systemroot|windir|comspec|pathext|home|userprofile|temp|tmp|tmpdir)$/i;
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([name]) =>
+      runtimeVars.test(name) || databaseVars.includes(name) ||
+      name === "TEST_CONCURRENCY_DISPOSABLE"
+    ),
+  );
+  run("deno", [
+    "test",
+    "--config=supabase/functions/deno.json",
+    "--lock=supabase/functions/deno.lock",
+    "--frozen",
+    "--allow-env",
+    `--allow-net=${[...new Set(endpoints)].join(",")}`,
+    ...tests,
+  ], { env });
+}
 async function backend() {
   const required = [
     "CI_TEST_DATABASE_URL",
@@ -264,22 +310,23 @@ async function backend() {
     ...migrations.flatMap((path) => ["-f", path]),
   ], pgOptions);
   run("pg_prove", suites, pgOptions);
-  for (const suite of ["integration", "concurrency"]) {
-    const testFiles = files(`supabase/tests/${suite}`, "_test.ts");
-    if (!testFiles.length) {
-      console.log(
-        `Backend ${suite} suite: not yet present; no evidence claimed.`,
-      );
-      continue;
-    }
+  const integrationTests = files("supabase/tests/integration", "_test.ts");
+  if (integrationTests.length) {
     deno(
       "test",
-      `--allow-read=supabase/tests/${suite}`,
+      "--allow-read=supabase/tests/integration",
       "--allow-env=CI_TEST_SUPABASE_URL,CI_TEST_SUPABASE_PUBLISHABLE_KEY",
       `--allow-net=${url.hostname}`,
-      ...testFiles,
+      ...integrationTests,
+    );
+  } else {
+    console.log(
+      "Backend integration suite: not yet present; no evidence claimed.",
     );
   }
+  console.log(
+    "Booking concurrency suite runs via backend --local-concurrency.",
+  );
   if (existsSync("tool/ci/at_coverage.ts")) {
     deno("run", "--allow-read", "--allow-write", "tool/ci/at_coverage.ts");
   } else console.log("AT coverage inventory: not yet implemented (M0-13).");
@@ -357,7 +404,9 @@ function build() {
 try {
   const stage = process.argv[2];
   if (stage === "verify") verify();
-  else if (stage === "backend") await backend();
+  else if (stage === "backend" && process.argv[3] === "--local-concurrency") {
+    backendConcurrency();
+  } else if (stage === "backend") await backend();
   else if (stage === "e2e") e2e();
   else if (stage === "build") build();
   else fail("Usage: runner.mjs verify|backend|e2e|build");

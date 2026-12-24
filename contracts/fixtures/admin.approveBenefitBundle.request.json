@@ -1,0 +1,12 @@
+{
+  "command": "admin.approveBenefitBundle",
+  "request_id": "91000000-0000-4000-8000-000000000101",
+  "idempotency_key": "91000000-0000-4000-8000-000000000111",
+  "aggregate_id": "91000000-0000-4000-8000-000000000120",
+  "expected_version": 1,
+  "payload": {
+    "approval_ref": "https://example.invalid/decisions/OD-11-test",
+    "apply_to_plan": false,
+    "reason_text": "Record the synthetic approval."
+  }
+}

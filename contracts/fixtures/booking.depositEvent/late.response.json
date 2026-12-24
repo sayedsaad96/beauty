@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "HOLD_EXPIRED",
+    "message_key": "HOLD_EXPIRED",
+    "retryable": false
+  },
+  "next_action": "REBOOK_OR_REFUND"
+}

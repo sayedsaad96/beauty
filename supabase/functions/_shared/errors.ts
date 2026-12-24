@@ -38,6 +38,7 @@ export function errorStatus(code: ErrorCode): number {
     case "ILLEGAL_TRANSITION":
     case "SLOT_UNAVAILABLE":
     case "CASTING_FULL":
+    case "GRANT_OVERLAP":
       return 409;
     case "RATE_LIMITED":
       return 429;

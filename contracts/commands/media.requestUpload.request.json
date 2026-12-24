@@ -1,0 +1,54 @@
+{
+  "$id": "https://beauty.invalid/contracts/commands/media.requestUpload.request.json",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "required": [
+        "owner_type",
+        "owner_id",
+        "mime",
+        "bytes"
+      ],
+      "type": "object",
+      "properties": {
+        "owner_type": {
+          "enum": [
+            "USER",
+            "BRAND",
+            "MODEL"
+          ]
+        },
+        "owner_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "mime": {
+          "enum": [
+            "image/jpeg",
+            "image/webp"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "command": {
+      "const": "media.requestUpload"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ]
+}

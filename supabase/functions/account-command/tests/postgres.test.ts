@@ -15,7 +15,7 @@ const secondActor = "10700000-0000-4000-8000-000000000042";
 
 Deno.test({
   name:
-    "AT-40: authenticated account HTTP commands protect push tokens, scope devices and replay deletion",
+    "AT-40/AT-42: authenticated account HTTP commands protect devices and replay export and deletion",
   ignore: !databaseUrl,
   async fn() {
     const sql = connectCommandDatabase(databaseUrl!);
@@ -113,6 +113,15 @@ Deno.test({
       });
       equal((await post(unregister, "second")).status, 404);
       equal((await post(unregister)).result.state, "REVOKED");
+
+      const exportRequest = request("account.requestDataExport", {});
+      const exported = await post(exportRequest);
+      equal(exported.status, 200);
+      equal(exported.result.state, "REQUESTED");
+      deepEqual(
+        await post({ ...exportRequest, request_id: crypto.randomUUID() }),
+        exported,
+      );
 
       const deletion = request("account.requestDeletion", {});
       const pending = await post(deletion);

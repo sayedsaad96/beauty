@@ -1,0 +1,17 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://beauty.invalid/contracts/commands/booking.preview.request.json",
+ "allOf":[{"$ref":"https://beauty.invalid/contracts/envelope.request.json"}],
+ "type":"object","properties":{
+  "command":{"const":"booking.preview"},"aggregate_id":{"type":"null"},"expected_version":{"type":"null"},
+  "payload":{"type":"object","properties":{
+   "branch_id":{"type":"string","pattern":"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"},"date":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+   "location_mode":{"enum":["IN_BRANCH","CLIENT_HOME"]},"client_area_id":{"type":["string","null"]},"attribution_token":{"type":"string","maxLength":4096},
+   "items":{"type":"array","minItems":1,"maxItems":12,"items":{"type":"object","properties":{
+    "branch_service_id":{"type":"string","pattern":"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"},
+    "quantity":{"type":"integer","minimum":1,"maximum":12},"execution_mode":{"enum":["PARALLEL","SEQUENTIAL"]},"schedule_group":{"type":"integer","minimum":0,"maximum":11}},
+    "required":["branch_service_id","quantity","execution_mode","schedule_group"],"additionalProperties":false}}
+  },"required":["branch_id","date","location_mode","items"],"additionalProperties":false}
+ }
+}
+

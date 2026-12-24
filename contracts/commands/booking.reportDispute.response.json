@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/booking.reportDispute.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "state": {
+      "$ref": "https://beauty.invalid/contracts/enums.json#/$defs/booking_status"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "next_action": {
+      "description": "On success, a JSON string with the newly opened dispute_id."
+    }
+  }
+}

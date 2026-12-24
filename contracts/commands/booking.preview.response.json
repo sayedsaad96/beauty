@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/booking.preview.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "description": "Success next_action is JSON encoding an object with slots, quote and branch_timezone. Each slot has start_at_utc, end_at_utc, plan_kind and items; quote includes quote_hash.",
+  "$defs": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "branch_timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slots": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_at_utc": {
+                "type": "string"
+              },
+              "end_at_utc": {
+                "type": "string"
+              },
+              "plan_kind": {
+                "enum": [
+                  "REQUESTED",
+                  "SEQUENTIAL_ALTERNATIVE"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_index": {
+                      "type": "integer"
+                    },
+                    "quantity_index": {
+                      "type": "integer"
+                    },
+                    "branch_service_id": {
+                      "type": "string"
+                    },
+                    "start_at": {
+                      "type": "string"
+                    },
+                    "end_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "item_index",
+                    "quantity_index",
+                    "branch_service_id",
+                    "start_at",
+                    "end_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "start_at_utc",
+              "end_at_utc",
+              "plan_kind",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "quote": {
+          "type": "object",
+          "properties": {
+            "branch_id": {
+              "type": "string"
+            },
+            "location_mode": {
+              "enum": [
+                "IN_BRANCH",
+                "CLIENT_HOME"
+              ]
+            },
+            "client_area_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "currency": {
+              "type": "string"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "travel_fee": {
+              "type": "number"
+            },
+            "travel_buffer_min": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "number"
+            },
+            "deposit_total": {
+              "type": "number"
+            },
+            "policy_id": {
+              "type": "string"
+            },
+            "policy_version": {
+              "type": "integer"
+            },
+            "requires_approval": {
+              "type": "boolean"
+            },
+            "hold_policy": {
+              "enum": [
+                "NONE",
+                "HOLD_ON_DEPOSIT"
+              ]
+            },
+            "quote_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "branch_id",
+            "location_mode",
+            "client_area_id",
+            "items",
+            "currency",
+            "subtotal",
+            "travel_fee",
+            "travel_buffer_min",
+            "total",
+            "deposit_total",
+            "policy_id",
+            "policy_version",
+            "requires_approval",
+            "hold_policy",
+            "quote_hash"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "slots",
+        "quote",
+        "branch_timezone"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

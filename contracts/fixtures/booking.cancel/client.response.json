@@ -1,0 +1,8 @@
+{
+  "request_id": "39000000-0000-4000-8000-000000000001",
+  "entity_id": "39000000-0000-4000-8000-000000000002",
+  "state": "CANCELLED_BY_CLIENT",
+  "version": 3,
+  "next_action": "{\"deposit_consequence\":\"NONE\"}",
+  "audit_event_id": "39000000-0000-4000-8000-000000000004"
+}

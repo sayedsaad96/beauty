@@ -1,0 +1,12 @@
+{
+  "command": "admin.revealSensitive",
+  "request_id": "90300000-0000-4000-8000-000000000003",
+  "idempotency_key": "90300000-0000-4000-8000-000000000004",
+  "aggregate_id": "90300000-0000-4000-8000-000000000001",
+  "expected_version": null,
+  "payload": {
+    "kind": "ACCOUNT_PHONE",
+    "reason_code": "CASE_REVIEW",
+    "reason_text": "Synthetic review fixture"
+  }
+}

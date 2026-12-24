@@ -1,10 +1,16 @@
 import { useRoutes } from "react-router-dom";
 import { PageState } from "../design/components";
+import { AcceptStaffInvitePage } from "../features/auth/AcceptStaffInvitePage";
 import { ForbiddenPage } from "../features/auth/ForbiddenPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { MfaPage } from "../features/auth/MfaPage";
 import { SessionExpiredPage } from "../features/auth/SessionExpiredPage";
 import { useAdminAuth } from "../features/auth/useAdminAuth";
+import { StaffPage } from "../features/staff/StaffPage";
+import { FlagsConfigPage } from "../features/flags-config/FlagsConfigPage";
+import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
+import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
+import { EmergencyPage } from "../features/recovery-emergency/EmergencyPage";
 import { AuthGuard } from "./AuthGuard";
 import { Layout } from "./Layout";
 import {
@@ -47,6 +53,7 @@ function NotFound() {
 export function AppRoutes({ envName }: { envName?: string }) {
   return useRoutes([
     { path: "/login", element: <LoginPage /> },
+    { path: "/accept-staff", element: <AcceptStaffInvitePage /> },
     { path: "/mfa", element: <MfaPage /> },
     { path: "/403", element: <ForbiddenPage /> },
     { path: "/session-expired", element: <SessionExpiredPage /> },
@@ -58,12 +65,25 @@ export function AppRoutes({ envName }: { envName?: string }) {
           children: [
             ...ALL_ADMIN_NAV_ITEMS.map((item) => ({
               path: item.path,
-              element: (
-                <PermissionGuardedSection
-                  title={item.label}
-                  requiredPermission={item.requiredPermission}
-                />
-              ),
+              element:
+                item.id === "system-staff" ? (
+                  <StaffPage />
+                ) : item.id === "system-flags" ? (
+                  <FlagsConfigPage />
+                ) : item.id === "system-audit" ? (
+                  <AuditHealthPage kind="audit" />
+                ) : item.id === "system-health" ? (
+                  <AuditHealthPage kind="health" />
+                ) : item.id === "safety-recovery" ? (
+                  <RecoveryPage />
+                ) : item.id === "system-emergency" ? (
+                  <EmergencyPage />
+                ) : (
+                  <PermissionGuardedSection
+                    title={item.label}
+                    requiredPermission={item.requiredPermission}
+                  />
+                ),
             })),
             { path: "*", element: <NotFound /> },
           ],

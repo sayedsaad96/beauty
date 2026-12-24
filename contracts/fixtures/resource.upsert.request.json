@@ -1,0 +1,13 @@
+{
+  "command": "resource.upsert",
+  "request_id": "20600000-0000-4000-8000-000000000027",
+  "idempotency_key": "20600000-0000-4000-8000-000000000047",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "branch_id": "20600000-0000-4000-8000-000000000011",
+    "name": "Makeup station",
+    "resource_type": "STATION",
+    "capacity_units": 1
+  }
+}

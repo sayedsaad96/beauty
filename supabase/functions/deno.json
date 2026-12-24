@@ -1,7 +1,9 @@
 {
-  "compilerOptions": { "strict": true },
+  "compilerOptions": {
+    "strict": true
+  },
   "tasks": {
-    "test": "deno test _shared/tests system-command/tests auth-sms-hook/tests account-command/tests",
-    "check": "deno check health/index.ts system-command/index.ts auth-sms-hook/index.ts account-command/index.ts _template/index.ts _shared/*.ts"
+    "test": "deno test _shared/tests _shared/adapters/verification _shared/adapters/push system-command/tests auth-sms-hook/tests account-command/tests ops-command/tests brand-command/tests collab-command/tests verification-command/tests verification-webhook/tests media-command/tests link-command/tests retention-command/tests review-command/tests rights-command/tests safety-command/tests booking-command/tests jobs-dispatch/tests",
+    "check": "deno check health/index.ts system-command/index.ts auth-sms-hook/index.ts account-command/index.ts ops-command/index.ts brand-command/index.ts collab-command/index.ts verification-command/index.ts verification-webhook/index.ts media-command/index.ts link-command/index.ts retention-command/index.ts review-command/index.ts rights-command/index.ts safety-command/index.ts booking-command/index.ts jobs-dispatch/index.ts _template/index.ts _shared/*.ts"
   }
 }

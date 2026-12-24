@@ -31,7 +31,7 @@ select is((select count(*) from public.areas where level = 'GOVERNORATE'),27::bi
 select is((select count(*) from public.areas where level = 'CITY'),24::bigint,'pilot cities are seeded');
 select is((select count(*) from public.areas where level = 'DISTRICT'),62::bigint,'pilot districts are seeded');
 select is((select count(*) from public.service_categories),5::bigint,'five categories are seeded');
-select is((select count(*) from public.app_config),20::bigint,'twenty config defaults are seeded');
+select is((select count(*) from public.app_config),28::bigint,'booking, retention, trust, moderation, billing and health defaults are present');
 select is((select count(*) from public.feature_flags where environment = 'dev'),7::bigint,'local seeds seven dev flags');
 select is((select count(*) from public.legal_documents where version = 1 and status = 'PUBLISHED'),6::bigint,'local seeds six notices');
 select ok((select bool_and(body_md like '%OD-07%') from public.legal_documents),'legal notices are marked as drafts');
@@ -43,7 +43,7 @@ select ok(exists(select 1 from public.feature_flags where key = 'first_casting_r
 \ir ../../../seed/legal_documents_drafts.sql
 select is((select count(*) from public.areas where level = 'GOVERNORATE'),27::bigint,'area seed is idempotent');
 select is((select count(*) from public.service_categories),5::bigint,'category seed is idempotent');
-select is((select count(*) from public.app_config),20::bigint,'config seed is idempotent');
+select is((select count(*) from public.app_config),28::bigint,'config seed is idempotent');
 select is((select count(*) from public.feature_flags where environment = 'dev'),7::bigint,'flag seed is idempotent');
 select is((select count(*) from public.legal_documents where version = 1),6::bigint,'legal seed is idempotent');
 -- Operator changes survive replay, while each environment receives its own flags.
@@ -141,8 +141,10 @@ select is((select result_value from pg_temp.reference_probe('anon', $$select cou
 delete from public.app_config where key = 'max_image_edge_px';
 select is((select result_value from pg_temp.reference_probe('anon', $$select count(*) from public.public_config where key = 'max_image_edge_px'$$)),
   '0', 'deleting a source row also removes its projection');
-truncate table public.service_categories;
-select is((select result_value from pg_temp.reference_probe('anon', $$select count(*) from public.v_public_categories$$)),
-  '0', 'privileged truncation clears the category projection');
+-- Catalog services now reference categories. Exercise withdrawal with an isolated source row.
+update public.service_categories set is_active = true where slug = 'test-category';
+delete from public.service_categories where slug = 'test-category';
+select is((select result_value from pg_temp.reference_probe('anon', $$select count(*) from public.v_public_categories where slug = 'test-category'$$)),
+  '0', 'deleting a category withdraws its public projection');
 select * from finish();
 rollback;

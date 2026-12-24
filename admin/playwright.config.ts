@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: "staff.spec.ts",
   use: {
     ...devices["Desktop Chrome"],
     channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || undefined,

@@ -4,7 +4,7 @@ import { CommandError } from "./errors.ts";
 import { retryWithSameKey } from "./idempotency.ts";
 import { isErrorCode, validateResponse } from "./validate.ts";
 
-function databaseUrl(value: string): URL {
+function databaseUrl(value: string, loginPattern = /^edge_command(?:\.[a-z0-9]+)?$/): URL {
   let url: URL;
   try {
     url = new URL(value);
@@ -13,7 +13,7 @@ function databaseUrl(value: string): URL {
   }
   if (
     !["postgres:", "postgresql:"].includes(url.protocol) ||
-    !/^edge_command(?:\.[a-z0-9]+)?$/.test(url.username) || !url.hostname ||
+    !loginPattern.test(url.username) || !url.hostname ||
     !url.password
   ) {
     throw new Error("Edge commands require a dedicated database login");
@@ -28,6 +28,32 @@ export function connectCommandDatabase(
   const url = databaseUrl(connectionString);
   const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
   // The URI supplies the endpoint and login. Keep pool and TLS options here.
+  url.search = "";
+  return postgres(url.toString(), {
+    ssl: loopback ? false : {
+      rejectUnauthorized: true,
+      ca: rootCertificateBase64 === undefined
+        ? undefined
+        : atob(rootCertificateBase64),
+    },
+    prepare: false,
+    max: 1,
+    max_pipeline: 1,
+    connect_timeout: 5,
+    idle_timeout: 20,
+    queue_timeout: 5,
+    fetch_types: false,
+  });
+}
+
+// Provider callbacks use a separate database role so a compromised callback
+// cannot invoke user commands. It still uses the same TLS and pool settings.
+export function connectVerificationDatabase(
+  connectionString: string,
+  rootCertificateBase64?: string,
+) {
+  const url = databaseUrl(connectionString, /^edge_verification$/);
+  const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
   url.search = "";
   return postgres(url.toString(), {
     ssl: loopback ? false : {

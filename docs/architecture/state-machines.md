@@ -31,6 +31,8 @@ Legend — Actor: **C** Client who owns the booking · **B(p)** brand member hol
 
 Disputes (`booking.reportDispute`) do not change `booking_status`; they create `booking_disputes` (`OPEN` → `UNDER_REVIEW` → `RESOLVED`/`REJECTED`) and freeze review eligibility while open.
 
+The no-show grace uses `no_show_grace_minutes` and defaults to 30 minutes after the scheduled start. For a booking marked `NO_SHOW`, the client's dispute window starts when the brand records the no-show. It uses `service_completion_dispute_window_hours`, which defaults to 72 hours. Either party can report a dispute using one of the supported reason codes.
+
 ### A.2 `deposit_status`
 
 | From → To | Command | Actor | Notes |
@@ -43,15 +45,23 @@ Disputes (`booking.reportDispute`) do not change `booking_status`; they create `
 | `VERIFIED_MANUALLY`/`FAILED_OR_DISPUTED` → `REFUND_PENDING` | `booking.refundEvent(REFUND_PENDING)` | B(`DEPOSITS_VERIFY`) | after cancellation per policy, or dispute resolution |
 | `REFUND_PENDING` → `REFUNDED` | `booking.refundEvent(REFUNDED)` | B marks sent; C acknowledges; TS may close on dispute | never claims bank verification |
 
+Both commands take the booking ID and booking version. `payload.event` selects the deposit or refund transition. The successful response returns the new deposit state and booking version. `MARKED_SENT` accepts the optional `payload.reference` (60 characters maximum), visible to the booking client and authorized deposit staff.
+
+Cancellation-based refunds read `refund_rules.on_cancellation` on the booking's policy version. The corresponding `CANCELLED_BY_CLIENT` or `CANCELLED_BY_BUSINESS` key must explicitly contain the JSON boolean `true`. For a dispute-based refund, the brand supplies `payload.dispute_id` for a dispute on this booking resolved with `REFUND_DUE`. The `REFUNDED` transition records who made the manual confirmation. A moderation closure supplies the linked dispute ID and requires AAL2 and live `MODERATION_DECIDE` permission.
+
 ### A.3 Reschedule rule [proposed default, OD-17]
 Business can reschedule any `CONFIRMED` booking. A Client can self-reschedule only if (a) the original booking had `requires_approval_snapshot = false`, (b) `now` is before the policy snapshot's reschedule cutoff, (c) the new slot is available — executed atomically; otherwise the UI offers cancel (per policy) or WhatsApp contact.
+
+Client self-reschedule reads the nonnegative integer `reschedule_rules.cutoff_minutes` from the booked policy version. The cutoff is measured before the current scheduled start. The move keeps the booked item schedule, buffers and assigned resources, and checks them against current branch hours, blocks and other reservations. The only new input is `payload.start_at_utc`.
+
+Client cancellation requires `cancellation_rules.client_allowed = true` on the booked policy version. The optional nonnegative integer `cancellation_rules.cutoff_minutes` defaults to zero. A brand cancellation requires `payload.reason_code`. The cancel response includes `deposit_consequence` in the JSON string in `next_action`.
 
 ### A.4 Hold (`resource_reservations` with `TEMP_HOLD`)
 
 `ACTIVE` → `CONSUMED` (confirmation) · `ACTIVE` → `RELEASED` (cancel/reject) · `ACTIVE` → `EXPIRED` (TTL, evaluated under resource lock before any overlap check; cron only cleans up). `CONSUMED`/`EXPIRED`/`RELEASED` never count toward capacity (PRD FR-BO04 paragraph).
 
 ### A.5 Service review eligibility (FR-R02, FR-R03)
-`review_eligible_at` is set only when: `booking_origin ∈ {MARKETPLACE_DISCOVERY, BRAND_SHARE_LINK}` **and** `client_user_id` not null **and** status = `COMPLETED` **and** (client acknowledged completion **or** `completed_at + service_completion_dispute_window_hours` passed with no open dispute). `MANUAL_EXTERNAL` is never eligible. One review per booking.
+`review_eligible_at` requires a `COMPLETED` booking from `MARKETPLACE_DISCOVERY` or `BRAND_SHARE_LINK` with a client account. It becomes eligible when the client acknowledges completion or the configured completion dispute window elapses. An `OPEN` or `UNDER_REVIEW` dispute clears eligibility in either case. One review per booking.
 
 ---
 
@@ -108,6 +118,8 @@ Material edits to a `PUBLISHED` casting that was reviewed create a new `revision
 
 No application state reserves time (FR-CL09).
 
+`retention.rebookCollaboration` starts a separate invite-only session and unsigned draft for the same brand and model. Model-initiated drafts require an authorized brand publisher. Rebook invitations become visible and count toward the brand's invitation quota after the casting passes its publication rules. The new agreement follows the standard offer, approval and confirmation commands.
+
 ### C.3 `agreement_status`
 
 | From → To | Trigger | Guards / effects |
@@ -136,13 +148,15 @@ Eligibility & verification failures return `ELIGIBILITY_PENDING`, `CONFIRMATION_
 |---|---|---|
 | `fulfillment_status` | `OPEN` → `DELIVERY_PENDING` (session completed and deliverables owed); after session completion `OPEN` or `DELIVERY_PENDING` → `FULFILLED` when all deliverables are `RECEIVED`/`WAIVED` (true when none are owed) and payment is `RECEIVED_CONFIRMED`/`NOT_APPLICABLE` · any → `DISPUTED` (dispute opened) → `CLOSED_BY_RESOLUTION` (TS decision) | derived by SQL from deliverables + payment + disputes; never set by a single party's click |
 | `deliverable_status` | `AWAITING_DELIVERY` → `LINK_SUBMITTED` (owing party, https URL) → `RECEIVED` / `REVISION_REQUESTED` (receiving party) → `LINK_SUBMITTED` … · any → `DISPUTED` · `AWAITING_DELIVERY` → `WAIVED` (receiving party) | |
-| `payment_status` | `NOT_APPLICABLE` (TFP with no cash) · `AWAITING_PAYMENT` → `MARKED_SENT` (**payer only**) → `RECEIVED_CONFIRMED` (**payee only**) · `MARKED_SENT` → `DISPUTED` (payee) · `DISPUTED`/`RECEIVED_CONFIRMED` → `REFUND_PENDING` → `REFUNDED` (per resolution) | UI copy: "manual acknowledgement, not bank verification" (FR-CL13) |
+| `payment_status` | `NOT_APPLICABLE` (TFP with no cash) · `AWAITING_PAYMENT` → `MARKED_SENT` (**payer only**) → `RECEIVED_CONFIRMED` (**payee only**) · `MARKED_SENT` → `DISPUTED` (payee) · `DISPUTED`/`RECEIVED_CONFIRMED` → `REFUND_PENDING` (TS decision) → `REFUNDED` (original payer acknowledges the refund) | Payment is recorded as «إقرار يدوي» (FR-CL13) |
 | `dispute_status` | `OPEN` → `UNDER_REVIEW` (TS assigned) → `RESOLVED` / `REJECTED` with `resolution_code` | owner of a report cannot decide it |
 
+An open or under-review dispute keeps fulfillment disputed until the last active dispute closes. A capacity dispute retains existing slots and resources. An explicit cancellation in a Trust & Safety decision releases the model slot, and the shared reservation is released when no confirmed participant still occupies it.
+
 ### C.6 Collaboration review gate (FR-R05, AT-39)
-For each agreement that was `CONFIRMED` at session completion (cancelled agreements never qualify):
-`eligible_at = earliest of` (a) `session_status = SESSION_COMPLETED` **and** `fulfillment_status ∈ {FULFILLED, CLOSED_BY_RESOLUTION}`, (b) `session.ends_at + collab_review_max_wait_days` with no open dispute where `affects_reviews`.
-Reviews are `SUBMITTED_HIDDEN` until both parties submit or `eligible_at + collab_review_blind_days`; an affecting dispute sets `FROZEN_BY_DISPUTE` until a TS decision, escalated after `collab_dispute_escalation_days`.
+Eligibility requires participation confirmed by actual session completion and excludes cancelled agreements. After completion, eligibility opens when fulfillment reaches `FULFILLED` or `CLOSED_BY_RESOLUTION`, or when `session.ends_at + collab_review_max_wait_days` is reached, whichever qualifies first. An affecting dispute that covers the opening delays eligibility until the blocker clears.
+
+Both parties share the deadline `eligible_at + collab_review_blind_days`. Reviews stay `SUBMITTED_HIDDEN` until both parties submit or that deadline arrives. An open or under-review dispute with `affects_reviews` freezes publication without moving a deadline that already opened. The scheduled sweep publishes due unpaired reviews and creates one moderation case per affecting dispute after `collab_dispute_escalation_days`.
 
 ---
 

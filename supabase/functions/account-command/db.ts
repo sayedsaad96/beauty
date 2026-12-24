@@ -14,6 +14,16 @@ type Statement = (
 
 const statements = new Map<string, Statement>([
   [
+    "model.register",
+    (tx, body) =>
+      tx`select command.model_register(${body}::text::jsonb) as response`,
+  ],
+  [
+    "model.updateProfile",
+    (tx, body) =>
+      tx`select command.model_update_profile(${body}::text::jsonb) as response`,
+  ],
+  [
     "account.updateProfile",
     (tx, body) =>
       tx`select command.account_update_profile(${body}::text::jsonb) as response`,
@@ -27,6 +37,11 @@ const statements = new Map<string, Statement>([
     "account.requestDeletion",
     (tx, body) =>
       tx`select command.account_request_deletion(${body}::text::jsonb) as response`,
+  ],
+  [
+    "account.requestDataExport",
+    (tx, body) =>
+      tx`select command.account_request_data_export(${body}::text::jsonb) as response`,
   ],
   [
     "account.registerPushDevice",

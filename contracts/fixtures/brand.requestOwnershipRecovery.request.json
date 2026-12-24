@@ -1,0 +1,20 @@
+{
+  "command": "brand.requestOwnershipRecovery",
+  "request_id": "80900000-0000-4000-8000-000000000002",
+  "idempotency_key": "80900000-0000-4000-8000-000000000003",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "brand_slug": "recovery-fixture",
+    "evidence_refs": [
+      {
+        "type": "BRAND_OWNERSHIP",
+        "reference": "Registration ref 123"
+      },
+      {
+        "type": "PREVIOUS_BRAND_CONTROL",
+        "reference": "Verified store record 987"
+      }
+    ]
+  }
+}

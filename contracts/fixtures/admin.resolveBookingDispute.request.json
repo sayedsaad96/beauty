@@ -1,0 +1,13 @@
+{
+  "command": "admin.resolveBookingDispute",
+  "request_id": "90600000-0000-4000-8000-000000000110",
+  "idempotency_key": "90600000-0000-4000-8000-000000000111",
+  "aggregate_id": "90600000-0000-4000-8000-000000000112",
+  "expected_version": 4,
+  "payload": {
+    "dispute_id": "90600000-0000-4000-8000-000000000113",
+    "action": "RESOLVE",
+    "reason_text": "The available evidence supports a refund recommendation.",
+    "resolution_code": "REFUND_DUE"
+  }
+}

@@ -48,7 +48,7 @@ export function AdminAuthProvider({
   adapter: providedAdapter,
   idleTimeoutMs = ADMIN_IDLE_TIMEOUT_MS,
   idleWarningMs = ADMIN_IDLE_WARNING_MS,
-  now = () => Date.now(),
+  now = Date.now,
 }: AdminAuthProviderProps) {
   const adapter = useMemo(
     () => providedAdapter ?? createSupabaseAuthAdapter(),
@@ -77,6 +77,7 @@ export function AdminAuthProvider({
     try {
       const hasSession = await adapter.hasActiveSession();
       if (!hasSession) {
+        lastMfaVerifiedAtRef.current = null;
         setAdminMe(null);
         setVerifiedFactorId(null);
         setForbiddenRequestId(null);
@@ -141,6 +142,7 @@ export function AdminAuthProvider({
     const unsubscribe = adapter.subscribeAuthChanges((event) => {
       if (!active) return;
       if (event === "SIGNED_OUT") {
+        lastMfaVerifiedAtRef.current = null;
         setAdminMe(null);
         setVerifiedFactorId(null);
         setIdleWarningSecondsLeft(null);
@@ -229,6 +231,7 @@ export function AdminAuthProvider({
   const signIn = useCallback(
     async (email: string, password: string) => {
       manualSignOutRef.current = false;
+      lastMfaVerifiedAtRef.current = null;
       const result = await adapter.signInWithPassword(email.trim(), password);
       if (result.ok) {
         await evaluateSession();

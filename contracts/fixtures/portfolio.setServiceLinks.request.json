@@ -1,0 +1,12 @@
+{
+  "command": "portfolio.setServiceLinks",
+  "request_id": "20800000-0000-4000-8000-000000000021",
+  "idempotency_key": "20800000-0000-4000-8000-000000000031",
+  "aggregate_id": "20800000-0000-4000-8000-000000000004",
+  "expected_version": 1,
+  "payload": {
+    "branch_service_ids": [
+      "20800000-0000-4000-8000-000000000003"
+    ]
+  }
+}

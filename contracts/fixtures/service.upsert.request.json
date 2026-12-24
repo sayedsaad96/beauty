@@ -1,0 +1,11 @@
+{
+  "command": "service.upsert",
+  "request_id": "20600000-0000-4000-8000-000000000024",
+  "idempotency_key": "20600000-0000-4000-8000-000000000044",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "category_id": "20600000-0000-4000-8000-000000000014",
+    "name": "Bridal makeup"
+  }
+}

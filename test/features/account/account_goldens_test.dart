@@ -30,6 +30,13 @@ class _StubAccountRepo implements AccountRepository {
   );
 
   @override
+  Future<Result<bool, AuthOtpError>> sendPhoneChangeReauth() async =>
+      const Result.success(true);
+  @override
+  Future<Result<bool, AuthOtpError>> verifyPhoneChangeReauth(
+    String code,
+  ) async => const Result.success(true);
+  @override
   Future<Result<bool, AuthOtpError>> initiatePhoneChange(
     String newPhoneE164,
   ) async => const Result.success(true);

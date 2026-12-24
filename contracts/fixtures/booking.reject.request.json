@@ -1,0 +1,11 @@
+{
+  "command": "booking.reject",
+  "request_id": "30600000-0000-4000-8000-000000000012",
+  "idempotency_key": "30600000-0000-4000-8000-000000000022",
+  "aggregate_id": "30600000-0000-4000-8000-000000000002",
+  "expected_version": 1,
+  "payload": {
+    "reason_code": "UNAVAILABLE",
+    "alternative_slots_text": "Another day is available"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/portfolio.publish.request.json",
+  "allOf": [
+    { "$ref": "https://beauty.invalid/contracts/envelope.request.json" }
+  ],
+  "type": "object",
+  "properties": {
+    "command": { "const": "portfolio.publish" },
+    "aggregate_id": { "$ref": "#/$defs/uuid" },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999999
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "source": { "const": "COLLABORATION" },
+            "agreement_version_ids": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 30,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/uuid" }
+            },
+            "photographer_rights_declared": { "const": true }
+          },
+          "required": [
+            "source",
+            "agreement_version_ids",
+            "photographer_rights_declared"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "source": { "const": "SELF_DECLARATION" },
+            "legal_document_id": { "$ref": "#/$defs/uuid" },
+            "all_subjects_consented": { "const": true },
+            "photographer_rights_declared": { "const": true }
+          },
+          "required": [
+            "legal_document_id",
+            "all_subjects_consented",
+            "photographer_rights_declared"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    }
+  }
+}

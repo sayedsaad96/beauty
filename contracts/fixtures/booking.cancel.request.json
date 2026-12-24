@@ -1,0 +1,10 @@
+{
+  "command": "booking.cancel",
+  "request_id": "39000000-0000-4000-8000-000000000001",
+  "idempotency_key": "39000000-0000-4000-8000-000000000003",
+  "aggregate_id": "39000000-0000-4000-8000-000000000002",
+  "expected_version": 2,
+  "payload": {
+    "reason_code": "BUSINESS_UNAVAILABLE"
+  }
+}

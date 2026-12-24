@@ -1,0 +1,17 @@
+{
+  "command": "branch.setHours",
+  "request_id": "20600000-0000-4000-8000-000000000022",
+  "idempotency_key": "20600000-0000-4000-8000-000000000042",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "branch_id": "20600000-0000-4000-8000-000000000011",
+    "intervals": [
+      {
+        "weekday": 1,
+        "opens_at": "10:00",
+        "closes_at": "18:00"
+      }
+    ]
+  }
+}

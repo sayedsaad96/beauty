@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/casting.close.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "state": {
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "CLOSED",
+        "CANCELLED"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

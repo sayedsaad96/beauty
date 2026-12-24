@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/booking.cancel.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "next_action": {
+      "description": "On success, a JSON string with deposit_consequence equal to NONE, REFUND_DUE or DEPOSIT_RETAINED."
+    },
+    "state": {
+      "enum": [
+        "CANCELLED_BY_CLIENT",
+        "CANCELLED_BY_BUSINESS"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    }
+  }
+}

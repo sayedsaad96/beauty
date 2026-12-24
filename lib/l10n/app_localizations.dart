@@ -2670,6 +2670,30 @@ abstract class AppLocalizations {
   /// **'الرقم الحالي'**
   String get accountPhoneChangeCurrentLabel;
 
+  /// No description provided for @accountPhoneReauthIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأمان حسابكِ، تحققي أولاً من رقمكِ الحالي قبل تغييره.'**
+  String get accountPhoneReauthIntro;
+
+  /// No description provided for @accountPhoneReauthSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رمز التحقق للرقم الحالي'**
+  String get accountPhoneReauthSend;
+
+  /// No description provided for @accountPhoneReauthHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخلي رمز التحقق المرسل للرقم الحالي'**
+  String get accountPhoneReauthHeading;
+
+  /// No description provided for @accountPhoneReauthConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الرقم الحالي'**
+  String get accountPhoneReauthConfirm;
+
   /// No description provided for @accountPhoneChangeIntro.
   ///
   /// In ar, this message translates to:
@@ -2909,6 +2933,306 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اطّلعي على أحدث الإصدارات المنشورة للوثائق والسياسات.'**
   String get accountLegalHubSubtitle;
+
+  /// No description provided for @booking_requested.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب الحجز.'**
+  String get booking_requested;
+
+  /// No description provided for @booking_confirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد الحجز.'**
+  String get booking_confirmed;
+
+  /// No description provided for @booking_rejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض طلب الحجز.'**
+  String get booking_rejected;
+
+  /// No description provided for @booking_awaiting_deposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجز في انتظار العربون.'**
+  String get booking_awaiting_deposit;
+
+  /// No description provided for @booking_deposit_marked_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل إرسال العربون.'**
+  String get booking_deposit_marked_sent;
+
+  /// No description provided for @booking_deposit_verified_manually.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التحقق من العربون.'**
+  String get booking_deposit_verified_manually;
+
+  /// No description provided for @booking_deposit_failed_or_disputed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج حالة العربون إلى مراجعة.'**
+  String get booking_deposit_failed_or_disputed;
+
+  /// No description provided for @booking_refund_pending.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد العربون قيد المتابعة.'**
+  String get booking_refund_pending;
+
+  /// No description provided for @booking_refund_marked_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل إرسال الاسترداد.'**
+  String get booking_refund_marked_sent;
+
+  /// No description provided for @booking_refund_acknowledged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد استلام الاسترداد.'**
+  String get booking_refund_acknowledged;
+
+  /// No description provided for @booking_refund_closed_by_moderation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق متابعة الاسترداد.'**
+  String get booking_refund_closed_by_moderation;
+
+  /// No description provided for @booking_expired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلة الحجز.'**
+  String get booking_expired;
+
+  /// No description provided for @booking_rescheduled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير موعد الحجز.'**
+  String get booking_rescheduled;
+
+  /// No description provided for @booking_cancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الحجز.'**
+  String get booking_cancelled;
+
+  /// No description provided for @booking_completed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل الحجز.'**
+  String get booking_completed;
+
+  /// No description provided for @booking_no_show.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل عدم الحضور.'**
+  String get booking_no_show;
+
+  /// No description provided for @booking_client_ack_completion.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد إتمام الحجز.'**
+  String get booking_client_ack_completion;
+
+  /// No description provided for @booking_dispute_opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم فتح نزاع بخصوص الحجز.'**
+  String get booking_dispute_opened;
+
+  /// No description provided for @booking_dispute_resolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق نزاع الحجز.'**
+  String get booking_dispute_resolved;
+
+  /// No description provided for @booking_review_available.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك الآن تقييم الحجز.'**
+  String get booking_review_available;
+
+  /// No description provided for @casting_application_changed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث طلب المشاركة أو الدعوة.'**
+  String get casting_application_changed;
+
+  /// No description provided for @collaboration_terms_changed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث عرض التعاون.'**
+  String get collaboration_terms_changed;
+
+  /// No description provided for @collaboration_agreement_confirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد اتفاق التعاون.'**
+  String get collaboration_agreement_confirmed;
+
+  /// No description provided for @collaboration_agreement_cancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء اتفاق التعاون.'**
+  String get collaboration_agreement_cancelled;
+
+  /// No description provided for @collaboration_agreement_amendment_applied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تطبيق تعديل اتفاق التعاون.'**
+  String get collaboration_agreement_amendment_applied;
+
+  /// No description provided for @collaboration_agreement_amendment_proposed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هناك تعديل مقترح لاتفاق التعاون.'**
+  String get collaboration_agreement_amendment_proposed;
+
+  /// No description provided for @collaboration_dispute_opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم فتح نزاع بخصوص التعاون.'**
+  String get collaboration_dispute_opened;
+
+  /// No description provided for @collaboration_dispute_resolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق نزاع التعاون.'**
+  String get collaboration_dispute_resolved;
+
+  /// No description provided for @collaboration_reviews_published.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر تقييمات التعاون.'**
+  String get collaboration_reviews_published;
+
+  /// No description provided for @collaboration_payment_changed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة الدفع في التعاون.'**
+  String get collaboration_payment_changed;
+
+  /// No description provided for @collaboration_deliverable_changed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة التسليم في التعاون.'**
+  String get collaboration_deliverable_changed;
+
+  /// No description provided for @collaboration_review_available.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك الآن تقييم التعاون.'**
+  String get collaboration_review_available;
+
+  /// No description provided for @collaboration_session_cancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء جلسة التعاون.'**
+  String get collaboration_session_cancelled;
+
+  /// No description provided for @collaboration_session_completed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت جلسة التعاون.'**
+  String get collaboration_session_completed;
+
+  /// No description provided for @collaboration_session_amendment_applied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تطبيق تعديل موعد الجلسة.'**
+  String get collaboration_session_amendment_applied;
+
+  /// No description provided for @collaboration_session_amendment_proposed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هناك تعديل مقترح لموعد الجلسة.'**
+  String get collaboration_session_amendment_proposed;
+
+  /// No description provided for @verification_succeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التحقق من الحساب.'**
+  String get verification_succeeded;
+
+  /// No description provided for @verification_failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هناك تحديث لنتيجة التحقق.'**
+  String get verification_failed;
+
+  /// No description provided for @notification_push_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيوتي'**
+  String get notification_push_title;
+
+  /// No description provided for @notification_push_body.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك تحديث جديد في بيوتي.'**
+  String get notification_push_body;
+
+  /// No description provided for @brand_ownership_recovery_completed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت مراجعة استرداد ملكية البراند.'**
+  String get brand_ownership_recovery_completed;
+
+  /// No description provided for @booking_reminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترب موعد الحجز.'**
+  String get booking_reminder;
+
+  /// No description provided for @booking_deposit_hold_expiring.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة دفع العربون قاربت على الانتهاء.'**
+  String get booking_deposit_hold_expiring;
+
+  /// No description provided for @collaboration_session_reminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترب موعد جلسة التعاون.'**
+  String get collaboration_session_reminder;
+
+  /// No description provided for @collaboration_deliverable_due.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترب موعد تسليم التعاون.'**
+  String get collaboration_deliverable_due;
+
+  /// No description provided for @safety_case_decided.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتّخذ فريق السلامة قرارًا بشأن الحالة.'**
+  String get safety_case_decided;
+
+  /// No description provided for @collaboration_verification_required.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلزم التحقق من الهوية قبل تأكيد التعاون.'**
+  String get collaboration_verification_required;
+
+  /// No description provided for @collaboration_approvals_complete.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت الموافقة على شروط التعاون.'**
+  String get collaboration_approvals_complete;
+
+  /// No description provided for @casting_invitation_received.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك دعوة جديدة للمشاركة.'**
+  String get casting_invitation_received;
+
+  /// No description provided for @safety_account_restriction_lifted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفع التقييد عن حسابك.'**
+  String get safety_account_restriction_lifted;
 }
 
 class _AppLocalizationsDelegate

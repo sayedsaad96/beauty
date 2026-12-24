@@ -1,0 +1,15 @@
+{
+  "command": "portfolio.upsertItem",
+  "request_id": "20800000-0000-4000-8000-000000000020",
+  "idempotency_key": "20800000-0000-4000-8000-000000000030",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "brand_id": "20800000-0000-4000-8000-000000000001",
+    "media_asset_id": "20800000-0000-4000-8000-000000000002",
+    "title": "Bridal look",
+    "caption": null,
+    "category_id": null,
+    "sort": 0
+  }
+}

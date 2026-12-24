@@ -1,0 +1,11 @@
+{
+  "command": "admin.emergencyWithdraw",
+  "request_id": "91300000-0000-4000-8000-000000000010",
+  "idempotency_key": "91300000-0000-4000-8000-000000000020",
+  "aggregate_id": "91300000-0000-4000-8000-000000000030",
+  "expected_version": 1,
+  "payload": {
+    "action": "DISABLE_FLAG",
+    "reason_text": "Pause registration in the synthetic incident."
+  }
+}

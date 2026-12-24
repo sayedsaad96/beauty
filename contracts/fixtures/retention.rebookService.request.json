@@ -1,0 +1,12 @@
+{
+  "command": "retention.rebookService",
+  "request_id": "40900000-0000-4000-8000-000000000001",
+  "idempotency_key": "40900000-0000-4000-8000-000000000002",
+  "aggregate_id": null,
+  "expected_version": null,
+  "payload": {
+    "source_type": "BOOKING",
+    "source_id": "40900000-0000-4000-8000-000000000003",
+    "date": "2026-12-29"
+  }
+}

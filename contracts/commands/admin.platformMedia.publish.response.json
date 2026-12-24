@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.platformMedia.publish.response.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.response.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "state": {
+      "enum": [
+        "PUBLISHED"
+      ]
+    },
+    "version": {
+      "const": 1
+    },
+    "next_action": {
+      "type": "null"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "command": "branch.setCoverage",
+  "request_id": "20600000-0000-4000-8000-000000000023",
+  "idempotency_key": "20600000-0000-4000-8000-000000000043",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "branch_id": "20600000-0000-4000-8000-000000000011",
+    "zones": [
+      {
+        "area_id": "20600000-0000-4000-8000-000000000017",
+        "travel_fee": 50,
+        "travel_buffer_min": 20
+      }
+    ]
+  }
+}

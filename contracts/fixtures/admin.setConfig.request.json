@@ -1,0 +1,12 @@
+{
+  "command": "admin.setConfig",
+  "request_id": "91100000-0000-4000-8000-000000000101",
+  "idempotency_key": "91100000-0000-4000-8000-000000000111",
+  "aggregate_id": null,
+  "expected_version": 1,
+  "payload": {
+    "key": "booking_request_ttl_hours",
+    "value": 48,
+    "reason_text": "Adjust the synthetic pilot booking window."
+  }
+}

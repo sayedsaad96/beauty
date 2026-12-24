@@ -1,0 +1,18 @@
+{
+  "command": "resource.setCapacityRules",
+  "request_id": "20600000-0000-4000-8000-000000000028",
+  "idempotency_key": "20600000-0000-4000-8000-000000000048",
+  "aggregate_id": "20600000-0000-4000-8000-000000000010",
+  "expected_version": null,
+  "payload": {
+    "branch_id": "20600000-0000-4000-8000-000000000011",
+    "branch_service_id": "20600000-0000-4000-8000-000000000013",
+    "rules": [
+      {
+        "resource_type": "STATION",
+        "resource_id": "20600000-0000-4000-8000-000000000015",
+        "units_per_quantity": 1
+      }
+    ]
+  }
+}

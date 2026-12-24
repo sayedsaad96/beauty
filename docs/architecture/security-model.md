@@ -77,7 +77,8 @@ A manager can never grant a permission they do not hold, and never modify their 
 | `collaboration_reviews` | — | — | S own (published or own submissions) | S own | S |
 | `user_saves`, `engagement_preferences`, `notifications` (W `read_at`), `user_blocks`, `user_consents` | — | S own | — | S own | S (no marketing export) |
 | `content_reports` | — | S own (status) | S own | S own | S |
-| `moderation_cases`, `audit_events`, `admin_*`, `campaign_*`, `promotion_grants`, `benefit_bundles` (drafts), `feature_flags` (raw), `app_config` (raw) | — | — | grants for own brand only (`promotion_grants`, `subscription_states`) | — | S/W via `ops-command` |
+| `moderation_cases`, `admin_*`, `campaign_*`, `promotion_grants`, `benefit_bundles` (drafts), `feature_flags` (raw), `app_config` (raw) | — | — | grants for own brand only (`promotion_grants`, `subscription_states`) | — | S/W via `ops-command` |
+| `audit_events` (append-only store) | — | — | — | — | AAL2 with `AUDIT_READ` can search the minimized projection |
 | `private.*` | — | — | — | — | — (Edge only) |
 
 Every UPDATE policy has both `USING` and `WITH CHECK`. Views use `security_invoker = true`. Public views read dedicated publishable-only projection tables with SELECT and RLS for anon and authenticated; direct reads expose the same safe data. Raw source access remains restricted. Source mutations synchronously maintain all affected projections in the same transaction, including removal on unpublish, restriction or rights withdrawal; reads see committed snapshots. Test direct tables and views, visibility transitions, rollback and concurrent read/commit. `pg_graphql` is disabled or its schema not exposed (DOC-35). Realtime publication contains only `notifications`.

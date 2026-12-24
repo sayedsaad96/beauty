@@ -8,6 +8,9 @@ import responseEnvelope from "../../../contracts/schemas/envelope.response.json"
 import errorSchema from "../../../contracts/schemas/error.json" with {
   type: "json",
 };
+import collaborationTerms from "../../../contracts/schemas/collaboration-terms.json" with {
+  type: "json",
+};
 import type {
   CommandFailure,
   CommandRequest,
@@ -21,7 +24,7 @@ export type CommandResponse = CommandSuccess | CommandFailure;
 export type RequestValidator = ValidateFunction<RequestBody>;
 
 const validator = new Ajv2020({ strict: true });
-validator.addSchema([requestEnvelope, responseEnvelope, errorSchema]);
+validator.addSchema([requestEnvelope, responseEnvelope, errorSchema, collaborationTerms]);
 const responseValidator = validator.compile<CommandResponse>({
   $ref: responseEnvelope.$id,
 });

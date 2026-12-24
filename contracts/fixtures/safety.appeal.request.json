@@ -1,0 +1,10 @@
+{
+  "command": "safety.appeal",
+  "request_id": "80400000-0000-4000-8000-000000000002",
+  "idempotency_key": "80400000-0000-4000-8000-000000000003",
+  "aggregate_id": "80400000-0000-4000-8000-000000000001",
+  "expected_version": null,
+  "payload": {
+    "note": "Synthetic statement"
+  }
+}

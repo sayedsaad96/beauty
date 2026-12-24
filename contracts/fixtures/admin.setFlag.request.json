@@ -1,0 +1,11 @@
+{
+  "command": "admin.setFlag",
+  "request_id": "91100000-0000-4000-8000-000000000100",
+  "idempotency_key": "91100000-0000-4000-8000-000000000110",
+  "aggregate_id": "91100000-0000-4000-8000-000000000120",
+  "expected_version": 1,
+  "payload": {
+    "enabled": false,
+    "reason_text": "Pause registration in the synthetic pilot."
+  }
+}

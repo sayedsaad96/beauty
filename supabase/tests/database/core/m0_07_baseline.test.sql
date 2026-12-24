@@ -25,7 +25,25 @@ select ok(not has_schema_privilege('anon', 'authz', 'usage')
 select ok(has_schema_privilege('edge_command', 'command', 'usage') and not has_schema_privilege('edge_command', 'command', 'create'), 'edge role has only command schema usage');
 select ok(not has_schema_privilege('edge_command', 'private', 'usage') and not has_schema_privilege('edge_command', 'authz', 'usage'), 'edge role lacks private and authz usage');
 select ok((select not rolcanlogin and not rolinherit from pg_roles where rolname = 'edge_command'), 'edge role is NOLOGIN NOINHERIT');
-select ok(not has_function_privilege('anon', 'public.ar_normalize(text)', 'execute') and not has_function_privilege('authenticated', 'public.ar_normalize(text)', 'execute') and not has_function_privilege('edge_command', 'public.ar_normalize(text)', 'execute'), 'normalizer requires an explicit execute grant');
+with discovery as (
+  select exists (
+    select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'search_catalog'
+  ) as enabled
+)
+select ok(
+  not exists (
+    select 1 from pg_proc p,
+      lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) acl
+    where p.oid = 'public.ar_normalize(text)'::regprocedure
+      and acl.grantee = 0 and acl.privilege_type = 'EXECUTE'
+  )
+  and not has_function_privilege('edge_command', 'public.ar_normalize(text)', 'execute')
+  and not has_function_privilege('service_role', 'public.ar_normalize(text)', 'execute')
+  and has_function_privilege('anon', 'public.ar_normalize(text)', 'execute') = discovery.enabled
+  and has_function_privilege('authenticated', 'public.ar_normalize(text)', 'execute') = discovery.enabled,
+  'normalizer is granted only to discovery callers after search is installed'
+) from discovery;
 select ok(not has_function_privilege('anon', 'public.raise_command_error(text,text)', 'execute') and not has_function_privilege('authenticated', 'public.raise_command_error(text,text)', 'execute') and not has_function_privilege('edge_command', 'public.raise_command_error(text,text)', 'execute'), 'error helper is not directly executable by clients or edge role');
 select ok(not (select prosecdef from pg_proc where oid = 'public.raise_command_error(text,text)'::regprocedure), 'error helper is security invoker');
 

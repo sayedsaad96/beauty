@@ -73,12 +73,24 @@ create temporary table initial_profile_version as select version from public.pro
 select is((select result_state from pg_temp.identity_probe('authenticated', $$update public.profiles set display_name = 'A' where user_id = '10000000-0000-4000-8000-000000000001'$$)), '23514', 'display name rejects values shorter than two characters');
 select is((select result_value from pg_temp.identity_probe('authenticated', $$update public.profiles set display_name = 'Client A' where user_id = '10000000-0000-4000-8000-000000000001' returning display_name$$)), 'Client A', 'user updates own display name');
 select ok((select p.version > i.version from public.profiles p cross join initial_profile_version i where p.user_id = '10000000-0000-4000-8000-000000000001'), 'changing profile advances its version');
+do $$
+begin
+  if to_regclass('public.media_assets') is not null then
+    insert into public.media_assets(id,owner_type,owner_id,bucket,path_full,path_thumb,mime,bytes,width,height,status)
+    values ('10000000-0000-4000-8000-000000000101','USER','10000000-0000-4000-8000-000000000001',
+      'private-media','test/identity/avatar-full','test/identity/avatar-thumb','image/webp',100,100,100,'READY');
+  end if;
+end;
+$$;
 select is((select result_value from pg_temp.identity_probe('authenticated', $$update public.profiles set avatar_media_id = '10000000-0000-4000-8000-000000000101' where user_id = '10000000-0000-4000-8000-000000000001' returning avatar_media_id$$)), '10000000-0000-4000-8000-000000000101', 'user updates own avatar');
 select is((select result_value from pg_temp.identity_probe('authenticated', $$update public.profiles set display_name = 'intrusion' where user_id = '10000000-0000-4000-8000-000000000002' returning display_name$$)), null, 'user cannot update another profile');
 select is((select display_name from public.profiles where user_id = '10000000-0000-4000-8000-000000000002'), null, 'other profile remains unchanged');
 select is((select result_state from pg_temp.identity_probe('authenticated', $$update public.profiles set account_status = 'ACTIVE' where user_id = '10000000-0000-4000-8000-000000000001'$$)), '42501', 'account status is not client editable');
 select is((select result_state from pg_temp.identity_probe('authenticated', $$update public.profiles set phone_e164 = '+201000000000' where user_id = '10000000-0000-4000-8000-000000000001'$$)), '42501', 'phone is not client editable');
-select is((select result_value from pg_temp.identity_probe('authenticated', $$select row_to_json(v)::jsonb = '{"is_client":true,"brand_memberships":[],"is_model":false,"is_admin":false}'::jsonb from public.v_my_capabilities v$$)), 'true', 'capabilities ignore auth metadata and informational roles');
+select is((select result_value from pg_temp.identity_probe('authenticated', $$
+  select is_client and brand_memberships = '[]'::jsonb and not is_model and not is_admin
+  from public.v_my_capabilities
+$$)), 'true', 'capabilities ignore auth metadata and informational roles');
 select ok((select reloptions @> array['security_invoker=true'] from pg_class where oid = 'public.v_my_capabilities'::regclass), 'capabilities view uses invoker security');
 select ok(not exists(select 1 from pg_policies where schemaname in ('public','private') and (coalesce(qual,'') || coalesce(with_check,'')) ilike '%raw_user_meta_data%'), 'policies do not trust user metadata');
 
@@ -97,7 +109,10 @@ select is((select result_value from pg_temp.identity_probe('authenticated', $$se
 select is((select result_value from pg_temp.identity_probe('authenticated', $$select count(*) from public.user_blocks where blocker_user_id = '10000000-0000-4000-8000-000000000002'$$)), '1', 'user B sees their outbound block');
 update public.profiles set account_status = 'SUSPENDED' where user_id = '10000000-0000-4000-8000-000000000002';
 select is((select result_value from pg_temp.identity_probe('authenticated', $$select authz.auth_is_active()$$)), 'false', 'inactive profile fails active helper');
-select is((select result_value from pg_temp.identity_probe('authenticated', $$select row_to_json(v)::jsonb = '{"is_client":false,"brand_memberships":[],"is_model":false,"is_admin":false}'::jsonb from public.v_my_capabilities v$$)), 'true', 'inactive profile retains its capability row with access disabled');
+select is((select result_value from pg_temp.identity_probe('authenticated', $$
+  select not is_client and brand_memberships = '[]'::jsonb and not is_model and not is_admin
+  from public.v_my_capabilities
+$$)), 'true', 'inactive profile retains its capability row with access disabled');
 select is((select result_value from pg_temp.identity_probe('authenticated', $$update public.profiles set display_name = 'inactive' where user_id = '10000000-0000-4000-8000-000000000002' returning display_name$$)), null, 'inactive user cannot update profile');
 update public.profiles set account_status = 'ACTIVE' where user_id = '10000000-0000-4000-8000-000000000002';
 update auth.users set phone = '201076543210' where id = '10000000-0000-4000-8000-000000000002';

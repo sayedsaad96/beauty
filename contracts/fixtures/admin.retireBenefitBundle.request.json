@@ -1,0 +1,10 @@
+{
+  "command": "admin.retireBenefitBundle",
+  "request_id": "91000000-0000-4000-8000-000000000102",
+  "idempotency_key": "91000000-0000-4000-8000-000000000112",
+  "aggregate_id": "91000000-0000-4000-8000-000000000120",
+  "expected_version": 2,
+  "payload": {
+    "reason_text": "Retire this synthetic version."
+  }
+}
