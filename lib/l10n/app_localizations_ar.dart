@@ -3487,4 +3487,66 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rebookCollabSentToast =>
       'تم إنشاء مسودة دعوة التعاون الجديد بنجاح.';
+
+  @override
+  String get modelOnboardingTitle => 'إنشاء ملف موديل';
+
+  @override
+  String get modelOnboardingNameLabel => 'الاسم المعروض';
+
+  @override
+  String get modelOnboardingDobLabel => 'تاريخ الميلاد';
+
+  @override
+  String get modelOnboardingPickDob => 'اختيار تاريخ الميلاد';
+
+  @override
+  String get modelOnboardingAdultDecl => 'أقرّ بأن عمري ١٨ عاماً أو أكثر.';
+
+  @override
+  String get modelOnboardingTermsDecl =>
+      'أوافق على شروط التعاون وسياسة الخصوصية.';
+
+  @override
+  String get modelOnboardingEmailOptional => 'البريد الإلكتروني (اختياري)';
+
+  @override
+  String get modelOnboardingPhotoLabel => 'صورة الملف الشخصي';
+
+  @override
+  String get modelOnboardingPickPhotoCta => 'اختيار صورة شخصية';
+
+  @override
+  String get modelOnboardingPhotoReady => 'تم تجهيز الصورة ورفعها بنجاح.';
+
+  @override
+  String get modelOnboardingNoSelfieNote =>
+      'لا يُطلب سيلفي أو مستند هوية في هذه الخطوة.';
+
+  @override
+  String get modelOnboardingSubmitCta => 'إتمام التسجيل';
+
+  @override
+  String get modelOnboardingUnder18Title =>
+      'التسجيل غير متاح لمن هنّ دون ١٨ عاماً';
+
+  @override
+  String get modelOnboardingUnder18Body =>
+      'هذه التجربة مخصصة للبالغات ١٨ عاماً فأكثر فقط وفق السياسات المعتمدة.';
+
+  @override
+  String get modelOnboardingDoneTitle => 'تم إنشاء ملف الموديل';
+
+  @override
+  String get modelOnboardingPhoneBadge => 'تم توثيق الرقم';
+
+  @override
+  String get modelOnboardingPhotoPendingBadge => 'توثيق الصورة قيد الانتظار';
+
+  @override
+  String get modelOnboardingEligibilitySummary =>
+      'يمكنكِ التقديم على الفرص الآن مجاناً؛ تأكيد الاتفاقات يتطلب استيفاء الأهلية وتوثيق الصورة لاحقاً.';
+
+  @override
+  String get modelOnboardingContinueCta => 'استكشاف الفرص';
 }

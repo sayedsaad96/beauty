@@ -44,6 +44,7 @@ import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
 import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
+import 'package:beauty/features/model/onboarding/presentation/model_onboarding_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
@@ -344,16 +345,15 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: AppRoutes.onboardingModel,
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context)!;
-          return TabPlaceholderScreen(
-            title: l10n.onboardingModelPlaceholderTitle,
-            backLabel: l10n.designBack,
-            onBack: () => context.canPop()
-                ? context.pop()
-                : context.go(AppRoutes.clientHome),
-          );
-        },
+        builder: (context, state) => ModelOnboardingScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onCompleted: () {
+            ref.invalidate(userCapabilitiesProvider);
+            context.go(AppRoutes.modelOpportunities);
+          },
+        ),
       ),
       GoRoute(
         path: AppRoutes.restricted,

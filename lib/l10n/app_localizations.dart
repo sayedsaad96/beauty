@@ -6653,6 +6653,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إنشاء مسودة دعوة التعاون الجديد بنجاح.'**
   String get rebookCollabSentToast;
+
+  /// No description provided for @modelOnboardingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ملف موديل'**
+  String get modelOnboardingTitle;
+
+  /// No description provided for @modelOnboardingNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم المعروض'**
+  String get modelOnboardingNameLabel;
+
+  /// No description provided for @modelOnboardingDobLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الميلاد'**
+  String get modelOnboardingDobLabel;
+
+  /// No description provided for @modelOnboardingPickDob.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار تاريخ الميلاد'**
+  String get modelOnboardingPickDob;
+
+  /// No description provided for @modelOnboardingAdultDecl.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرّ بأن عمري ١٨ عاماً أو أكثر.'**
+  String get modelOnboardingAdultDecl;
+
+  /// No description provided for @modelOnboardingTermsDecl.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق على شروط التعاون وسياسة الخصوصية.'**
+  String get modelOnboardingTermsDecl;
+
+  /// No description provided for @modelOnboardingEmailOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني (اختياري)'**
+  String get modelOnboardingEmailOptional;
+
+  /// No description provided for @modelOnboardingPhotoLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الملف الشخصي'**
+  String get modelOnboardingPhotoLabel;
+
+  /// No description provided for @modelOnboardingPickPhotoCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار صورة شخصية'**
+  String get modelOnboardingPickPhotoCta;
+
+  /// No description provided for @modelOnboardingPhotoReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجهيز الصورة ورفعها بنجاح.'**
+  String get modelOnboardingPhotoReady;
+
+  /// No description provided for @modelOnboardingNoSelfieNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُطلب سيلفي أو مستند هوية في هذه الخطوة.'**
+  String get modelOnboardingNoSelfieNote;
+
+  /// No description provided for @modelOnboardingSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام التسجيل'**
+  String get modelOnboardingSubmitCta;
+
+  /// No description provided for @modelOnboardingUnder18Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل غير متاح لمن هنّ دون ١٨ عاماً'**
+  String get modelOnboardingUnder18Title;
+
+  /// No description provided for @modelOnboardingUnder18Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه التجربة مخصصة للبالغات ١٨ عاماً فأكثر فقط وفق السياسات المعتمدة.'**
+  String get modelOnboardingUnder18Body;
+
+  /// No description provided for @modelOnboardingDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء ملف الموديل'**
+  String get modelOnboardingDoneTitle;
+
+  /// No description provided for @modelOnboardingPhoneBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم توثيق الرقم'**
+  String get modelOnboardingPhoneBadge;
+
+  /// No description provided for @modelOnboardingPhotoPendingBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق الصورة قيد الانتظار'**
+  String get modelOnboardingPhotoPendingBadge;
+
+  /// No description provided for @modelOnboardingEligibilitySummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنكِ التقديم على الفرص الآن مجاناً؛ تأكيد الاتفاقات يتطلب استيفاء الأهلية وتوثيق الصورة لاحقاً.'**
+  String get modelOnboardingEligibilitySummary;
+
+  /// No description provided for @modelOnboardingContinueCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشاف الفرص'**
+  String get modelOnboardingContinueCta;
 }
 
 class _AppLocalizationsDelegate

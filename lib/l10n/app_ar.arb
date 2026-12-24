@@ -1331,5 +1331,25 @@
   "rebookCollabVerificationNote": "سيُطلب التحقق عند التأكيد إن لزم.",
   "rebookCollabRightsOffNote": "تبدأ جميع حقوق استخدام الصور مغلقة حتى إعادة الموافقة عليها.",
   "rebookCollabSendCta": "إرسال دعوة التعاون الجديد",
-  "rebookCollabSentToast": "تم إنشاء مسودة دعوة التعاون الجديد بنجاح."
+  "rebookCollabSentToast": "تم إنشاء مسودة دعوة التعاون الجديد بنجاح.",
+
+  "modelOnboardingTitle": "إنشاء ملف موديل",
+  "modelOnboardingNameLabel": "الاسم المعروض",
+  "modelOnboardingDobLabel": "تاريخ الميلاد",
+  "modelOnboardingPickDob": "اختيار تاريخ الميلاد",
+  "modelOnboardingAdultDecl": "أقرّ بأن عمري ١٨ عاماً أو أكثر.",
+  "modelOnboardingTermsDecl": "أوافق على شروط التعاون وسياسة الخصوصية.",
+  "modelOnboardingEmailOptional": "البريد الإلكتروني (اختياري)",
+  "modelOnboardingPhotoLabel": "صورة الملف الشخصي",
+  "modelOnboardingPickPhotoCta": "اختيار صورة شخصية",
+  "modelOnboardingPhotoReady": "تم تجهيز الصورة ورفعها بنجاح.",
+  "modelOnboardingNoSelfieNote": "لا يُطلب سيلفي أو مستند هوية في هذه الخطوة.",
+  "modelOnboardingSubmitCta": "إتمام التسجيل",
+  "modelOnboardingUnder18Title": "التسجيل غير متاح لمن هنّ دون ١٨ عاماً",
+  "modelOnboardingUnder18Body": "هذه التجربة مخصصة للبالغات ١٨ عاماً فأكثر فقط وفق السياسات المعتمدة.",
+  "modelOnboardingDoneTitle": "تم إنشاء ملف الموديل",
+  "modelOnboardingPhoneBadge": "تم توثيق الرقم",
+  "modelOnboardingPhotoPendingBadge": "توثيق الصورة قيد الانتظار",
+  "modelOnboardingEligibilitySummary": "يمكنكِ التقديم على الفرص الآن مجاناً؛ تأكيد الاتفاقات يتطلب استيفاء الأهلية وتوثيق الصورة لاحقاً.",
+  "modelOnboardingContinueCta": "استكشاف الفرص"
 }
