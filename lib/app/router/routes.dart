@@ -48,6 +48,7 @@ import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
 import 'package:beauty/features/loyalty/presentation/loyalty_offers_screen.dart';
 import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
+import 'package:beauty/features/referrals/presentation/referral_program_screen.dart';
 import 'package:beauty/features/model/applications/presentation/model_applications_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_casting_detail_screen.dart';
 import 'package:beauty/features/model/castings/presentation/model_opportunities_screen.dart';
@@ -912,6 +913,14 @@ GoRouter createAppRouter({
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/account/referrals',
+        builder: (context, state) => ReferralProgramScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+        ),
       ),
       GoRoute(
         path: '/account/loyalty',
