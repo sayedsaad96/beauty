@@ -62,6 +62,7 @@ import 'package:beauty/features/saves/presentation/saves_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/team/presentation/team_screen.dart';
+import 'package:beauty/features/verification/presentation/verification_flow_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
 import 'package:beauty/features/onboarding/presentation/welcome_screen.dart';
 import 'package:beauty/features/role_switch/domain/capabilities.dart';
@@ -346,6 +347,15 @@ GoRouter createAppRouter({
               draft.isBeautyCenter ? AppRoutes.centerHome : AppRoutes.muaHome,
             );
           },
+        ),
+      ),
+      GoRoute(
+        path: '/model/verification',
+        builder: (context, state) => VerificationFlowScreen(
+          env: env,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.modelCollabs),
         ),
       ),
       GoRoute(

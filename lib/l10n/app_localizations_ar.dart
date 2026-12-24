@@ -3637,4 +3637,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modelCollabsPhotoVerifiedLabel => 'تم توثيق الصورة فقط';
+
+  @override
+  String get verificationTitle => 'توثيق الصورة';
+
+  @override
+  String get verificationConsentTitle => 'كيف يعمل التوثيق الحي؟';
+
+  @override
+  String get verificationConsentBody =>
+      'تُطابق لقطة حية قصيرة مع صورة ملفكِ الشخصي لدى مزوّد التحقق المعتمد فقط. لا تُعرض اللقطة لأي براند أو مستخدمة أخرى، وتُحفظ وفق سياسة الاحتفاظ المعتمدة.';
+
+  @override
+  String get verificationConsentCheckbox =>
+      'أوافق على بدء جلسة مطابقة الصورة الحية.';
+
+  @override
+  String get verificationStartCta => 'بدء جلسة التوثيق';
+
+  @override
+  String get verificationCameraHint =>
+      'ضعي وجهك داخل الإطار البيضاوي في إضاءة واضحة.';
+
+  @override
+  String get verificationCameraCaptureCta => 'إرسال اللقطة للفحص';
+
+  @override
+  String get verificationProcessingTitle => 'جاري التحقق من الخادم…';
+
+  @override
+  String get verificationProcessingBody =>
+      'تُحدَّد النتيجة من الخادم فقط. يرجى الانتظار قليلاً.';
+
+  @override
+  String get verificationSuccessTitle => 'تم توثيق الصورة بنجاح';
+
+  @override
+  String get verificationSuccessCaveat =>
+      'تم توثيق الصورة فقط — لا يمثل ذلك تحققاً من العمر أو الهوية القانونية.';
+
+  @override
+  String get verificationFailedTitle => 'تعذّرت مطابقة الصورة';
+
+  @override
+  String get verificationFailedBody =>
+      'تأكدي من الإضاءة الجيدة وثبات الكاميرا ثم أعيدي المحاولة وفق الحد المسموح.';
+
+  @override
+  String get verificationRetryCta => 'إعادة المحاولة';
+
+  @override
+  String get verificationExpiredTitle => 'انتهت صلاحية التوثيق السابق';
+
+  @override
+  String get verificationExpiredBody =>
+      'يرجى إعادة التحقق قبل تأكيد الاتفاق الجديد.';
+
+  @override
+  String get verificationProviderPending =>
+      'مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02).';
 }

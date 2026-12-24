@@ -1388,5 +1388,23 @@
   "modelCollabsVerifyCta": "بدء توثيق الصورة",
   "modelCollabsEligibilityPending": "أهليتكِ قيد المراجعة بانتظار اعتماد السياسة القانونية. لا يمكن تأكيد اتفاقات جديدة الآن.",
   "modelCollabsAdditionalEvidence": "مطلوب مستندات إضافية — لا يوجد رفع ملفات في هذا الإصدار؛ يرجى التواصل مع الدعم.",
-  "modelCollabsPhotoVerifiedLabel": "تم توثيق الصورة فقط"
+  "modelCollabsPhotoVerifiedLabel": "تم توثيق الصورة فقط",
+
+  "verificationTitle": "توثيق الصورة",
+  "verificationConsentTitle": "كيف يعمل التوثيق الحي؟",
+  "verificationConsentBody": "تُطابق لقطة حية قصيرة مع صورة ملفكِ الشخصي لدى مزوّد التحقق المعتمد فقط. لا تُعرض اللقطة لأي براند أو مستخدمة أخرى، وتُحفظ وفق سياسة الاحتفاظ المعتمدة.",
+  "verificationConsentCheckbox": "أوافق على بدء جلسة مطابقة الصورة الحية.",
+  "verificationStartCta": "بدء جلسة التوثيق",
+  "verificationCameraHint": "ضعي وجهك داخل الإطار البيضاوي في إضاءة واضحة.",
+  "verificationCameraCaptureCta": "إرسال اللقطة للفحص",
+  "verificationProcessingTitle": "جاري التحقق من الخادم…",
+  "verificationProcessingBody": "تُحدَّد النتيجة من الخادم فقط. يرجى الانتظار قليلاً.",
+  "verificationSuccessTitle": "تم توثيق الصورة بنجاح",
+  "verificationSuccessCaveat": "تم توثيق الصورة فقط — لا يمثل ذلك تحققاً من العمر أو الهوية القانونية.",
+  "verificationFailedTitle": "تعذّرت مطابقة الصورة",
+  "verificationFailedBody": "تأكدي من الإضاءة الجيدة وثبات الكاميرا ثم أعيدي المحاولة وفق الحد المسموح.",
+  "verificationRetryCta": "إعادة المحاولة",
+  "verificationExpiredTitle": "انتهت صلاحية التوثيق السابق",
+  "verificationExpiredBody": "يرجى إعادة التحقق قبل تأكيد الاتفاق الجديد.",
+  "verificationProviderPending": "مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02)."
 }

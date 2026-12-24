@@ -6929,6 +6929,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم توثيق الصورة فقط'**
   String get modelCollabsPhotoVerifiedLabel;
+
+  /// No description provided for @verificationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق الصورة'**
+  String get verificationTitle;
+
+  /// No description provided for @verificationConsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف يعمل التوثيق الحي؟'**
+  String get verificationConsentTitle;
+
+  /// No description provided for @verificationConsentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُطابق لقطة حية قصيرة مع صورة ملفكِ الشخصي لدى مزوّد التحقق المعتمد فقط. لا تُعرض اللقطة لأي براند أو مستخدمة أخرى، وتُحفظ وفق سياسة الاحتفاظ المعتمدة.'**
+  String get verificationConsentBody;
+
+  /// No description provided for @verificationConsentCheckbox.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق على بدء جلسة مطابقة الصورة الحية.'**
+  String get verificationConsentCheckbox;
+
+  /// No description provided for @verificationStartCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء جلسة التوثيق'**
+  String get verificationStartCta;
+
+  /// No description provided for @verificationCameraHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضعي وجهك داخل الإطار البيضاوي في إضاءة واضحة.'**
+  String get verificationCameraHint;
+
+  /// No description provided for @verificationCameraCaptureCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال اللقطة للفحص'**
+  String get verificationCameraCaptureCta;
+
+  /// No description provided for @verificationProcessingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري التحقق من الخادم…'**
+  String get verificationProcessingTitle;
+
+  /// No description provided for @verificationProcessingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحدَّد النتيجة من الخادم فقط. يرجى الانتظار قليلاً.'**
+  String get verificationProcessingBody;
+
+  /// No description provided for @verificationSuccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم توثيق الصورة بنجاح'**
+  String get verificationSuccessTitle;
+
+  /// No description provided for @verificationSuccessCaveat.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم توثيق الصورة فقط — لا يمثل ذلك تحققاً من العمر أو الهوية القانونية.'**
+  String get verificationSuccessCaveat;
+
+  /// No description provided for @verificationFailedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت مطابقة الصورة'**
+  String get verificationFailedTitle;
+
+  /// No description provided for @verificationFailedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكدي من الإضاءة الجيدة وثبات الكاميرا ثم أعيدي المحاولة وفق الحد المسموح.'**
+  String get verificationFailedBody;
+
+  /// No description provided for @verificationRetryCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get verificationRetryCta;
+
+  /// No description provided for @verificationExpiredTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية التوثيق السابق'**
+  String get verificationExpiredTitle;
+
+  /// No description provided for @verificationExpiredBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إعادة التحقق قبل تأكيد الاتفاق الجديد.'**
+  String get verificationExpiredBody;
+
+  /// No description provided for @verificationProviderPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02).'**
+  String get verificationProviderPending;
 }
 
 class _AppLocalizationsDelegate
