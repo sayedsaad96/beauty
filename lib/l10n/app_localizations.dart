@@ -4187,6 +4187,204 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التعاونات'**
   String get teamGroupCollabs;
+
+  /// No description provided for @lookPreviewBookCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجزي موعدك'**
+  String get lookPreviewBookCta;
+
+  /// No description provided for @lookPreviewViewServicesCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الخدمات'**
+  String get lookPreviewViewServicesCta;
+
+  /// No description provided for @lookPreviewDurationMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} دقيقة'**
+  String lookPreviewDurationMinutes(int minutes);
+
+  /// No description provided for @portfolioManageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض الأعمال'**
+  String get portfolioManageTitle;
+
+  /// No description provided for @portfolioQuotaLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإطلالات المنشورة: {used} من {max}'**
+  String portfolioQuotaLabel(int used, int max);
+
+  /// No description provided for @portfolioQuotaExceeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتِ للحد الأقصى للإطلالات المنشورة في خطتكِ الحالية. تبقى الأعمال المنشورة كما هي.'**
+  String get portfolioQuotaExceeded;
+
+  /// No description provided for @portfolioUploadImageCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع صورة جديدة'**
+  String get portfolioUploadImageCta;
+
+  /// No description provided for @portfolioUploadVideoCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع فيديو'**
+  String get portfolioUploadVideoCta;
+
+  /// No description provided for @portfolioUploadSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفع الإطلالة وحفظها كمسودة.'**
+  String get portfolioUploadSuccess;
+
+  /// No description provided for @portfolioUploadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر رفع الصورة. يمكنكِ إعادة المحاولة بنفس الطلب.'**
+  String get portfolioUploadFailed;
+
+  /// No description provided for @portfolioRetryUploadCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get portfolioRetryUploadCta;
+
+  /// No description provided for @portfolioFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get portfolioFilterAll;
+
+  /// No description provided for @portfolioFilterDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get portfolioFilterDraft;
+
+  /// No description provided for @portfolioFilterPublished.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشورة'**
+  String get portfolioFilterPublished;
+
+  /// No description provided for @portfolioFilterHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفية'**
+  String get portfolioFilterHidden;
+
+  /// No description provided for @portfolioEmptyState.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إطلالات في هذا التصنيف حالياً.'**
+  String get portfolioEmptyState;
+
+  /// No description provided for @portfolioUntitled.
+  ///
+  /// In ar, this message translates to:
+  /// **'إطلالة بدون عنوان'**
+  String get portfolioUntitled;
+
+  /// No description provided for @portfolioEditCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get portfolioEditCta;
+
+  /// No description provided for @portfolioPreviewAsClient.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة كعميلة'**
+  String get portfolioPreviewAsClient;
+
+  /// No description provided for @portfolioPublishCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر الإطلالة'**
+  String get portfolioPublishCta;
+
+  /// No description provided for @portfolioHideCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء'**
+  String get portfolioHideCta;
+
+  /// No description provided for @portfolioItemTitleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الإطلالة'**
+  String get portfolioItemTitleLabel;
+
+  /// No description provided for @portfolioItemCaptionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف مختصر'**
+  String get portfolioItemCaptionLabel;
+
+  /// No description provided for @portfolioNoCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تصنيف'**
+  String get portfolioNoCategory;
+
+  /// No description provided for @portfolioLinkServicesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط بخدمات الفروع'**
+  String get portfolioLinkServicesLabel;
+
+  /// No description provided for @portfolioSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ تعديلات الإطلالة بنجاح.'**
+  String get portfolioSavedToast;
+
+  /// No description provided for @portfolioPublishedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر الإطلالة بنجاح.'**
+  String get portfolioPublishedToast;
+
+  /// No description provided for @portfolioHiddenToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إخفاء الإطلالة.'**
+  String get portfolioHiddenToast;
+
+  /// No description provided for @portfolioRightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار الحقوق والموافقة'**
+  String get portfolioRightsTitle;
+
+  /// No description provided for @portfolioRightsFallbackBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقر بأنني أملك حقوق استخدام الصورة وحصلت على موافقة جميع الأشخاص الظاهرين فيها.'**
+  String get portfolioRightsFallbackBody;
+
+  /// No description provided for @portfolioRightsDocMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل مستند إقرار الحقوق المنشور حالياً.'**
+  String get portfolioRightsDocMissing;
+
+  /// No description provided for @portfolioRightsSubjectsConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أؤكد الحصول على موافقة جميع الأشخاص الظاهرين في الصورة.'**
+  String get portfolioRightsSubjectsConsent;
+
+  /// No description provided for @portfolioRightsPhotographerConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة.'**
+  String get portfolioRightsPhotographerConsent;
 }
 
 class _AppLocalizationsDelegate

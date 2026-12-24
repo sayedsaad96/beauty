@@ -2167,4 +2167,113 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get teamGroupCollabs => 'التعاونات';
+
+  @override
+  String get lookPreviewBookCta => 'احجزي موعدك';
+
+  @override
+  String get lookPreviewViewServicesCta => 'عرض الخدمات';
+
+  @override
+  String lookPreviewDurationMinutes(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get portfolioManageTitle => 'معرض الأعمال';
+
+  @override
+  String portfolioQuotaLabel(int used, int max) {
+    return 'الإطلالات المنشورة: $used من $max';
+  }
+
+  @override
+  String get portfolioQuotaExceeded =>
+      'وصلتِ للحد الأقصى للإطلالات المنشورة في خطتكِ الحالية. تبقى الأعمال المنشورة كما هي.';
+
+  @override
+  String get portfolioUploadImageCta => 'رفع صورة جديدة';
+
+  @override
+  String get portfolioUploadVideoCta => 'رفع فيديو';
+
+  @override
+  String get portfolioUploadSuccess => 'تم رفع الإطلالة وحفظها كمسودة.';
+
+  @override
+  String get portfolioUploadFailed =>
+      'تعذّر رفع الصورة. يمكنكِ إعادة المحاولة بنفس الطلب.';
+
+  @override
+  String get portfolioRetryUploadCta => 'إعادة المحاولة';
+
+  @override
+  String get portfolioFilterAll => 'الكل';
+
+  @override
+  String get portfolioFilterDraft => 'مسودة';
+
+  @override
+  String get portfolioFilterPublished => 'منشورة';
+
+  @override
+  String get portfolioFilterHidden => 'مخفية';
+
+  @override
+  String get portfolioEmptyState => 'لا توجد إطلالات في هذا التصنيف حالياً.';
+
+  @override
+  String get portfolioUntitled => 'إطلالة بدون عنوان';
+
+  @override
+  String get portfolioEditCta => 'تعديل';
+
+  @override
+  String get portfolioPreviewAsClient => 'معاينة كعميلة';
+
+  @override
+  String get portfolioPublishCta => 'نشر الإطلالة';
+
+  @override
+  String get portfolioHideCta => 'إخفاء';
+
+  @override
+  String get portfolioItemTitleLabel => 'عنوان الإطلالة';
+
+  @override
+  String get portfolioItemCaptionLabel => 'وصف مختصر';
+
+  @override
+  String get portfolioNoCategory => 'بدون تصنيف';
+
+  @override
+  String get portfolioLinkServicesLabel => 'ربط بخدمات الفروع';
+
+  @override
+  String get portfolioSavedToast => 'تم حفظ تعديلات الإطلالة بنجاح.';
+
+  @override
+  String get portfolioPublishedToast => 'تم نشر الإطلالة بنجاح.';
+
+  @override
+  String get portfolioHiddenToast => 'تم إخفاء الإطلالة.';
+
+  @override
+  String get portfolioRightsTitle => 'إقرار الحقوق والموافقة';
+
+  @override
+  String get portfolioRightsFallbackBody =>
+      'أقر بأنني أملك حقوق استخدام الصورة وحصلت على موافقة جميع الأشخاص الظاهرين فيها.';
+
+  @override
+  String get portfolioRightsDocMissing =>
+      'تعذّر تحميل مستند إقرار الحقوق المنشور حالياً.';
+
+  @override
+  String get portfolioRightsSubjectsConsent =>
+      'أؤكد الحصول على موافقة جميع الأشخاص الظاهرين في الصورة.';
+
+  @override
+  String get portfolioRightsPhotographerConsent =>
+      'أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة.';
 }

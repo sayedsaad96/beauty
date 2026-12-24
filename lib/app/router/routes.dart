@@ -19,6 +19,7 @@ import 'package:beauty/features/brand_settings/presentation/business_more_hub_sc
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
+import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/team/presentation/team_screen.dart';
@@ -394,6 +395,14 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: AppRoutes.businessPortfolio,
+        builder: (context, state) => PortfolioManageScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.accountProfile,
         builder: (context, state) => EditProfileScreen(
           onBack: () => context.canPop()
@@ -563,9 +572,25 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.muaPortfolio,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessPortfolio,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => !m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessPortfolio,
+                    );
+                  }
+                  return PortfolioManageScreen(brandId: brandId);
+                },
               ),
             ],
           ),

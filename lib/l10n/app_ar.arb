@@ -790,5 +790,57 @@
   "teamGroupMedia": "المعرض والوسائط",
   "teamGroupCrm": "العملاء",
   "teamGroupReviews": "التقييمات",
-  "teamGroupCollabs": "التعاونات"
+  "teamGroupCollabs": "التعاونات",
+
+  "lookPreviewBookCta": "احجزي موعدك",
+  "lookPreviewViewServicesCta": "عرض الخدمات",
+  "lookPreviewDurationMinutes": "{minutes} دقيقة",
+  "@lookPreviewDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+
+  "portfolioManageTitle": "معرض الأعمال",
+  "portfolioQuotaLabel": "الإطلالات المنشورة: {used} من {max}",
+  "@portfolioQuotaLabel": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "portfolioQuotaExceeded": "وصلتِ للحد الأقصى للإطلالات المنشورة في خطتكِ الحالية. تبقى الأعمال المنشورة كما هي.",
+  "portfolioUploadImageCta": "رفع صورة جديدة",
+  "portfolioUploadVideoCta": "رفع فيديو",
+  "portfolioUploadSuccess": "تم رفع الإطلالة وحفظها كمسودة.",
+  "portfolioUploadFailed": "تعذّر رفع الصورة. يمكنكِ إعادة المحاولة بنفس الطلب.",
+  "portfolioRetryUploadCta": "إعادة المحاولة",
+  "portfolioFilterAll": "الكل",
+  "portfolioFilterDraft": "مسودة",
+  "portfolioFilterPublished": "منشورة",
+  "portfolioFilterHidden": "مخفية",
+  "portfolioEmptyState": "لا توجد إطلالات في هذا التصنيف حالياً.",
+  "portfolioUntitled": "إطلالة بدون عنوان",
+  "portfolioEditCta": "تعديل",
+  "portfolioPreviewAsClient": "معاينة كعميلة",
+  "portfolioPublishCta": "نشر الإطلالة",
+  "portfolioHideCta": "إخفاء",
+  "portfolioItemTitleLabel": "عنوان الإطلالة",
+  "portfolioItemCaptionLabel": "وصف مختصر",
+  "portfolioNoCategory": "بدون تصنيف",
+  "portfolioLinkServicesLabel": "ربط بخدمات الفروع",
+  "portfolioSavedToast": "تم حفظ تعديلات الإطلالة بنجاح.",
+  "portfolioPublishedToast": "تم نشر الإطلالة بنجاح.",
+  "portfolioHiddenToast": "تم إخفاء الإطلالة.",
+  "portfolioRightsTitle": "إقرار الحقوق والموافقة",
+  "portfolioRightsFallbackBody": "أقر بأنني أملك حقوق استخدام الصورة وحصلت على موافقة جميع الأشخاص الظاهرين فيها.",
+  "portfolioRightsDocMissing": "تعذّر تحميل مستند إقرار الحقوق المنشور حالياً.",
+  "portfolioRightsSubjectsConsent": "أؤكد الحصول على موافقة جميع الأشخاص الظاهرين في الصورة.",
+  "portfolioRightsPhotographerConsent": "أؤكد امتلاك حقوق النشر من المصوّر/الجهة المنتجة."
 }
