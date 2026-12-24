@@ -313,9 +313,9 @@ describe("M1-13 Admin authentication (AT-57)", () => {
     await act(async () => {
       vi.advanceTimersByTime(1000);
     });
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "ستنتهي جلستكِ تلقائيًا",
-    );
+    expect(
+      screen.getByText(/ستنتهي جلستكِ تلقائيًا/).closest('[role="alert"]'),
+    ).not.toBeNull();
 
     // Advance past 30 minutes -> signs out and shows Session Expired (AD-04)
     currentTime += 2 * 60 * 1000;

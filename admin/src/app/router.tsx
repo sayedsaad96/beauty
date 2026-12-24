@@ -9,6 +9,7 @@ import { useAdminAuth } from "../features/auth/useAdminAuth";
 import { StaffPage } from "../features/staff/StaffPage";
 import { FlagsConfigPage } from "../features/flags-config/FlagsConfigPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
+import { OverviewPage } from "../features/overview/OverviewPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
 import { EmergencyPage } from "../features/recovery-emergency/EmergencyPage";
 import { AuthGuard } from "./AuthGuard";
@@ -66,7 +67,9 @@ export function AppRoutes({ envName }: { envName?: string }) {
             ...ALL_ADMIN_NAV_ITEMS.map((item) => ({
               path: item.path,
               element:
-                item.id === "system-staff" ? (
+                item.id === "overview-home" ? (
+                  <OverviewPage />
+                ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
                   <FlagsConfigPage />
