@@ -34,15 +34,18 @@ select is((select v from pg_temp.probe('authenticated','select coalesce(note,''h
 select is((select state from pg_temp.probe('authenticated','select note from public.booking_events')),'42501','raw event notes denied');
 set local request.jwt.claim.sub='31000000-0000-4000-8000-000000000004';
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.v_brand_bookings')),'1','manager sees assigned branch only');
+select is((select v from pg_temp.probe('authenticated','select note from public.v_my_booking_events')),'private note','authorized manager sees the event note');
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.booking_private_details')),'0','manager cannot see home before confirmation');
 update public.service_bookings set booking_status='CONFIRMED' where code='B1';
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.booking_private_details')),'1','manager sees confirmed home in own branch');
 set local request.jwt.claim.sub='31000000-0000-4000-8000-000000000005';
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.service_bookings where code=''B1''')),'0','other branch manager cannot read booking');
+select is((select v from pg_temp.probe('authenticated','select count(*) from public.v_my_booking_events')),'0','other branch manager cannot read booking events');
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.booking_private_details')),'0','view permission alone does not reveal address');
 set local request.jwt.claim.sub='31000000-0000-4000-8000-000000000003';
 select is((select v from pg_temp.probe('authenticated','select count(*) from public.v_brand_bookings')),'2','owner sees both branches');
 select is((select state from pg_temp.probe('authenticated','update public.service_bookings set version=2')),'42501','authenticated has no write grants');
 select is((select state from pg_temp.probe('anon','select * from public.service_bookings')),'42501','anonymous reads denied');
+select is((select state from pg_temp.probe('anon','select * from public.v_my_booking_events')),'42501','anonymous event projection denied');
 select * from finish();
 rollback;
