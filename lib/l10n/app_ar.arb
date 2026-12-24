@@ -735,5 +735,17 @@
   "branchesAddCoverage": "إضافة منطقة تغطية",
   "branchesTravelFeeLabel": "رسوم الانتقال (ج.م)",
   "branchesTravelBufferLabel": "وقت الانتقال (دقيقة)",
-  "branchesSavedToast": "تم حفظ بيانات الفرع بنجاح."
+  "branchesSavedToast": "تم حفظ بيانات الفرع بنجاح.",
+
+  "catalogTitle": "الخدمات والتسعير",
+  "catalogAddService": "إضافة خدمة",
+  "catalogPriceEditNotice": "التعديلات على السعر أو المدة لا تؤثر على الحجوزات القائمة.",
+  "catalogMissingResourceRuleError": "لا يمكن تفعيل الخدمة في هذا الفرع بدون قاعدة مورد واحدة على الأقل.",
+  "catalogResourceTypeLabel": "نوع المورد المطلوب",
+  "catalogPrepBufferLabel": "وقت تجهيز قبل الخدمة (د)",
+  "catalogCleanupBufferLabel": "وقت تنظيف بعد الخدمة (د)",
+  "catalogMaxQuantityLabel": "أقصى عدد في الحجز",
+  "catalogHoldPolicyLabel": "سياسة الحجز المؤقت",
+  "catalogActiveLabel": "مفعّلة في هذا الفرع",
+  "catalogSavedToast": "تم حفظ إعدادات الخدمة بنجاح."
 }

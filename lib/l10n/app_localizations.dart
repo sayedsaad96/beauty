@@ -3875,6 +3875,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حفظ بيانات الفرع بنجاح.'**
   String get branchesSavedToast;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات والتسعير'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogAddService.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة خدمة'**
+  String get catalogAddService;
+
+  /// No description provided for @catalogPriceEditNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعديلات على السعر أو المدة لا تؤثر على الحجوزات القائمة.'**
+  String get catalogPriceEditNotice;
+
+  /// No description provided for @catalogMissingResourceRuleError.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تفعيل الخدمة في هذا الفرع بدون قاعدة مورد واحدة على الأقل.'**
+  String get catalogMissingResourceRuleError;
+
+  /// No description provided for @catalogResourceTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المورد المطلوب'**
+  String get catalogResourceTypeLabel;
+
+  /// No description provided for @catalogPrepBufferLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت تجهيز قبل الخدمة (د)'**
+  String get catalogPrepBufferLabel;
+
+  /// No description provided for @catalogCleanupBufferLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت تنظيف بعد الخدمة (د)'**
+  String get catalogCleanupBufferLabel;
+
+  /// No description provided for @catalogMaxQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقصى عدد في الحجز'**
+  String get catalogMaxQuantityLabel;
+
+  /// No description provided for @catalogHoldPolicyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الحجز المؤقت'**
+  String get catalogHoldPolicyLabel;
+
+  /// No description provided for @catalogActiveLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّلة في هذا الفرع'**
+  String get catalogActiveLabel;
+
+  /// No description provided for @catalogSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ إعدادات الخدمة بنجاح.'**
+  String get catalogSavedToast;
 }
 
 class _AppLocalizationsDelegate

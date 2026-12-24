@@ -2004,4 +2004,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get branchesSavedToast => 'تم حفظ بيانات الفرع بنجاح.';
+
+  @override
+  String get catalogTitle => 'الخدمات والتسعير';
+
+  @override
+  String get catalogAddService => 'إضافة خدمة';
+
+  @override
+  String get catalogPriceEditNotice =>
+      'التعديلات على السعر أو المدة لا تؤثر على الحجوزات القائمة.';
+
+  @override
+  String get catalogMissingResourceRuleError =>
+      'لا يمكن تفعيل الخدمة في هذا الفرع بدون قاعدة مورد واحدة على الأقل.';
+
+  @override
+  String get catalogResourceTypeLabel => 'نوع المورد المطلوب';
+
+  @override
+  String get catalogPrepBufferLabel => 'وقت تجهيز قبل الخدمة (د)';
+
+  @override
+  String get catalogCleanupBufferLabel => 'وقت تنظيف بعد الخدمة (د)';
+
+  @override
+  String get catalogMaxQuantityLabel => 'أقصى عدد في الحجز';
+
+  @override
+  String get catalogHoldPolicyLabel => 'سياسة الحجز المؤقت';
+
+  @override
+  String get catalogActiveLabel => 'مفعّلة في هذا الفرع';
+
+  @override
+  String get catalogSavedToast => 'تم حفظ إعدادات الخدمة بنجاح.';
 }
