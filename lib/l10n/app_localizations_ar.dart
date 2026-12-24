@@ -2945,4 +2945,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get businessMoreActivity => 'سجل النشاط';
+
+  @override
+  String get collabHubTitle => 'التعاونات';
+
+  @override
+  String get collabHubTrustGateTitle => 'الوصول المهني والتعاونات';
+
+  @override
+  String get collabHubPublishNotTrust =>
+      'نشر البراند لا يمنح الوصول المهني تلقائيًا';
+
+  @override
+  String get collabHubRequestAccessCta => 'طلب الوصول المهني';
+
+  @override
+  String get collabHubRequestSentToast => 'تم إرسال طلب الوصول المهني بنجاح.';
+
+  @override
+  String get collabHubPendingReviewTitle => 'طلبك قيد المراجعة';
+
+  @override
+  String get collabHubPendingReviewBody =>
+      'يقوم فريق السلامة بمراجعة بيانات البراند. لا يمكنك تفعيل الوصول المهني يدوياً.';
+
+  @override
+  String get collabHubRestrictedTitle => 'الوصول المهني مقيّد';
+
+  @override
+  String get collabHubRestrictedBody =>
+      'تم تقييد أو إلغاء الوصول المهني لهذا البراند. يمكنك تقديم اعتراض من مركز السلامة.';
+
+  @override
+  String get collabHubAppealCta => 'تقديم اعتراض';
+
+  @override
+  String get collabHubChecklistTitle => 'قائمة التحقق التلقائي';
+
+  @override
+  String get collabHubChecklistPass => 'مستوفى';
+
+  @override
+  String get collabHubChecklistFail => 'غير مستوفى';
+
+  @override
+  String get collabHubNoChecksYet =>
+      'لم تُجرَ فحوصات تلقائية بعد. أرسلي طلب الوصول المهني لبدء التقييم.';
+
+  @override
+  String get collabHubSectionCastings => 'الكاستينغ';
+
+  @override
+  String get collabHubSectionDirectory => 'دليل الموديلز';
+
+  @override
+  String get collabHubSectionApplications => 'الطلبات والدعوات';
+
+  @override
+  String get collabHubSectionSessions => 'الجلسات والاتفاقات';
+
+  @override
+  String get todayCollabSummaryTitle => 'التعاونات';
+
+  @override
+  String get todayCollabPendingApps => 'طلبات معلّقة';
+
+  @override
+  String get todayCollabAwaitingSign => 'بانتظار التوقيع';
+
+  @override
+  String get todayCollabDeliverablesDue => 'تسليمات مستحقة';
+
+  @override
+  String get todayCollabUpcomingSessions => 'جلسات قادمة';
 }

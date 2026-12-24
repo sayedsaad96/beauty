@@ -28,6 +28,7 @@ import 'package:beauty/features/calendar/presentation/business_calendar_screen.d
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
+import 'package:beauty/features/collab_business/hub/presentation/business_collab_hub_screen.dart';
 import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
@@ -105,6 +106,11 @@ abstract final class AppRoutes {
   static const businessReviews = '/business/reviews';
   static const businessInsights = '/business/insights';
   static const businessActivity = '/business/activity';
+  static const businessDirectory = '/business/directory';
+  static const businessCastings = '/business/castings';
+  static const businessApplications = '/business/applications';
+  static const businessSessions = '/business/sessions';
+  static const businessRebookCollab = '/business/rebook-collab';
 
   // Model shell
   static const modelOpportunities = '/model/opportunities';
@@ -232,6 +238,9 @@ GoRouter createAppRouter({
           context.push('${AppRoutes.businessInsights}?brandId=$brandId'),
       onOpenActivity: () =>
           context.push('${AppRoutes.businessActivity}?brandId=$brandId'),
+      onOpenTrust: () => context.go(
+        isBeautyCenter ? AppRoutes.centerCollabs : AppRoutes.muaCollabs,
+      ),
       onOpenAccount: () => context.push(AppRoutes.clientAccount),
     );
   }
@@ -908,9 +917,39 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.muaCollabs,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessCollabs,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => !m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessCollabs,
+                    );
+                  }
+                  return BusinessCollabHubScreen(
+                    brandId: brandId,
+                    onOpenDirectory: () => context.push(
+                      '${AppRoutes.businessDirectory}?brandId=$brandId',
+                    ),
+                    onOpenCastings: () => context.push(
+                      '${AppRoutes.businessCastings}?brandId=$brandId',
+                    ),
+                    onOpenApplications: () => context.push(
+                      '${AppRoutes.businessApplications}?brandId=$brandId',
+                    ),
+                    onOpenSessions: () => context.push(
+                      '${AppRoutes.businessSessions}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -1043,9 +1082,39 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.centerCollabs,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessCollabs,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessCollabs,
+                    );
+                  }
+                  return BusinessCollabHubScreen(
+                    brandId: brandId,
+                    onOpenDirectory: () => context.push(
+                      '${AppRoutes.businessDirectory}?brandId=$brandId',
+                    ),
+                    onOpenCastings: () => context.push(
+                      '${AppRoutes.businessCastings}?brandId=$brandId',
+                    ),
+                    onOpenApplications: () => context.push(
+                      '${AppRoutes.businessApplications}?brandId=$brandId',
+                    ),
+                    onOpenSessions: () => context.push(
+                      '${AppRoutes.businessSessions}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),

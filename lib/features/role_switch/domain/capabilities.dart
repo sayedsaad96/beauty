@@ -43,7 +43,10 @@ class BrandMembershipCapability {
         ? rawBranches.whereType<String>().toList()
         : const <String>[];
     final trustStatus = json['trust_status'] as String?;
-    final isTrusted = json['is_trusted'] == true || trustStatus == 'TRUSTED';
+    final isTrusted =
+        json['is_trusted'] == true ||
+        trustStatus == 'ACTIVE' ||
+        trustStatus == 'TRUSTED';
     return BrandMembershipCapability(
       brandId: json['brand_id'] as String? ?? '',
       brandName: json['brand_name'] as String? ?? '',

@@ -5639,6 +5639,144 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سجل النشاط'**
   String get businessMoreActivity;
+
+  /// No description provided for @collabHubTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get collabHubTitle;
+
+  /// No description provided for @collabHubTrustGateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصول المهني والتعاونات'**
+  String get collabHubTrustGateTitle;
+
+  /// No description provided for @collabHubPublishNotTrust.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر البراند لا يمنح الوصول المهني تلقائيًا'**
+  String get collabHubPublishNotTrust;
+
+  /// No description provided for @collabHubRequestAccessCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب الوصول المهني'**
+  String get collabHubRequestAccessCta;
+
+  /// No description provided for @collabHubRequestSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب الوصول المهني بنجاح.'**
+  String get collabHubRequestSentToast;
+
+  /// No description provided for @collabHubPendingReviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك قيد المراجعة'**
+  String get collabHubPendingReviewTitle;
+
+  /// No description provided for @collabHubPendingReviewBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقوم فريق السلامة بمراجعة بيانات البراند. لا يمكنك تفعيل الوصول المهني يدوياً.'**
+  String get collabHubPendingReviewBody;
+
+  /// No description provided for @collabHubRestrictedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصول المهني مقيّد'**
+  String get collabHubRestrictedTitle;
+
+  /// No description provided for @collabHubRestrictedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تقييد أو إلغاء الوصول المهني لهذا البراند. يمكنك تقديم اعتراض من مركز السلامة.'**
+  String get collabHubRestrictedBody;
+
+  /// No description provided for @collabHubAppealCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديم اعتراض'**
+  String get collabHubAppealCta;
+
+  /// No description provided for @collabHubChecklistTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة التحقق التلقائي'**
+  String get collabHubChecklistTitle;
+
+  /// No description provided for @collabHubChecklistPass.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوفى'**
+  String get collabHubChecklistPass;
+
+  /// No description provided for @collabHubChecklistFail.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مستوفى'**
+  String get collabHubChecklistFail;
+
+  /// No description provided for @collabHubNoChecksYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُجرَ فحوصات تلقائية بعد. أرسلي طلب الوصول المهني لبدء التقييم.'**
+  String get collabHubNoChecksYet;
+
+  /// No description provided for @collabHubSectionCastings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاستينغ'**
+  String get collabHubSectionCastings;
+
+  /// No description provided for @collabHubSectionDirectory.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل الموديلز'**
+  String get collabHubSectionDirectory;
+
+  /// No description provided for @collabHubSectionApplications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات والدعوات'**
+  String get collabHubSectionApplications;
+
+  /// No description provided for @collabHubSectionSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات والاتفاقات'**
+  String get collabHubSectionSessions;
+
+  /// No description provided for @todayCollabSummaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعاونات'**
+  String get todayCollabSummaryTitle;
+
+  /// No description provided for @todayCollabPendingApps.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات معلّقة'**
+  String get todayCollabPendingApps;
+
+  /// No description provided for @todayCollabAwaitingSign.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار التوقيع'**
+  String get todayCollabAwaitingSign;
+
+  /// No description provided for @todayCollabDeliverablesDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليمات مستحقة'**
+  String get todayCollabDeliverablesDue;
+
+  /// No description provided for @todayCollabUpcomingSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات قادمة'**
+  String get todayCollabUpcomingSessions;
 }
 
 class _AppLocalizationsDelegate

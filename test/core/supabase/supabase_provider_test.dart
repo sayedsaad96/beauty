@@ -155,6 +155,20 @@ void main() {
         ('review.submitService', 'review-command'),
         ('share.createLink', 'link-command'),
         ('founder.claimInvite', 'founder-command'),
+        ('brand.requestProfessionalAccess', 'brand-command'),
+        ('model.register', 'account-command'),
+        ('model.updateProfile', 'account-command'),
+        ('model.portfolioUpsert', 'media-command'),
+        ('model.setOpenCall', 'collab-command'),
+        ('directory.search', 'collab-command'),
+        ('directory.profile', 'collab-command'),
+        ('casting.publish', 'collab-command'),
+        ('collaboration.offerOrCounter', 'collab-command'),
+        ('collab.revealContact', 'collab-command'),
+        ('retention.rebookCollaboration', 'retention-command'),
+        ('review.submitCollaboration', 'review-command'),
+        ('rights.changeOrReport', 'rights-command'),
+        ('verification.start', 'verification-command'),
       ];
       for (final (command, endpoint) in cases) {
         when(

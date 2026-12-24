@@ -134,6 +134,60 @@ class SupabaseTodayDashboardRepository implements TodayDashboardRepository {
       hasExpiringGrant = false;
     }
 
+    var collabCounts = const TodayCollabCounts();
+    try {
+      final castingRows = await _client
+          .from('v_brand_castings')
+          .select('id,session_id,starts_at,session_status')
+          .eq('brand_id', brandId);
+      final castingIds = castingRows
+          .map((r) => r['id'] as String?)
+          .whereType<String>()
+          .toList(growable: false);
+      final upcomingSessions = castingRows.where((r) {
+        if (r['session_id'] == null || r['session_status'] != 'SCHEDULED') {
+          return false;
+        }
+        final start = DateTime.tryParse(r['starts_at'] as String? ?? '')
+            ?.toUtc();
+        return start != null && !start.isBefore(current);
+      }).length;
+      final appRows = castingIds.isEmpty
+          ? const <dynamic>[]
+          : await _client
+                .from('v_brand_casting_applications')
+                .select('id,application_status')
+                .inFilter('casting_id', castingIds)
+                .inFilter('application_status', const [
+                  'SUBMITTED',
+                  'SHORTLISTED',
+                  'COUNTER_PROPOSED',
+                ]);
+      final agreementRows = await _client
+          .from('v_brand_session_agreements')
+          .select('id,agreement_status')
+          .eq('brand_id', brandId)
+          .inFilter('agreement_status', const [
+            'AWAITING_APPROVALS',
+            'READY_TO_CONFIRM',
+          ]);
+      final delivRows = await _client
+          .from('v_collaboration_deliverables')
+          .select('id,deliverable_status')
+          .inFilter('deliverable_status', const [
+            'AWAITING_DELIVERY',
+            'LINK_SUBMITTED',
+          ]);
+      collabCounts = TodayCollabCounts(
+        pendingApplications: appRows.length,
+        awaitingBrandSignature: agreementRows.length,
+        deliverablesDue: delivRows.length,
+        upcomingSessions: upcomingSessions,
+      );
+    } catch (_) {
+      collabCounts = const TodayCollabCounts();
+    }
+
     return TodayDashboardData(
       brandId: brandId,
       branches: branches,
@@ -146,6 +200,7 @@ class SupabaseTodayDashboardRepository implements TodayDashboardRepository {
       ),
       grantExpiresAt: grantExpiresAt,
       hasExpiringGrant: hasExpiringGrant,
+      collabCounts: collabCounts,
     );
   }
 }

@@ -224,6 +224,49 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
                     ),
                   ],
                 ),
+                if (data.collabCounts.hasAny) ...[
+                  const SizedBox(height: BeautySpacing.space20),
+                  Text(
+                    l10n.todayCollabSummaryTitle,
+                    style: textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: BeautySpacing.space8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _CounterTile(
+                          label: l10n.todayCollabPendingApps,
+                          count: data.collabCounts.pendingApplications,
+                        ),
+                      ),
+                      const SizedBox(width: BeautySpacing.space8),
+                      Expanded(
+                        child: _CounterTile(
+                          label: l10n.todayCollabAwaitingSign,
+                          count: data.collabCounts.awaitingBrandSignature,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: BeautySpacing.space8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _CounterTile(
+                          label: l10n.todayCollabDeliverablesDue,
+                          count: data.collabCounts.deliverablesDue,
+                        ),
+                      ),
+                      const SizedBox(width: BeautySpacing.space8),
+                      Expanded(
+                        child: _CounterTile(
+                          label: l10n.todayCollabUpcomingSessions,
+                          count: data.collabCounts.upcomingSessions,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: BeautySpacing.space20),
                 Text(l10n.todayNeedsActionTitle, style: textTheme.titleLarge),
                 const SizedBox(height: BeautySpacing.space8),

@@ -37,6 +37,26 @@ class TodayOriginCounts {
   int get total => marketplace + brandShareLink + manualExternal;
 }
 
+class TodayCollabCounts {
+  const TodayCollabCounts({
+    this.pendingApplications = 0,
+    this.awaitingBrandSignature = 0,
+    this.deliverablesDue = 0,
+    this.upcomingSessions = 0,
+  });
+
+  final int pendingApplications;
+  final int awaitingBrandSignature;
+  final int deliverablesDue;
+  final int upcomingSessions;
+
+  bool get hasAny =>
+      pendingApplications > 0 ||
+      awaitingBrandSignature > 0 ||
+      deliverablesDue > 0 ||
+      upcomingSessions > 0;
+}
+
 class TodayDashboardData {
   const TodayDashboardData({
     required this.brandId,
@@ -46,6 +66,7 @@ class TodayDashboardData {
     required this.originCounts,
     this.grantExpiresAt,
     this.hasExpiringGrant = false,
+    this.collabCounts = const TodayCollabCounts(),
   });
 
   final String brandId;
@@ -55,4 +76,5 @@ class TodayDashboardData {
   final TodayOriginCounts originCounts;
   final DateTime? grantExpiresAt;
   final bool hasExpiringGrant;
+  final TodayCollabCounts collabCounts;
 }

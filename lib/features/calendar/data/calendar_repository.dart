@@ -117,6 +117,39 @@ class SupabaseBusinessCalendarRepository implements BusinessCalendarRepository {
           ),
         );
       }
+
+      try {
+        final sessionRows = await _client
+            .from('v_brand_castings')
+            .select(
+              'session_id,branch_id,title,starts_at,ends_at,session_status',
+            )
+            .eq('brand_id', brandId)
+            .inFilter('branch_id', branchIds)
+            .not('session_id', 'is', null)
+            .eq('session_status', 'SCHEDULED')
+            .gte('starts_at', rangeStartUtc.toUtc().toIso8601String())
+            .lt('starts_at', rangeEndUtc.toUtc().toIso8601String());
+        for (final s in sessionRows) {
+          final sid = s['session_id'] as String?;
+          final bid = s['branch_id'] as String?;
+          if (sid == null || bid == null) continue;
+          events.add(
+            CalendarEventItem(
+              id: sid,
+              branchId: bid,
+              title: s['title'] as String? ?? '',
+              status: s['session_status'] as String?,
+              source: CalendarEventSource.collaboration,
+              startAtUtc: DateTime.parse(s['starts_at'] as String).toUtc(),
+              endAtUtc: DateTime.parse(s['ends_at'] as String).toUtc(),
+              timezone: tzByBranch[bid] ?? 'Africa/Cairo',
+            ),
+          );
+        }
+      } catch (_) {
+        // Optional collaboration overlay; bookings and blocks remain intact.
+      }
     }
 
     events.sort((a, b) => a.startAtUtc.compareTo(b.startAtUtc));

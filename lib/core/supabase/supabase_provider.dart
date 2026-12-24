@@ -65,6 +65,8 @@ Future<Map<String, dynamic>> _invokeCommand(
     'review.submitCollaboration' ||
     'review.report' => 'review-command',
     'model.portfolioUpsert' => 'media-command',
+    'model.register' || 'model.updateProfile' => 'account-command',
+    'model.setOpenCall' => 'collab-command',
     _ => switch (prefix) {
       'account' => 'account-command',
       'system' => 'system-command',
@@ -85,11 +87,9 @@ Future<Map<String, dynamic>> _invokeCommand(
       'rights' => 'rights-command',
       'verification' => 'verification-command',
       'casting' ||
-      'application' ||
+      'collaboration' ||
       'collab' ||
-      'agreement' ||
-      'session' ||
-      'model' => 'collab-command',
+      'directory' => 'collab-command',
       _ => null,
     },
   };
