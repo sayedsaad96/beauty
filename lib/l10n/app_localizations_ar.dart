@@ -2831,4 +2831,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get manualBookingSubmitCta => 'حفظ الحجز الخارجي';
+
+  @override
+  String get businessBookingsTitle => 'حجوزات البراند';
+
+  @override
+  String get bookingAdminConfirmCta => 'تأكيد الحجز';
+
+  @override
+  String get bookingAdminRejectCta => 'رفض الطلب';
+
+  @override
+  String get bookingAdminVerifyDepositCta => 'تأكيد استلام العربون يدوياً';
+
+  @override
+  String get bookingAdminDepositFailedCta => 'تسجيل تعذّر العربون';
+
+  @override
+  String get bookingAdminCompleteCta => 'إتمام الخدمة';
+
+  @override
+  String get bookingAdminNoShowCta => 'تسجيل عدم حضور';
 }

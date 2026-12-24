@@ -5417,6 +5417,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حفظ الحجز الخارجي'**
   String get manualBookingSubmitCta;
+
+  /// No description provided for @businessBookingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزات البراند'**
+  String get businessBookingsTitle;
+
+  /// No description provided for @bookingAdminConfirmCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحجز'**
+  String get bookingAdminConfirmCta;
+
+  /// No description provided for @bookingAdminRejectCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الطلب'**
+  String get bookingAdminRejectCta;
+
+  /// No description provided for @bookingAdminVerifyDepositCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد استلام العربون يدوياً'**
+  String get bookingAdminVerifyDepositCta;
+
+  /// No description provided for @bookingAdminDepositFailedCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل تعذّر العربون'**
+  String get bookingAdminDepositFailedCta;
+
+  /// No description provided for @bookingAdminCompleteCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام الخدمة'**
+  String get bookingAdminCompleteCta;
+
+  /// No description provided for @bookingAdminNoShowCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل عدم حضور'**
+  String get bookingAdminNoShowCta;
 }
 
 class _AppLocalizationsDelegate

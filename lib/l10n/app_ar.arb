@@ -1079,5 +1079,13 @@
   "manualBookingChannelLabel": "قناة الحجز",
   "manualBookingDepositVerifiedLabel": "تم استلام العربون مسبقاً (تحقق يدوي)",
   "manualBookingDepositPermissionNote": "يتطلب تسجيل استلام العربون صلاحية DEPOSITS_VERIFY؛ سيُحفظ كمنتظر للعربون.",
-  "manualBookingSubmitCta": "حفظ الحجز الخارجي"
+  "manualBookingSubmitCta": "حفظ الحجز الخارجي",
+
+  "businessBookingsTitle": "حجوزات البراند",
+  "bookingAdminConfirmCta": "تأكيد الحجز",
+  "bookingAdminRejectCta": "رفض الطلب",
+  "bookingAdminVerifyDepositCta": "تأكيد استلام العربون يدوياً",
+  "bookingAdminDepositFailedCta": "تسجيل تعذّر العربون",
+  "bookingAdminCompleteCta": "إتمام الخدمة",
+  "bookingAdminNoShowCta": "تسجيل عدم حضور"
 }

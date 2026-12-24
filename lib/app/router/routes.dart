@@ -15,6 +15,8 @@ import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/booking/presentation/booking_wizard_screen.dart';
 import 'package:beauty/features/booking/rebook/presentation/rebook_banner.dart';
+import 'package:beauty/features/booking_admin/presentation/business_booking_detail_screen.dart';
+import 'package:beauty/features/booking_admin/presentation/business_bookings_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
@@ -364,6 +366,31 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessBookings,
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return BusinessBookingsScreen(
+            brandId: brandId,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.muaHome),
+            onOpenBooking: (id) => context.push(
+              '${AppRoutes.businessBookings}/$id?brandId=$brandId',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessBookings}/:id',
+        builder: (context, state) => BusinessBookingDetailScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          bookingId: state.pathParameters['id'] ?? '',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessBookings),
         ),
       ),
       GoRoute(
