@@ -2401,4 +2401,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get homeCentersEmpty =>
       'لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً.';
+
+  @override
+  String get exploreTitle => 'استكشفي';
+
+  @override
+  String get exploreFilterButton => 'تصفية النتائج';
+
+  @override
+  String get exploreSearchHint => 'ابحثي عن إطلالة أو خبيرة أو مركز';
+
+  @override
+  String get exploreTabLooks => 'الإطلالات';
+
+  @override
+  String get exploreTabBrands => 'العلامات';
+
+  @override
+  String get exploreAllCategories => 'الكل';
+
+  @override
+  String get exploreEmptyMessage => 'لا توجد نتائج مطابقة للبحث الحالي.';
+
+  @override
+  String get exploreResetFilters => 'إعادة ضبط الفلاتر';
+
+  @override
+  String exploreVerifiedRating(String average, int count) {
+    return 'تقييم موثّق: $average ($count تقييم)';
+  }
+
+  @override
+  String get exploreInsufficientRatings => 'لا توجد تقييمات كافية بعد';
+
+  @override
+  String get exploreLoadMore => 'المزيد';
+
+  @override
+  String get exploreFilterTitle => 'تصفية النتائج';
+
+  @override
+  String get exploreFilterAvailabilityNote =>
+      'يُتحقّق من التوافر الدقيق أثناء خطوة الحجز.';
+
+  @override
+  String get exploreLocationModeLabel => 'مكان تقديم الخدمة';
+
+  @override
+  String get exploreAllLocations => 'الكل';
+
+  @override
+  String get exploreLocationInBranch => 'داخل الفرع';
+
+  @override
+  String get exploreLocationHome => 'زيارة منزلية';
+
+  @override
+  String get explorePriceMinLabel => 'الحد الأدنى للسعر';
+
+  @override
+  String get explorePriceMaxLabel => 'الحد الأقصى للسعر';
+
+  @override
+  String get exploreApplyFilters => 'تطبيق الفلاتر';
 }

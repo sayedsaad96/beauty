@@ -896,5 +896,36 @@
   "homeArtistsTitle": "خبيرات التجميل",
   "homeArtistsEmpty": "لا توجد خبيرات تجميل متاحات في هذه المنطقة حالياً.",
   "homeCentersTitle": "مراكز التجميل",
-  "homeCentersEmpty": "لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً."
+  "homeCentersEmpty": "لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً.",
+
+  "exploreTitle": "استكشفي",
+  "exploreFilterButton": "تصفية النتائج",
+  "exploreSearchHint": "ابحثي عن إطلالة أو خبيرة أو مركز",
+  "exploreTabLooks": "الإطلالات",
+  "exploreTabBrands": "العلامات",
+  "exploreAllCategories": "الكل",
+  "exploreEmptyMessage": "لا توجد نتائج مطابقة للبحث الحالي.",
+  "exploreResetFilters": "إعادة ضبط الفلاتر",
+  "exploreVerifiedRating": "تقييم موثّق: {average} ({count} تقييم)",
+  "@exploreVerifiedRating": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreInsufficientRatings": "لا توجد تقييمات كافية بعد",
+  "exploreLoadMore": "المزيد",
+  "exploreFilterTitle": "تصفية النتائج",
+  "exploreFilterAvailabilityNote": "يُتحقّق من التوافر الدقيق أثناء خطوة الحجز.",
+  "exploreLocationModeLabel": "مكان تقديم الخدمة",
+  "exploreAllLocations": "الكل",
+  "exploreLocationInBranch": "داخل الفرع",
+  "exploreLocationHome": "زيارة منزلية",
+  "explorePriceMinLabel": "الحد الأدنى للسعر",
+  "explorePriceMaxLabel": "الحد الأقصى للسعر",
+  "exploreApplyFilters": "تطبيق الفلاتر"
 }

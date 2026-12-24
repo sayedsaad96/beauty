@@ -23,6 +23,7 @@ import 'package:beauty/features/onboarding/presentation/client_profile_onboardin
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
+import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/team/presentation/team_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
@@ -512,8 +513,10 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.clientExplore,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navClientExplore,
+                builder: (context, state) => ExploreScreen(
+                  initialCategoryId: state.uri.queryParameters['categoryId'],
+                  onOpenLook: (lookId) => context.push('/looks/$lookId'),
+                  onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
                 ),
               ),
             ],

@@ -4613,6 +4613,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد مراكز تجميل متاحة في هذه المنطقة حالياً.'**
   String get homeCentersEmpty;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشفي'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreFilterButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية النتائج'**
+  String get exploreFilterButton;
+
+  /// No description provided for @exploreSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحثي عن إطلالة أو خبيرة أو مركز'**
+  String get exploreSearchHint;
+
+  /// No description provided for @exploreTabLooks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإطلالات'**
+  String get exploreTabLooks;
+
+  /// No description provided for @exploreTabBrands.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلامات'**
+  String get exploreTabBrands;
+
+  /// No description provided for @exploreAllCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get exploreAllCategories;
+
+  /// No description provided for @exploreEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج مطابقة للبحث الحالي.'**
+  String get exploreEmptyMessage;
+
+  /// No description provided for @exploreResetFilters.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط الفلاتر'**
+  String get exploreResetFilters;
+
+  /// No description provided for @exploreVerifiedRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم موثّق: {average} ({count} تقييم)'**
+  String exploreVerifiedRating(String average, int count);
+
+  /// No description provided for @exploreInsufficientRatings.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقييمات كافية بعد'**
+  String get exploreInsufficientRatings;
+
+  /// No description provided for @exploreLoadMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get exploreLoadMore;
+
+  /// No description provided for @exploreFilterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية النتائج'**
+  String get exploreFilterTitle;
+
+  /// No description provided for @exploreFilterAvailabilityNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُتحقّق من التوافر الدقيق أثناء خطوة الحجز.'**
+  String get exploreFilterAvailabilityNote;
+
+  /// No description provided for @exploreLocationModeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان تقديم الخدمة'**
+  String get exploreLocationModeLabel;
+
+  /// No description provided for @exploreAllLocations.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get exploreAllLocations;
+
+  /// No description provided for @exploreLocationInBranch.
+  ///
+  /// In ar, this message translates to:
+  /// **'داخل الفرع'**
+  String get exploreLocationInBranch;
+
+  /// No description provided for @exploreLocationHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة منزلية'**
+  String get exploreLocationHome;
+
+  /// No description provided for @explorePriceMinLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأدنى للسعر'**
+  String get explorePriceMinLabel;
+
+  /// No description provided for @explorePriceMaxLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى للسعر'**
+  String get explorePriceMaxLabel;
+
+  /// No description provided for @exploreApplyFilters.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق الفلاتر'**
+  String get exploreApplyFilters;
 }
 
 class _AppLocalizationsDelegate
