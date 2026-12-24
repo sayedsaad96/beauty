@@ -7235,6 +7235,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فتح إعدادات الإشعارات'**
   String get notificationsOpenSettings;
+
+  /// No description provided for @preferencesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفضيلات الإشعارات والخصوصية'**
+  String get preferencesTitle;
+
+  /// No description provided for @preferencesBookingLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات الحجوزات الأساسية'**
+  String get preferencesBookingLocked;
+
+  /// No description provided for @preferencesSafetyLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات السلامة والحساب'**
+  String get preferencesSafetyLocked;
+
+  /// No description provided for @preferencesLockedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات إلزامية لضمان متابعة حجوزاتكِ وسلامة حسابكِ ولا يمكن إيقافها.'**
+  String get preferencesLockedNote;
+
+  /// No description provided for @preferencesCollabToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات التعاونات التشغيلية'**
+  String get preferencesCollabToggle;
+
+  /// No description provided for @preferencesRebookToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات إعادة الحجز'**
+  String get preferencesRebookToggle;
+
+  /// No description provided for @preferencesMarketingToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العروض والرسائل التسويقية'**
+  String get preferencesMarketingToggle;
+
+  /// No description provided for @preferencesMarketingNotSentNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُرسل أي رسائل تسويقية في الإصدار الحالي حتى لو تم تفعيل هذا الخيار.'**
+  String get preferencesMarketingNotSentNote;
+
+  /// No description provided for @preferencesQuietHoursTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الهدوء (للتنبيهات غير الإلزامية)'**
+  String get preferencesQuietHoursTitle;
+
+  /// No description provided for @preferencesQuietHoursEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل ساعات الهدوء (22:00 – 08:00)'**
+  String get preferencesQuietHoursEnabled;
+
+  /// No description provided for @preferencesWeeklyCapLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأسبوعي للرسائل التسويقية (محفوظ للإصدار القادم)'**
+  String get preferencesWeeklyCapLabel;
+
+  /// No description provided for @preferencesAnalyticsToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السماح بتحليلات الاستخدام المجهّلة'**
+  String get preferencesAnalyticsToggle;
+
+  /// No description provided for @preferencesSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ تفضيلاتكِ بنجاح.'**
+  String get preferencesSavedToast;
 }
 
 class _AppLocalizationsDelegate

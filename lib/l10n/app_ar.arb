@@ -1442,5 +1442,19 @@
   "notificationsPermissionBody": "تصلكِ التحديثات داخل صندوق الإشعارات دائماً. يمكنكِ تفعيل التنبيهات الخارجية لاحقاً من إعدادات الجهاز، ولا نضمن وصول التنبيهات الفوري عبر الشبكة.",
   "notificationsPermissionAllow": "متابعة",
   "notificationsPermissionLater": "ليس الآن",
-  "notificationsOpenSettings": "فتح إعدادات الإشعارات"
+  "notificationsOpenSettings": "فتح إعدادات الإشعارات",
+
+  "preferencesTitle": "تفضيلات الإشعارات والخصوصية",
+  "preferencesBookingLocked": "إشعارات الحجوزات الأساسية",
+  "preferencesSafetyLocked": "تنبيهات السلامة والحساب",
+  "preferencesLockedNote": "إشعارات إلزامية لضمان متابعة حجوزاتكِ وسلامة حسابكِ ولا يمكن إيقافها.",
+  "preferencesCollabToggle": "إشعارات التعاونات التشغيلية",
+  "preferencesRebookToggle": "تذكيرات إعادة الحجز",
+  "preferencesMarketingToggle": "العروض والرسائل التسويقية",
+  "preferencesMarketingNotSentNote": "لا تُرسل أي رسائل تسويقية في الإصدار الحالي حتى لو تم تفعيل هذا الخيار.",
+  "preferencesQuietHoursTitle": "ساعات الهدوء (للتنبيهات غير الإلزامية)",
+  "preferencesQuietHoursEnabled": "تفعيل ساعات الهدوء (22:00 – 08:00)",
+  "preferencesWeeklyCapLabel": "الحد الأسبوعي للرسائل التسويقية (محفوظ للإصدار القادم)",
+  "preferencesAnalyticsToggle": "السماح بتحليلات الاستخدام المجهّلة",
+  "preferencesSavedToast": "تم حفظ تفضيلاتكِ بنجاح."
 }

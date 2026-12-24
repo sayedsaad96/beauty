@@ -3804,4 +3804,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationsOpenSettings => 'فتح إعدادات الإشعارات';
+
+  @override
+  String get preferencesTitle => 'تفضيلات الإشعارات والخصوصية';
+
+  @override
+  String get preferencesBookingLocked => 'إشعارات الحجوزات الأساسية';
+
+  @override
+  String get preferencesSafetyLocked => 'تنبيهات السلامة والحساب';
+
+  @override
+  String get preferencesLockedNote =>
+      'إشعارات إلزامية لضمان متابعة حجوزاتكِ وسلامة حسابكِ ولا يمكن إيقافها.';
+
+  @override
+  String get preferencesCollabToggle => 'إشعارات التعاونات التشغيلية';
+
+  @override
+  String get preferencesRebookToggle => 'تذكيرات إعادة الحجز';
+
+  @override
+  String get preferencesMarketingToggle => 'العروض والرسائل التسويقية';
+
+  @override
+  String get preferencesMarketingNotSentNote =>
+      'لا تُرسل أي رسائل تسويقية في الإصدار الحالي حتى لو تم تفعيل هذا الخيار.';
+
+  @override
+  String get preferencesQuietHoursTitle =>
+      'ساعات الهدوء (للتنبيهات غير الإلزامية)';
+
+  @override
+  String get preferencesQuietHoursEnabled =>
+      'تفعيل ساعات الهدوء (22:00 – 08:00)';
+
+  @override
+  String get preferencesWeeklyCapLabel =>
+      'الحد الأسبوعي للرسائل التسويقية (محفوظ للإصدار القادم)';
+
+  @override
+  String get preferencesAnalyticsToggle => 'السماح بتحليلات الاستخدام المجهّلة';
+
+  @override
+  String get preferencesSavedToast => 'تم حفظ تفضيلاتكِ بنجاح.';
 }

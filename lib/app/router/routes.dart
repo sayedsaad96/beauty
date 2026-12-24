@@ -5,6 +5,7 @@ import 'package:beauty/app/router/shells/model_shell.dart';
 import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/design_system/components/navigation.dart';
+import 'package:beauty/features/account/preferences/presentation/preferences_screen.dart';
 import 'package:beauty/features/account/presentation/account_deletion_screen.dart';
 import 'package:beauty/features/account/presentation/account_hub_screen.dart';
 import 'package:beauty/features/account/presentation/data_export_screen.dart';
@@ -210,6 +211,8 @@ GoRouter createAppRouter({
         'export' => AppRoutes.accountExport,
         'help' => AppRoutes.accountHelp,
         'legal' => AppRoutes.accountLegal,
+        'notifications' => '/notifications',
+        'privacy' => '/account/preferences',
         _ => null,
       };
       if (path != null) context.push(path);
@@ -834,6 +837,14 @@ GoRouter createAppRouter({
           brandId: state.uri.queryParameters['brandId'] ?? '',
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: '/account/preferences',
+        builder: (context, state) => PreferencesScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
         ),
       ),
       GoRoute(
