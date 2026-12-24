@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.publishLegalDoc.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.publishLegalDoc"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "doc_type": {
+          "enum": [
+            "TERMS",
+            "PRIVACY",
+            "CONTENT_POLICY",
+            "COLLABORATION_TERMS",
+            "HOME_VISIT_SAFETY",
+            "RIGHTS_DECLARATION"
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 16
+        },
+        "body_md": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 50000
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "doc_type",
+        "locale",
+        "body_md",
+        "reason_text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

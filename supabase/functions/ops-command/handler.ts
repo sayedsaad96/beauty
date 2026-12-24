@@ -30,6 +30,7 @@ import { founderAdminRoutes } from "./founder.ts";
 import { grantRoutes } from "./grants.ts";
 import { bundleRoutes } from "./bundles.ts";
 import { settingRoutes } from "./settings.ts";
+import { legalRoutes } from "./legal.ts";
 import retryOutbox from "../../../contracts/commands/admin.retryOutbox.request.json" with {
   type: "json",
 };
@@ -93,6 +94,7 @@ const routes = new Map<string, CommandRoute>([
   ...grantRoutes,
   ...bundleRoutes,
   ...settingRoutes,
+  ...legalRoutes,
 ]);
 
 export function createOpsCommandHandler(
@@ -112,7 +114,7 @@ export function createOpsCommandHandler(
             ? "AUDIT_READ"
             : founderAdminRoutes.has(name)
             ? "INVITES_MANAGE"
-            : cmsRoutes.has(name)
+            : cmsRoutes.has(name) || legalRoutes.has(name)
             ? "CMS_PUBLISH"
             : name === "admin.manageStaff"
             ? "STAFF_MANAGE"

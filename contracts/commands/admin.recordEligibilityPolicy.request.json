@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.recordEligibilityPolicy.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.recordEligibilityPolicy"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "min_registration_age": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 25
+        },
+        "contract_age_rule": {
+          "enum": [
+            "UNRESOLVED_18_20_BLOCKED",
+            "LEGAL_DECISION_ALLOW_18_20",
+            "REQUIRE_21_PLUS"
+          ]
+        },
+        "legal_ref": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 200
+        },
+        "reason_text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "min_registration_age",
+        "contract_age_rule",
+        "legal_ref",
+        "reason_text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
