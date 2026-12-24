@@ -3549,4 +3549,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modelOnboardingContinueCta => 'استكشاف الفرص';
+
+  @override
+  String get modelOppsTitle => 'فرص التعاون';
+
+  @override
+  String get modelOppsEmpty => 'لا توجد فرص تعاون متاحة حالياً.';
+
+  @override
+  String get modelOppsDetailTitle => 'تفاصيل الفرصة';
+
+  @override
+  String get modelOppsFreeApplyNote => 'التقديم مجاني ولا يحجز وقتكِ.';
+
+  @override
+  String get modelOppsApplyCta => 'قدّمي الآن';
+
+  @override
+  String get modelOppsAlreadyApplied => 'تم التقديم مسبقاً';
+
+  @override
+  String get modelOppsApplyNoteLabel => 'ملاحظة اختيارية (حتى 300 حرف)';
+
+  @override
+  String get modelOppsApplySentToast => 'تم إرسال طلبك بنجاح.';
+
+  @override
+  String modelOppsSlotsLeft(int count) {
+    return 'متبقي $count مقعد';
+  }
 }

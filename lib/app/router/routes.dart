@@ -44,6 +44,8 @@ import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/insights/presentation/business_insights_screen.dart';
 import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
+import 'package:beauty/features/model/castings/presentation/model_casting_detail_screen.dart';
+import 'package:beauty/features/model/castings/presentation/model_opportunities_screen.dart';
 import 'package:beauty/features/model/onboarding/presentation/model_onboarding_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
@@ -384,12 +386,11 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/castings/:id',
-        builder: (context, state) => TabPlaceholderScreen(
-          title: AppLocalizations.of(context)!.navModelOpportunities,
-          backLabel: AppLocalizations.of(context)!.designBack,
+        builder: (context, state) => ModelCastingDetailScreen(
+          castingId: state.pathParameters['id'] ?? '',
           onBack: () => context.canPop()
               ? context.pop()
-              : context.go(AppRoutes.clientHome),
+              : context.go(AppRoutes.modelOpportunities),
         ),
       ),
       GoRoute(
@@ -1316,8 +1317,8 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.modelOpportunities,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navModelOpportunities,
+                builder: (context, state) => ModelOpportunitiesScreen(
+                  onOpenCasting: (id) => context.push('/castings/$id'),
                 ),
               ),
             ],

@@ -1351,5 +1351,22 @@
   "modelOnboardingPhoneBadge": "تم توثيق الرقم",
   "modelOnboardingPhotoPendingBadge": "توثيق الصورة قيد الانتظار",
   "modelOnboardingEligibilitySummary": "يمكنكِ التقديم على الفرص الآن مجاناً؛ تأكيد الاتفاقات يتطلب استيفاء الأهلية وتوثيق الصورة لاحقاً.",
-  "modelOnboardingContinueCta": "استكشاف الفرص"
+  "modelOnboardingContinueCta": "استكشاف الفرص",
+
+  "modelOppsTitle": "فرص التعاون",
+  "modelOppsEmpty": "لا توجد فرص تعاون متاحة حالياً.",
+  "modelOppsDetailTitle": "تفاصيل الفرصة",
+  "modelOppsFreeApplyNote": "التقديم مجاني ولا يحجز وقتكِ.",
+  "modelOppsApplyCta": "قدّمي الآن",
+  "modelOppsAlreadyApplied": "تم التقديم مسبقاً",
+  "modelOppsApplyNoteLabel": "ملاحظة اختيارية (حتى 300 حرف)",
+  "modelOppsApplySentToast": "تم إرسال طلبك بنجاح.",
+  "modelOppsSlotsLeft": "متبقي {count} مقعد",
+  "@modelOppsSlotsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -6767,6 +6767,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'استكشاف الفرص'**
   String get modelOnboardingContinueCta;
+
+  /// No description provided for @modelOppsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرص التعاون'**
+  String get modelOppsTitle;
+
+  /// No description provided for @modelOppsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فرص تعاون متاحة حالياً.'**
+  String get modelOppsEmpty;
+
+  /// No description provided for @modelOppsDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الفرصة'**
+  String get modelOppsDetailTitle;
+
+  /// No description provided for @modelOppsFreeApplyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقديم مجاني ولا يحجز وقتكِ.'**
+  String get modelOppsFreeApplyNote;
+
+  /// No description provided for @modelOppsApplyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'قدّمي الآن'**
+  String get modelOppsApplyCta;
+
+  /// No description provided for @modelOppsAlreadyApplied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التقديم مسبقاً'**
+  String get modelOppsAlreadyApplied;
+
+  /// No description provided for @modelOppsApplyNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة اختيارية (حتى 300 حرف)'**
+  String get modelOppsApplyNoteLabel;
+
+  /// No description provided for @modelOppsApplySentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلبك بنجاح.'**
+  String get modelOppsApplySentToast;
+
+  /// No description provided for @modelOppsSlotsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي {count} مقعد'**
+  String modelOppsSlotsLeft(int count);
 }
 
 class _AppLocalizationsDelegate
