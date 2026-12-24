@@ -20,6 +20,7 @@ import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
+import 'package:beauty/features/business_dashboard/presentation/today_dashboard_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
@@ -90,6 +91,12 @@ abstract final class AppRoutes {
   static const businessPortfolio = '/business/portfolio';
   static const businessPlan = '/business/plan';
   static const businessBranches = '/business/branches';
+  static const businessManualBooking = '/business/manual-booking';
+  static const businessBookings = '/business/bookings';
+  static const businessCrm = '/business/crm';
+  static const businessReviews = '/business/reviews';
+  static const businessInsights = '/business/insights';
+  static const businessActivity = '/business/activity';
 
   // Model shell
   static const modelOpportunities = '/model/opportunities';
@@ -693,9 +700,41 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.muaHome,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessOverview,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => !m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessOverview,
+                    );
+                  }
+                  return TodayDashboardScreen(
+                    brandId: brandId,
+                    onAddManualBooking: () => context.push(
+                      '${AppRoutes.businessManualBooking}?brandId=$brandId',
+                    ),
+                    onBlockTime: () => context.push(
+                      '${AppRoutes.businessResources}?brandId=$brandId',
+                    ),
+                    onShareBrandLink: () => context.push(
+                      '${AppRoutes.businessShareLink}?brandId=$brandId',
+                    ),
+                    onOpenBooking: (id) =>
+                        context.push('${AppRoutes.businessBookings}/$id?brandId=$brandId'),
+                    onOpenPlan: () => context.push(
+                      '${AppRoutes.businessPlan}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -772,9 +811,41 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.centerHome,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessOverview,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final matching = caps.brandMemberships.where(
+                    (m) => m.isBeautyCenter,
+                  );
+                  final brandId = matching.isNotEmpty
+                      ? matching.first.brandId
+                      : (caps.brandMemberships.isNotEmpty
+                            ? caps.brandMemberships.first.brandId
+                            : '');
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessOverview,
+                    );
+                  }
+                  return TodayDashboardScreen(
+                    brandId: brandId,
+                    onAddManualBooking: () => context.push(
+                      '${AppRoutes.businessManualBooking}?brandId=$brandId',
+                    ),
+                    onBlockTime: () => context.push(
+                      '${AppRoutes.businessResources}?brandId=$brandId',
+                    ),
+                    onShareBrandLink: () => context.push(
+                      '${AppRoutes.businessShareLink}?brandId=$brandId',
+                    ),
+                    onOpenBooking: (id) =>
+                        context.push('${AppRoutes.businessBookings}/$id?brandId=$brandId'),
+                    onOpenPlan: () => context.push(
+                      '${AppRoutes.businessPlan}?brandId=$brandId',
+                    ),
+                  );
+                },
               ),
             ],
           ),

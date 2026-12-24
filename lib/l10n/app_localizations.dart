@@ -5243,6 +5243,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إرسال البلاغ لفريق السلامة.'**
   String get reviewReportedToast;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get todayTitle;
+
+  /// No description provided for @todayAllBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الفروع'**
+  String get todayAllBranches;
+
+  /// No description provided for @todayGrantExpiringBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي المنحة الترويجية خلال أقل من ١٤ يوماً. راجعي تفاصيل الخطة.'**
+  String get todayGrantExpiringBanner;
+
+  /// No description provided for @todayBookingsHeroCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} حجز اليوم'**
+  String todayBookingsHeroCount(int count);
+
+  /// No description provided for @todayQuickManualBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حجز خارجي'**
+  String get todayQuickManualBooking;
+
+  /// No description provided for @todayQuickBlockTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر وقت'**
+  String get todayQuickBlockTime;
+
+  /// No description provided for @todayQuickShareLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط البراند'**
+  String get todayQuickShareLink;
+
+  /// No description provided for @todayCountersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الحجوزات حسب المصدر'**
+  String get todayCountersTitle;
+
+  /// No description provided for @todayOriginMarketplace.
+  ///
+  /// In ar, this message translates to:
+  /// **'السوق'**
+  String get todayOriginMarketplace;
+
+  /// No description provided for @todayOriginShareLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط البراند'**
+  String get todayOriginShareLink;
+
+  /// No description provided for @todayOriginManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'خارجي'**
+  String get todayOriginManual;
+
+  /// No description provided for @todayNeedsActionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج إجراء اليوم'**
+  String get todayNeedsActionTitle;
+
+  /// No description provided for @todayNoActionsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إجراءات مطلوبة اليوم.'**
+  String get todayNoActionsEmpty;
+
+  /// No description provided for @todayActionApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get todayActionApproval;
+
+  /// No description provided for @todayActionDeposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار تأكيد العربون'**
+  String get todayActionDeposit;
+
+  /// No description provided for @todayActionHoldExpiring.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة العربون قاربت على الانتهاء'**
+  String get todayActionHoldExpiring;
 }
 
 class _AppLocalizationsDelegate

@@ -1040,5 +1040,29 @@
   "reviewReportTitle": "الإبلاغ عن تقييم",
   "reviewReportNoteLabel": "تفاصيل إضافية (اختياري)",
   "reviewReportSubmitCta": "إرسال البلاغ",
-  "reviewReportedToast": "تم إرسال البلاغ لفريق السلامة."
+  "reviewReportedToast": "تم إرسال البلاغ لفريق السلامة.",
+
+  "todayTitle": "اليوم",
+  "todayAllBranches": "كل الفروع",
+  "todayGrantExpiringBanner": "تنتهي المنحة الترويجية خلال أقل من ١٤ يوماً. راجعي تفاصيل الخطة.",
+  "todayBookingsHeroCount": "{count} حجز اليوم",
+  "@todayBookingsHeroCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayQuickManualBooking": "إضافة حجز خارجي",
+  "todayQuickBlockTime": "حظر وقت",
+  "todayQuickShareLink": "مشاركة رابط البراند",
+  "todayCountersTitle": "عدد الحجوزات حسب المصدر",
+  "todayOriginMarketplace": "السوق",
+  "todayOriginShareLink": "رابط البراند",
+  "todayOriginManual": "خارجي",
+  "todayNeedsActionTitle": "يحتاج إجراء اليوم",
+  "todayNoActionsEmpty": "لا توجد إجراءات مطلوبة اليوم.",
+  "todayActionApproval": "بانتظار الموافقة",
+  "todayActionDeposit": "بانتظار تأكيد العربون",
+  "todayActionHoldExpiring": "مهلة العربون قاربت على الانتهاء"
 }

@@ -2738,4 +2738,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewReportedToast => 'تم إرسال البلاغ لفريق السلامة.';
+
+  @override
+  String get todayTitle => 'اليوم';
+
+  @override
+  String get todayAllBranches => 'كل الفروع';
+
+  @override
+  String get todayGrantExpiringBanner =>
+      'تنتهي المنحة الترويجية خلال أقل من ١٤ يوماً. راجعي تفاصيل الخطة.';
+
+  @override
+  String todayBookingsHeroCount(int count) {
+    return '$count حجز اليوم';
+  }
+
+  @override
+  String get todayQuickManualBooking => 'إضافة حجز خارجي';
+
+  @override
+  String get todayQuickBlockTime => 'حظر وقت';
+
+  @override
+  String get todayQuickShareLink => 'مشاركة رابط البراند';
+
+  @override
+  String get todayCountersTitle => 'عدد الحجوزات حسب المصدر';
+
+  @override
+  String get todayOriginMarketplace => 'السوق';
+
+  @override
+  String get todayOriginShareLink => 'رابط البراند';
+
+  @override
+  String get todayOriginManual => 'خارجي';
+
+  @override
+  String get todayNeedsActionTitle => 'يحتاج إجراء اليوم';
+
+  @override
+  String get todayNoActionsEmpty => 'لا توجد إجراءات مطلوبة اليوم.';
+
+  @override
+  String get todayActionApproval => 'بانتظار الموافقة';
+
+  @override
+  String get todayActionDeposit => 'بانتظار تأكيد العربون';
+
+  @override
+  String get todayActionHoldExpiring => 'مهلة العربون قاربت على الانتهاء';
 }
