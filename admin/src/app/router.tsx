@@ -13,9 +13,12 @@ import { AccountsPage } from "../features/accounts/AccountsPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
 import { BrandTrustPage } from "../features/brand-trust/BrandTrustPage";
 import { CastingReviewPage } from "../features/casting-review/CastingReviewPage";
+import { CmsPage } from "../features/cms/CmsPage";
 import { DisputesPage } from "../features/disputes/DisputesPage";
 import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
+import { AreasPage } from "../features/reference-data/AreasPage";
+import { CategoriesPage } from "../features/reference-data/CategoriesPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
 import { EmergencyPage } from "../features/recovery-emergency/EmergencyPage";
 import { AuthGuard } from "./AuthGuard";
@@ -87,6 +90,12 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <DisputesPage />
                 ) : item.id === "safety-appeals" ? (
                   <ModerationPage mode="appeals" />
+                ) : item.id === "content-cms" ? (
+                  <CmsPage />
+                ) : item.id === "content-categories" ? (
+                  <CategoriesPage />
+                ) : item.id === "content-areas" ? (
+                  <AreasPage />
                 ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
