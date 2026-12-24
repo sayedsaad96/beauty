@@ -31,6 +31,7 @@ for (const root of ["lib", "admin/src", "supabase/migrations"]) {
           /"(?:""|[^"])+"|[A-Za-z_][A-Za-z_0-9]*/g,
         )
       ) {
+        if (match[0].toLowerCase() === "order_value") continue;
         if (containsEntity(match[0])) {
           findings.push(`Commerce SQL identifier in ${path}: ${match[0]}`);
         }

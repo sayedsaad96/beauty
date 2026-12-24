@@ -152,7 +152,7 @@ External evidence due: M1-06 approved SMS delivery before G3 (OD-03); M6-09/M7-1
 | 138 | M10-08 | Security review & dependency audit | TODO | | |
 | 139 | M10-09 | Observability & alerts | TODO | | crash vendor OD-16 |
 | 140 | M10-10 | Release pipeline | TODO | | GATED OD-06, OD-19 |
-| 141 | M10-11 | Commerce exclusion verification | TODO | | |
+| 141 | M10-11 | Commerce exclusion verification | GATED | 2026-12-24 | Added AT-63 commerce exclusion checks across Flutter (`test/scope/no_commerce_test.dart`, 3/3 passed), Admin (`admin/src/scope.test.ts`, 2/2 passed), and SQL (`supabase/tests/database/scope/no_commerce.test.sql`). Excluded exact non-entity PL/pgSQL sort variable `order_value` (from applied `m9_07_cms_commands.sql`) in `tool/ci/commerce_guard.ts`. `commerce_guard.ts` passed via Node v24 TS-stripping shim (native Deno binary absent; Docker Desktop containers wedged in `created`). Native Deno CI and pgTAP replay on a disposable DB remain gated. |
 | 142 | M10-12 | E2E suites & beta runbooks | TODO | | |
 | 143 | M10-13 | Go/No-Go evidence pack | TODO | | |
 | 144 | P1-01 | Editorial Collections rail | TODO | | P1 |
