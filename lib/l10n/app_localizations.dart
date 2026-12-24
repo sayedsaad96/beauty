@@ -7313,6 +7313,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حفظ تفضيلاتكِ بنجاح.'**
   String get preferencesSavedToast;
+
+  /// No description provided for @safetyCenterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز السلامة'**
+  String get safetyCenterTitle;
+
+  /// No description provided for @safetyRulesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قواعد السلامة والخصوصية'**
+  String get safetyRulesTitle;
+
+  /// No description provided for @safetyRulesBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نطلب صور هوية أو بيانات حساسة خارج الضرورة. تُراجع البلاغات بسرية، ولا يُكشف عن هوية المبلِّغة للطرف الآخر.'**
+  String get safetyRulesBody;
+
+  /// No description provided for @safetyBadgeLegendTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل الشارات'**
+  String get safetyBadgeLegendTitle;
+
+  /// No description provided for @safetyBlocksLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحسابات المحظورة'**
+  String get safetyBlocksLink;
+
+  /// No description provided for @safetyReportsLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغاتي'**
+  String get safetyReportsLink;
+
+  /// No description provided for @safetyAppealsLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرارات والاعتراضات'**
+  String get safetyAppealsLink;
+
+  /// No description provided for @safetyReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن محتوى أو سلوك'**
+  String get safetyReportTitle;
+
+  /// No description provided for @safetyReportReasonLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب البلاغ'**
+  String get safetyReportReasonLabel;
+
+  /// No description provided for @safetyReportNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل إضافية (اختياري، حتى 500 حرف)'**
+  String get safetyReportNoteLabel;
+
+  /// No description provided for @safetyReportSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال البلاغ'**
+  String get safetyReportSubmitCta;
+
+  /// No description provided for @safetyReportSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلام بلاغكِ وسيتم مراجعته من فريق السلامة.'**
+  String get safetyReportSentToast;
+
+  /// No description provided for @safetyBlocksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحسابات المحظورة'**
+  String get safetyBlocksTitle;
+
+  /// No description provided for @safetyBlocksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حسابات محظورة حالياً.'**
+  String get safetyBlocksEmpty;
+
+  /// No description provided for @safetyUnblockCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحظر'**
+  String get safetyUnblockCta;
+
+  /// No description provided for @safetyBlockConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر الحساب'**
+  String get safetyBlockConfirmTitle;
+
+  /// No description provided for @safetyBlockConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يتمكن أي طرف من رؤية محتوى الآخر أو إرسال طلبات جديدة بينكما.'**
+  String get safetyBlockConfirmBody;
+
+  /// No description provided for @safetyBlockedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحظر بنجاح.'**
+  String get safetyBlockedToast;
+
+  /// No description provided for @safetyUnblockedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الحظر.'**
+  String get safetyUnblockedToast;
+
+  /// No description provided for @safetyReportsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغاتي'**
+  String get safetyReportsTitle;
+
+  /// No description provided for @safetyReportsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم ترسلي أي بلاغات بعد.'**
+  String get safetyReportsEmpty;
+
+  /// No description provided for @safetyAppealsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرارات والاعتراضات'**
+  String get safetyAppealsTitle;
+
+  /// No description provided for @safetyAppealsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قرارات إشراف على حسابكِ حالياً.'**
+  String get safetyAppealsEmpty;
+
+  /// No description provided for @safetyAppealCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديم اعتراض'**
+  String get safetyAppealCta;
+
+  /// No description provided for @safetyAppealNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضّحي سبب الاعتراض (حتى 500 حرف)'**
+  String get safetyAppealNoteLabel;
+
+  /// No description provided for @safetyAppealSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال اعتراضكِ للمراجعة.'**
+  String get safetyAppealSentToast;
 }
 
 class _AppLocalizationsDelegate

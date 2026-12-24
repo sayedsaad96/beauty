@@ -14,8 +14,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:uuid/uuid.dart';
 
-/// Compile-time toggle keeping report hidden until M8-05 safety report sheet lands.
-const bool kSafetyReportEnabled = false;
+/// Compile-time toggle enabling safety reporting once M8-05 lands.
+const bool kSafetyReportEnabled = true;
 
 class LookDetailScreen extends ConsumerStatefulWidget {
   const LookDetailScreen({

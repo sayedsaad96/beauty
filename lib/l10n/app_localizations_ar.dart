@@ -3848,4 +3848,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get preferencesSavedToast => 'تم حفظ تفضيلاتكِ بنجاح.';
+
+  @override
+  String get safetyCenterTitle => 'مركز السلامة';
+
+  @override
+  String get safetyRulesTitle => 'قواعد السلامة والخصوصية';
+
+  @override
+  String get safetyRulesBody =>
+      'لا نطلب صور هوية أو بيانات حساسة خارج الضرورة. تُراجع البلاغات بسرية، ولا يُكشف عن هوية المبلِّغة للطرف الآخر.';
+
+  @override
+  String get safetyBadgeLegendTitle => 'دليل الشارات';
+
+  @override
+  String get safetyBlocksLink => 'الحسابات المحظورة';
+
+  @override
+  String get safetyReportsLink => 'بلاغاتي';
+
+  @override
+  String get safetyAppealsLink => 'القرارات والاعتراضات';
+
+  @override
+  String get safetyReportTitle => 'إبلاغ عن محتوى أو سلوك';
+
+  @override
+  String get safetyReportReasonLabel => 'سبب البلاغ';
+
+  @override
+  String get safetyReportNoteLabel => 'تفاصيل إضافية (اختياري، حتى 500 حرف)';
+
+  @override
+  String get safetyReportSubmitCta => 'إرسال البلاغ';
+
+  @override
+  String get safetyReportSentToast =>
+      'تم استلام بلاغكِ وسيتم مراجعته من فريق السلامة.';
+
+  @override
+  String get safetyBlocksTitle => 'الحسابات المحظورة';
+
+  @override
+  String get safetyBlocksEmpty => 'لا توجد حسابات محظورة حالياً.';
+
+  @override
+  String get safetyUnblockCta => 'إلغاء الحظر';
+
+  @override
+  String get safetyBlockConfirmTitle => 'حظر الحساب';
+
+  @override
+  String get safetyBlockConfirmBody =>
+      'لن يتمكن أي طرف من رؤية محتوى الآخر أو إرسال طلبات جديدة بينكما.';
+
+  @override
+  String get safetyBlockedToast => 'تم الحظر بنجاح.';
+
+  @override
+  String get safetyUnblockedToast => 'تم إلغاء الحظر.';
+
+  @override
+  String get safetyReportsTitle => 'بلاغاتي';
+
+  @override
+  String get safetyReportsEmpty => 'لم ترسلي أي بلاغات بعد.';
+
+  @override
+  String get safetyAppealsTitle => 'القرارات والاعتراضات';
+
+  @override
+  String get safetyAppealsEmpty => 'لا توجد قرارات إشراف على حسابكِ حالياً.';
+
+  @override
+  String get safetyAppealCta => 'تقديم اعتراض';
+
+  @override
+  String get safetyAppealNoteLabel => 'وضّحي سبب الاعتراض (حتى 500 حرف)';
+
+  @override
+  String get safetyAppealSentToast => 'تم إرسال اعتراضكِ للمراجعة.';
 }

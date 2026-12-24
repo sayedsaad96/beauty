@@ -63,6 +63,11 @@ import 'package:beauty/features/resources/presentation/resources_screen.dart';
 import 'package:beauty/features/reviews/presentation/report_review_dialog.dart';
 import 'package:beauty/features/reviews/presentation/submit_service_review_sheet.dart';
 import 'package:beauty/features/reviews_manage/presentation/reviews_manage_screen.dart';
+import 'package:beauty/features/safety/presentation/appeal_screen.dart';
+import 'package:beauty/features/safety/presentation/blocked_accounts_screen.dart';
+import 'package:beauty/features/safety/presentation/my_reports_screen.dart';
+import 'package:beauty/features/safety/presentation/report_sheet.dart';
+import 'package:beauty/features/safety/presentation/safety_center_screen.dart';
 import 'package:beauty/features/saves/presentation/saves_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
@@ -213,6 +218,7 @@ GoRouter createAppRouter({
         'legal' => AppRoutes.accountLegal,
         'notifications' => '/notifications',
         'privacy' => '/account/preferences',
+        'safety' => '/account/safety',
         _ => null,
       };
       if (path != null) context.push(path);
@@ -420,6 +426,11 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.modelOpportunities),
+          onReportCasting: () => ReportSheet.show(
+            context,
+            targetType: 'CASTING',
+            targetId: state.pathParameters['id'] ?? '',
+          ),
         ),
       ),
       GoRoute(
@@ -444,6 +455,11 @@ GoRouter createAppRouter({
                         '${AppRoutes.businessRebookCollab}?agreementId=$agreementId',
                       )
                     : null,
+                onReportSafety: () => ReportSheet.show(
+                  context,
+                  targetType: 'AGREEMENT',
+                  targetId: agreementId,
+                ),
               ),
             ),
           );
@@ -592,6 +608,11 @@ GoRouter createAppRouter({
                 : context.go(AppRoutes.businessDirectory),
             onCreateInviteOnlyCasting: () => context.push(
               '${AppRoutes.businessCastings}/new?brandId=$brandId&visibility=INVITE_ONLY',
+            ),
+            onReportModel: () => ReportSheet.show(
+              context,
+              targetType: 'MODEL_PROFILE',
+              targetId: state.pathParameters['modelId'] ?? '',
             ),
           );
         },
@@ -805,6 +826,11 @@ GoRouter createAppRouter({
             '/book/$brandId?branchId=$branchId&serviceId=$serviceId&sourcePortfolioId=${state.pathParameters['id'] ?? ''}',
           ),
           onOpenOtherLook: (lookId) => context.push('/looks/$lookId'),
+          onReportLook: (lookId) => ReportSheet.show(
+            context,
+            targetType: 'PORTFOLIO_ITEM',
+            targetId: lookId,
+          ),
         ),
       ),
       GoRoute(
@@ -838,6 +864,43 @@ GoRouter createAppRouter({
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
+      ),
+      GoRoute(
+        path: '/account/safety',
+        builder: (context, state) => SafetyCenterScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientAccount),
+          onOpenBlocks: () => context.push('/account/safety/blocks'),
+          onOpenReports: () => context.push('/account/safety/reports'),
+          onOpenAppeals: () => context.push('/account/safety/appeals'),
+        ),
+        routes: [
+          GoRoute(
+            path: 'blocks',
+            builder: (context, state) => BlockedAccountsScreen(
+              onBack: () => context.canPop()
+                  ? context.pop()
+                  : context.go('/account/safety'),
+            ),
+          ),
+          GoRoute(
+            path: 'reports',
+            builder: (context, state) => MyReportsScreen(
+              onBack: () => context.canPop()
+                  ? context.pop()
+                  : context.go('/account/safety'),
+            ),
+          ),
+          GoRoute(
+            path: 'appeals',
+            builder: (context, state) => AppealScreen(
+              onBack: () => context.canPop()
+                  ? context.pop()
+                  : context.go('/account/safety'),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: '/account/preferences',
@@ -1171,6 +1234,7 @@ GoRouter createAppRouter({
                     onOpenSessions: () => context.push(
                       '${AppRoutes.businessSessions}?brandId=$brandId',
                     ),
+                    onOpenAppeal: () => context.push('/account/safety/appeals'),
                   );
                 },
               ),
@@ -1336,6 +1400,7 @@ GoRouter createAppRouter({
                     onOpenSessions: () => context.push(
                       '${AppRoutes.businessSessions}?brandId=$brandId',
                     ),
+                    onOpenAppeal: () => context.push('/account/safety/appeals'),
                   );
                 },
               ),
