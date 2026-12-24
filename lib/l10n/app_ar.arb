@@ -1020,5 +1020,15 @@
   "savesEmpty": "لا توجد عناصر محفوظة حالياً.",
   "savesUnavailableItem": "لم يعد متاحًا",
   "savesRemoveCta": "إزالة",
-  "savesRecentlyViewedTitle": "شاهدتِه مؤخراً (على هذا الجهاز فقط)"
+  "savesRecentlyViewedTitle": "شاهدتِه مؤخراً (على هذا الجهاز فقط)",
+
+  "rebookCurrentPricesBanner": "الأسعار والتوافر وفق التحديث الحالي. لا تُنسخ حالة العربون السابقة.",
+  "rebookRemovedServicesWarning": "خدمات لم تعد متاحة: {services}",
+  "@rebookRemovedServicesWarning": {
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  }
 }

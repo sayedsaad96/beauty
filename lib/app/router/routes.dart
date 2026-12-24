@@ -14,6 +14,7 @@ import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/booking/presentation/booking_wizard_screen.dart';
+import 'package:beauty/features/booking/rebook/presentation/rebook_banner.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
@@ -426,6 +427,9 @@ GoRouter createAppRouter({
           sourcePortfolioId: state.uri.queryParameters['sourcePortfolioId'],
           rebookSourceType: state.uri.queryParameters['rebookSourceType'],
           rebookSourceId: state.uri.queryParameters['rebookSourceId'],
+          rebookBanner: state.uri.queryParameters['rebookSourceType'] != null
+              ? const RebookBanner()
+              : null,
           attributionToken: state.uri.queryParameters['attributionToken'],
           onBack: () => context.canPop()
               ? context.pop()
@@ -447,6 +451,9 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientBookings),
+          onRebook: (detail) => context.push(
+            '/book/${detail.brandId}?branchId=${detail.branchId}&rebookSourceType=BOOKING&rebookSourceId=${detail.id}',
+          ),
         ),
       ),
       GoRoute(
@@ -578,6 +585,9 @@ GoRouter createAppRouter({
                   ),
                   onOpenLook: (lookId) => context.push('/looks/$lookId'),
                   onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
+                  onRebook: (s) => context.push(
+                    '/book/${s.brandId}?branchId=${s.branchId}&rebookSourceType=BOOKING&rebookSourceId=${s.bookingId}',
+                  ),
                 ),
                 routes: [
                   GoRoute(

@@ -2702,4 +2702,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savesRecentlyViewedTitle => 'شاهدتِه مؤخراً (على هذا الجهاز فقط)';
+
+  @override
+  String get rebookCurrentPricesBanner =>
+      'الأسعار والتوافر وفق التحديث الحالي. لا تُنسخ حالة العربون السابقة.';
+
+  @override
+  String rebookRemovedServicesWarning(String services) {
+    return 'خدمات لم تعد متاحة: $services';
+  }
 }

@@ -5177,6 +5177,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'شاهدتِه مؤخراً (على هذا الجهاز فقط)'**
   String get savesRecentlyViewedTitle;
+
+  /// No description provided for @rebookCurrentPricesBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسعار والتوافر وفق التحديث الحالي. لا تُنسخ حالة العربون السابقة.'**
+  String get rebookCurrentPricesBanner;
+
+  /// No description provided for @rebookRemovedServicesWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات لم تعد متاحة: {services}'**
+  String rebookRemovedServicesWarning(String services);
 }
 
 class _AppLocalizationsDelegate
