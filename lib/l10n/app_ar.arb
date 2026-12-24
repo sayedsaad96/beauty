@@ -958,5 +958,40 @@
   "brandProfileDepositRequired": "يتطلب عربوناً",
   "brandProfileApprovalRequired": "يتطلب موافقة",
   "brandProfileNoWorks": "لا توجد أعمال منشورة حالياً.",
-  "brandProfileHomeCoverageTitle": "مناطق التغطية المنزلية"
+  "brandProfileHomeCoverageTitle": "مناطق التغطية المنزلية",
+
+  "bookingWizardTitle": "حجز موعد",
+  "bookingSuccessTitle": "تم إرسال طلب الحجز بنجاح",
+  "bookingSuccessStatus": "حالة الحجز الحالية: {status}",
+  "@bookingSuccessStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingPaymentOutsideApp": "الدفع يتم خارج التطبيق",
+  "bookingViewDetailsCta": "عرض تفاصيل الحجز",
+  "bookingDecreaseQty": "تقليل العدد",
+  "bookingIncreaseQty": "زيادة العدد",
+  "bookingAddressLabel": "العنوان التفصيلي",
+  "bookingAddressPrivacyNote": "لا يظهر عنوانك التفصيلي للبراند إلا بعد تأكيد الحجز.",
+  "bookingModeParallel": "متوازي",
+  "bookingModeSequential": "متتابع",
+  "bookingLoadSlotsCta": "عرض الأوقات المتاحة",
+  "bookingNoSlotsAvailable": "لا توجد أوقات متاحة في هذا اليوم.",
+  "bookingSequentialAltBadge": "خطة متتابعة بديلة — يرجى مراجعة الأوقات قبل المتابعة.",
+  "bookingAcceptSequentialAlt": "أوافق على تنفيذ الخدمات بشكل متتابع في هذا الموعد.",
+  "bookingSubtotalLabel": "المجموع الفرعي",
+  "bookingTravelFeeLabel": "رسوم الانتقال",
+  "bookingTotalLabel": "الإجمالي",
+  "bookingDepositLabel": "العربون المطلوب",
+  "bookingApprovalNote": "سيتم تأكيد الحجز بعد موافقة البراند.",
+  "bookingNotesLabel": "ملاحظات إضافية",
+  "bookingAcceptNewPriceCta": "قبول السعر الجديد",
+  "bookingSubmitCta": "تأكيد طلب الحجز",
+  "bookingDraftExpired": "انتهت صلاحية المسودة السابقة. يرجى إعادة اختيار الموعد.",
+  "bookingSlotTaken": "الموعد المختار لم يعد متاحاً. اختاري وقتاً بديلاً.",
+  "bookingPriceChanged": "تغيّر السعر منذ اختيارك الموعد. راجعي السعر الجديد للمتابعة.",
+  "bookingOfflineBlocked": "لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت."
 }

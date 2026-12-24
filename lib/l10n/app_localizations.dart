@@ -4865,6 +4865,168 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مناطق التغطية المنزلية'**
   String get brandProfileHomeCoverageTitle;
+
+  /// No description provided for @bookingWizardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز موعد'**
+  String get bookingWizardTitle;
+
+  /// No description provided for @bookingSuccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب الحجز بنجاح'**
+  String get bookingSuccessTitle;
+
+  /// No description provided for @bookingSuccessStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة الحجز الحالية: {status}'**
+  String bookingSuccessStatus(String status);
+
+  /// No description provided for @bookingPaymentOutsideApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع يتم خارج التطبيق'**
+  String get bookingPaymentOutsideApp;
+
+  /// No description provided for @bookingViewDetailsCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض تفاصيل الحجز'**
+  String get bookingViewDetailsCta;
+
+  /// No description provided for @bookingDecreaseQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليل العدد'**
+  String get bookingDecreaseQty;
+
+  /// No description provided for @bookingIncreaseQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة العدد'**
+  String get bookingIncreaseQty;
+
+  /// No description provided for @bookingAddressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان التفصيلي'**
+  String get bookingAddressLabel;
+
+  /// No description provided for @bookingAddressPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يظهر عنوانك التفصيلي للبراند إلا بعد تأكيد الحجز.'**
+  String get bookingAddressPrivacyNote;
+
+  /// No description provided for @bookingModeParallel.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوازي'**
+  String get bookingModeParallel;
+
+  /// No description provided for @bookingModeSequential.
+  ///
+  /// In ar, this message translates to:
+  /// **'متتابع'**
+  String get bookingModeSequential;
+
+  /// No description provided for @bookingLoadSlotsCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الأوقات المتاحة'**
+  String get bookingLoadSlotsCta;
+
+  /// No description provided for @bookingNoSlotsAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أوقات متاحة في هذا اليوم.'**
+  String get bookingNoSlotsAvailable;
+
+  /// No description provided for @bookingSequentialAltBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة متتابعة بديلة — يرجى مراجعة الأوقات قبل المتابعة.'**
+  String get bookingSequentialAltBadge;
+
+  /// No description provided for @bookingAcceptSequentialAlt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق على تنفيذ الخدمات بشكل متتابع في هذا الموعد.'**
+  String get bookingAcceptSequentialAlt;
+
+  /// No description provided for @bookingSubtotalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع الفرعي'**
+  String get bookingSubtotalLabel;
+
+  /// No description provided for @bookingTravelFeeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم الانتقال'**
+  String get bookingTravelFeeLabel;
+
+  /// No description provided for @bookingTotalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get bookingTotalLabel;
+
+  /// No description provided for @bookingDepositLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربون المطلوب'**
+  String get bookingDepositLabel;
+
+  /// No description provided for @bookingApprovalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم تأكيد الحجز بعد موافقة البراند.'**
+  String get bookingApprovalNote;
+
+  /// No description provided for @bookingNotesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات إضافية'**
+  String get bookingNotesLabel;
+
+  /// No description provided for @bookingAcceptNewPriceCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول السعر الجديد'**
+  String get bookingAcceptNewPriceCta;
+
+  /// No description provided for @bookingSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد طلب الحجز'**
+  String get bookingSubmitCta;
+
+  /// No description provided for @bookingDraftExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية المسودة السابقة. يرجى إعادة اختيار الموعد.'**
+  String get bookingDraftExpired;
+
+  /// No description provided for @bookingSlotTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المختار لم يعد متاحاً. اختاري وقتاً بديلاً.'**
+  String get bookingSlotTaken;
+
+  /// No description provided for @bookingPriceChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر السعر منذ اختيارك الموعد. راجعي السعر الجديد للمتابعة.'**
+  String get bookingPriceChanged;
+
+  /// No description provided for @bookingOfflineBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت.'**
+  String get bookingOfflineBlocked;
 }
 
 class _AppLocalizationsDelegate

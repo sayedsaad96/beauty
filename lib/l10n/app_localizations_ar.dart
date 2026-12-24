@@ -2533,4 +2533,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get brandProfileHomeCoverageTitle => 'مناطق التغطية المنزلية';
+
+  @override
+  String get bookingWizardTitle => 'حجز موعد';
+
+  @override
+  String get bookingSuccessTitle => 'تم إرسال طلب الحجز بنجاح';
+
+  @override
+  String bookingSuccessStatus(String status) {
+    return 'حالة الحجز الحالية: $status';
+  }
+
+  @override
+  String get bookingPaymentOutsideApp => 'الدفع يتم خارج التطبيق';
+
+  @override
+  String get bookingViewDetailsCta => 'عرض تفاصيل الحجز';
+
+  @override
+  String get bookingDecreaseQty => 'تقليل العدد';
+
+  @override
+  String get bookingIncreaseQty => 'زيادة العدد';
+
+  @override
+  String get bookingAddressLabel => 'العنوان التفصيلي';
+
+  @override
+  String get bookingAddressPrivacyNote =>
+      'لا يظهر عنوانك التفصيلي للبراند إلا بعد تأكيد الحجز.';
+
+  @override
+  String get bookingModeParallel => 'متوازي';
+
+  @override
+  String get bookingModeSequential => 'متتابع';
+
+  @override
+  String get bookingLoadSlotsCta => 'عرض الأوقات المتاحة';
+
+  @override
+  String get bookingNoSlotsAvailable => 'لا توجد أوقات متاحة في هذا اليوم.';
+
+  @override
+  String get bookingSequentialAltBadge =>
+      'خطة متتابعة بديلة — يرجى مراجعة الأوقات قبل المتابعة.';
+
+  @override
+  String get bookingAcceptSequentialAlt =>
+      'أوافق على تنفيذ الخدمات بشكل متتابع في هذا الموعد.';
+
+  @override
+  String get bookingSubtotalLabel => 'المجموع الفرعي';
+
+  @override
+  String get bookingTravelFeeLabel => 'رسوم الانتقال';
+
+  @override
+  String get bookingTotalLabel => 'الإجمالي';
+
+  @override
+  String get bookingDepositLabel => 'العربون المطلوب';
+
+  @override
+  String get bookingApprovalNote => 'سيتم تأكيد الحجز بعد موافقة البراند.';
+
+  @override
+  String get bookingNotesLabel => 'ملاحظات إضافية';
+
+  @override
+  String get bookingAcceptNewPriceCta => 'قبول السعر الجديد';
+
+  @override
+  String get bookingSubmitCta => 'تأكيد طلب الحجز';
+
+  @override
+  String get bookingDraftExpired =>
+      'انتهت صلاحية المسودة السابقة. يرجى إعادة اختيار الموعد.';
+
+  @override
+  String get bookingSlotTaken =>
+      'الموعد المختار لم يعد متاحاً. اختاري وقتاً بديلاً.';
+
+  @override
+  String get bookingPriceChanged =>
+      'تغيّر السعر منذ اختيارك الموعد. راجعي السعر الجديد للمتابعة.';
+
+  @override
+  String get bookingOfflineBlocked =>
+      'لا يمكن إرسال الحجز أثناء انقطاع الاتصال. أعيدي المحاولة عند توفر الإنترنت.';
 }

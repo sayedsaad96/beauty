@@ -13,6 +13,7 @@ import 'package:beauty/features/account/presentation/legal_documents_hub_screen.
 import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
+import 'package:beauty/features/booking/presentation/booking_wizard_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
@@ -414,6 +415,29 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: '/book/:brandId',
+        builder: (context, state) => BookingWizardScreen(
+          brandId: state.pathParameters['brandId'] ?? '',
+          initialBranchId: state.uri.queryParameters['branchId'],
+          initialServiceId: state.uri.queryParameters['serviceId'],
+          sourcePortfolioId: state.uri.queryParameters['sourcePortfolioId'],
+          rebookSourceType: state.uri.queryParameters['rebookSourceType'],
+          rebookSourceId: state.uri.queryParameters['rebookSourceId'],
+          attributionToken: state.uri.queryParameters['attributionToken'],
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onRequireSignIn: (returnTo) => context.push(
+            Uri(
+              path: AppRoutes.authPhone,
+              queryParameters: {'returnTo': returnTo},
+            ).toString(),
+          ),
+          onBookingCreated: (result) =>
+              context.go('/bookings/${result.bookingId}'),
+        ),
+      ),
+      GoRoute(
         path: '/looks/:id',
         builder: (context, state) => LookDetailScreen(
           lookId: state.pathParameters['id'] ?? '',
@@ -423,6 +447,9 @@ GoRouter createAppRouter({
               ? context.pop()
               : context.go(AppRoutes.clientHome),
           onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
+          onBookLook: (brandId, branchId, serviceId) => context.push(
+            '/book/$brandId?branchId=$branchId&serviceId=$serviceId&sourcePortfolioId=${state.pathParameters['id'] ?? ''}',
+          ),
           onOpenOtherLook: (lookId) => context.push('/looks/$lookId'),
         ),
       ),
