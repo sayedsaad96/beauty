@@ -208,17 +208,24 @@ void main() {
         App(key: ValueKey(flavor), env: _env(flavor), devRoutes: routes),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.text('حسابي'));
+      await tester.pumpAndSettle();
       final link = find.text('كتالوج المكوّنات');
       if (flavor == 'dev') {
+        await tester.scrollUntilVisible(
+          link,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(link);
         await tester.pumpAndSettle();
         expect(find.text('Catalog body'), findsOneWidget);
       } else {
         expect(link, findsNothing);
         expect(
-          () =>
-              Navigator.of(tester.element(find.text('بيوتي')))
-                  .pushNamed('/design-system'),
+          () => Navigator.of(
+            tester.element(find.byType(Scaffold).first),
+          ).pushNamed('/design-system'),
           throwsFlutterError,
         );
       }

@@ -449,13 +449,13 @@ void main() {
         // Push a nested route inside tab 0
         router.go('/home/detail/42');
         await tester.pumpAndSettle();
-        expect(find.text('التنسيق والعناصر البصرية'), findsOneWidget);
+        expect(find.text('تفاصيل الإطلالة'), findsOneWidget);
 
         // First back: pops nested route to tab 0 root
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        expect(find.text('التنسيق والعناصر البصرية'), findsNothing);
-        expect(find.text('بيوتي'), findsOneWidget);
+        expect(find.text('تفاصيل الإطلالة'), findsNothing);
+        expect(find.bySemanticsLabel('بيوتي'), findsOneWidget);
         expect(exited, isFalse);
 
         // Switch to tab 1 (Explore)
@@ -465,7 +465,7 @@ void main() {
         // Second back: switches back to tab 0 (Home), does not exit
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        expect(find.text('بيوتي'), findsOneWidget);
+        expect(find.bySemanticsLabel('بيوتي'), findsOneWidget);
         expect(exited, isFalse);
 
         // Third back at tab 0 root: calls system exit

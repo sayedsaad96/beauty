@@ -27,6 +27,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["linkDomain"] =
+            (project.findProperty("linkDomain") as String?) ?: "beauty.example"
     }
 
     flavorDimensions += "environment"
