@@ -25,6 +25,7 @@ import { CategoriesPage } from "../features/reference-data/CategoriesPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
 import { EmergencyPage } from "../features/recovery-emergency/EmergencyPage";
 import { LegalDocsPage } from "../features/legal-docs/LegalDocsPage";
+import { AdvancedAnalyticsPage } from "../features/p1-analytics/AdvancedAnalyticsPage";
 import { MarketingCampaignsPage } from "../features/p1-campaigns/MarketingCampaignsPage";
 import { AuthGuard } from "./AuthGuard";
 import { Layout } from "./Layout";
@@ -130,6 +131,7 @@ export function AppRoutes({ envName }: { envName?: string }) {
             })),
             { path: "/accounts/:accountId", element: <Account360Page /> },
             { path: "/p1/campaigns", element: <MarketingCampaignsPage /> },
+            { path: "/p1/analytics", element: <AdvancedAnalyticsPage /> },
             { path: "*", element: <NotFound /> },
           ],
         },
