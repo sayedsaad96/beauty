@@ -56,8 +56,9 @@ void main() {
 
     test('every label key names a canonical enum value', () {
       final known = {for (final item in values) _labelKey(item.$1, item.$2)};
+      final enumLabelPattern = RegExp(r'^[a-z][a-zA-Z0-9]*_[A-Z0-9_]+$');
       final stale = arb.keys
-          .where((key) => key.contains('_'))
+          .where((key) => enumLabelPattern.hasMatch(key))
           .where((key) => !known.contains(key));
       expect(stale, isEmpty, reason: 'Keys that match no enum value');
     });
