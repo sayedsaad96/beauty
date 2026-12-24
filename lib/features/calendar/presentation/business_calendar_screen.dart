@@ -139,10 +139,9 @@ class _BusinessCalendarScreenState
                       setState(() => _weekMode = v.first),
                 ),
                 const SizedBox(height: BeautySpacing.space12),
-                SizedBox(
-                  height: 66,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
                     children: [
                       for (final day in days)
                         Padding(
@@ -159,17 +158,27 @@ class _BusinessCalendarScreenState
                                     : colors.surfaceMuted,
                                 borderRadius: BeautyRadii.md,
                               ),
-                              child: SizedBox(
-                                width: 66,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text('${day.day}/${day.month}'),
-                                    Text(
-                                      '${data.events.where((e) => e.startAtUtc.day == day.day && e.startAtUtc.month == day.month).length}',
-                                      style: textTheme.labelSmall,
-                                    ),
-                                  ],
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minWidth: 66,
+                                  minHeight: 66,
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: BeautySpacing.space8,
+                                    vertical: BeautySpacing.space8,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text('${day.day}/${day.month}'),
+                                      Text(
+                                        '${data.events.where((e) => e.startAtUtc.day == day.day && e.startAtUtc.month == day.month).length}',
+                                        style: textTheme.labelSmall,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

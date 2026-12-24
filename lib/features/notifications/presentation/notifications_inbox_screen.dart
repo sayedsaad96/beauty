@@ -90,19 +90,7 @@ class _NotificationsInboxScreenState
     final hasUnread = _items.any((n) => n.isUnread);
 
     return Scaffold(
-      appBar: AppTopBar(
-        title: l10n.notificationsTitle,
-        onBack: widget.onBack,
-        actions: [
-          if (hasUnread)
-            AppButton(
-              label: l10n.notificationsMarkAllRead,
-              variant: AppButtonVariant.ghost,
-              size: AppButtonSize.sm,
-              onPressed: _markAllRead,
-            ),
-        ],
-      ),
+      appBar: AppTopBar(title: l10n.notificationsTitle, onBack: widget.onBack),
       body: SafeArea(
         top: false,
         child: AsyncStateView<List<NotificationItem>>(
@@ -120,6 +108,18 @@ class _NotificationsInboxScreenState
                     color: colors.onSurfaceVariant,
                   ),
                 ),
+                if (hasUnread) ...[
+                  const SizedBox(height: BeautySpacing.space8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: AppButton(
+                      label: l10n.notificationsMarkAllRead,
+                      variant: AppButtonVariant.ghost,
+                      size: AppButtonSize.sm,
+                      onPressed: _markAllRead,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: BeautySpacing.space8),
                 Wrap(
                   spacing: BeautySpacing.space8,
