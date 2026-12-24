@@ -15,6 +15,7 @@ import 'package:beauty/features/account/presentation/legal_documents_hub_screen.
 import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
+import 'package:beauty/features/booking/home_visit_safety/presentation/home_visit_safety_card.dart';
 import 'package:beauty/features/booking/presentation/booking_wizard_screen.dart';
 import 'package:beauty/features/booking/rebook/presentation/rebook_banner.dart';
 import 'package:beauty/features/booking_admin/presentation/business_booking_detail_screen.dart';
@@ -683,6 +684,10 @@ GoRouter createAppRouter({
         builder: (context, state) => BusinessBookingDetailScreen(
           brandId: state.uri.queryParameters['brandId'] ?? '',
           bookingId: state.pathParameters['id'] ?? '',
+          homeVisitSafetyPanelBuilder: (_) => HomeVisitSafetyCard(
+            bookingId: state.pathParameters['id'] ?? '',
+            isBusiness: true,
+          ),
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.businessBookings),
@@ -809,6 +814,10 @@ GoRouter createAppRouter({
             context: context,
             isScrollControlled: true,
             builder: (_) => SubmitServiceReviewSheet(bookingId: detail.id),
+          ),
+          homeVisitSafetyPanelBuilder: (_) => HomeVisitSafetyCard(
+            bookingId: state.pathParameters['id'] ?? '',
+            isBusiness: false,
           ),
         ),
       ),

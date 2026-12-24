@@ -17,12 +17,14 @@ class BusinessBookingDetailScreen extends ConsumerStatefulWidget {
   const BusinessBookingDetailScreen({
     required this.brandId,
     required this.bookingId,
+    this.homeVisitSafetyPanelBuilder,
     this.onBack,
     super.key,
   });
 
   final String brandId;
   final String bookingId;
+  final WidgetBuilder? homeVisitSafetyPanelBuilder;
   final VoidCallback? onBack;
 
   @override
@@ -224,6 +226,11 @@ class _BusinessBookingDetailScreenState
                     ],
                   ),
                 ),
+                if (d.locationMode == 'CLIENT_HOME' &&
+                    widget.homeVisitSafetyPanelBuilder != null) ...[
+                  const SizedBox(height: BeautySpacing.space12),
+                  widget.homeVisitSafetyPanelBuilder!(context),
+                ],
                 const SizedBox(height: BeautySpacing.space16),
                 Wrap(
                   spacing: BeautySpacing.space8,

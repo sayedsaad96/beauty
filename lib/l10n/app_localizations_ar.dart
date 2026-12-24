@@ -3929,4 +3929,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safetyAppealSentToast => 'تم إرسال اعتراضكِ للمراجعة.';
+
+  @override
+  String get homeVisitSafetyTitle => 'سلامة الزيارة المنزلية';
+
+  @override
+  String get homeVisitAddressPendingNote =>
+      'لا يظهر العنوان التفصيلي قبل تأكيد الحجز. يظهر نطاق المنطقة فقط لحماية الخصوصية.';
+
+  @override
+  String get homeVisitShareTrustedCta => 'مشاركة تفاصيل الزيارة مع شخص موثوق';
+
+  @override
+  String homeVisitShareTemplate(String window, String area) {
+    return 'تفاصيل زيارة منزلية: $window — المنطقة: $area';
+  }
+
+  @override
+  String get homeVisitWithdrawalGuidance =>
+      'في حال تعذّر الدخول أو الشعور بعدم الأمان، انسحبي فوراً لمكان عام وبلّغي فريق السلامة. لا يطلب التطبيق تتبع موقعكِ الجغرافي.';
+
+  @override
+  String get homeVisitReportShortcutCta => 'إبلاغ عن سلامة الزيارة المنزلية';
+
+  @override
+  String get homeVisitLegalDocCta => 'إرشادات سلامة الزيارة المنزلية';
 }

@@ -1483,5 +1483,23 @@
   "safetyAppealsEmpty": "لا توجد قرارات إشراف على حسابكِ حالياً.",
   "safetyAppealCta": "تقديم اعتراض",
   "safetyAppealNoteLabel": "وضّحي سبب الاعتراض (حتى 500 حرف)",
-  "safetyAppealSentToast": "تم إرسال اعتراضكِ للمراجعة."
+  "safetyAppealSentToast": "تم إرسال اعتراضكِ للمراجعة.",
+
+  "homeVisitSafetyTitle": "سلامة الزيارة المنزلية",
+  "homeVisitAddressPendingNote": "لا يظهر العنوان التفصيلي قبل تأكيد الحجز. يظهر نطاق المنطقة فقط لحماية الخصوصية.",
+  "homeVisitShareTrustedCta": "مشاركة تفاصيل الزيارة مع شخص موثوق",
+  "homeVisitShareTemplate": "تفاصيل زيارة منزلية: {window} — المنطقة: {area}",
+  "@homeVisitShareTemplate": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "homeVisitWithdrawalGuidance": "في حال تعذّر الدخول أو الشعور بعدم الأمان، انسحبي فوراً لمكان عام وبلّغي فريق السلامة. لا يطلب التطبيق تتبع موقعكِ الجغرافي.",
+  "homeVisitReportShortcutCta": "إبلاغ عن سلامة الزيارة المنزلية",
+  "homeVisitLegalDocCta": "إرشادات سلامة الزيارة المنزلية"
 }

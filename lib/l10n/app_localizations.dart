@@ -7469,6 +7469,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إرسال اعتراضكِ للمراجعة.'**
   String get safetyAppealSentToast;
+
+  /// No description provided for @homeVisitSafetyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلامة الزيارة المنزلية'**
+  String get homeVisitSafetyTitle;
+
+  /// No description provided for @homeVisitAddressPendingNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يظهر العنوان التفصيلي قبل تأكيد الحجز. يظهر نطاق المنطقة فقط لحماية الخصوصية.'**
+  String get homeVisitAddressPendingNote;
+
+  /// No description provided for @homeVisitShareTrustedCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة تفاصيل الزيارة مع شخص موثوق'**
+  String get homeVisitShareTrustedCta;
+
+  /// No description provided for @homeVisitShareTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل زيارة منزلية: {window} — المنطقة: {area}'**
+  String homeVisitShareTemplate(String window, String area);
+
+  /// No description provided for @homeVisitWithdrawalGuidance.
+  ///
+  /// In ar, this message translates to:
+  /// **'في حال تعذّر الدخول أو الشعور بعدم الأمان، انسحبي فوراً لمكان عام وبلّغي فريق السلامة. لا يطلب التطبيق تتبع موقعكِ الجغرافي.'**
+  String get homeVisitWithdrawalGuidance;
+
+  /// No description provided for @homeVisitReportShortcutCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن سلامة الزيارة المنزلية'**
+  String get homeVisitReportShortcutCta;
+
+  /// No description provided for @homeVisitLegalDocCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرشادات سلامة الزيارة المنزلية'**
+  String get homeVisitLegalDocCta;
 }
 
 class _AppLocalizationsDelegate
