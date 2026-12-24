@@ -11,6 +11,8 @@ import { FlagsConfigPage } from "../features/flags-config/FlagsConfigPage";
 import { Account360Page } from "../features/accounts/Account360Page";
 import { AccountsPage } from "../features/accounts/AccountsPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
+import { BrandTrustPage } from "../features/brand-trust/BrandTrustPage";
+import { CastingReviewPage } from "../features/casting-review/CastingReviewPage";
 import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
@@ -76,6 +78,10 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <AccountsPage />
                 ) : item.id === "safety-reports" ? (
                   <ModerationPage mode="reports" />
+                ) : item.id === "safety-first-casting" ? (
+                  <CastingReviewPage />
+                ) : item.id === "safety-brand-trust" ? (
+                  <BrandTrustPage />
                 ) : item.id === "safety-appeals" ? (
                   <ModerationPage mode="appeals" />
                 ) : item.id === "system-staff" ? (

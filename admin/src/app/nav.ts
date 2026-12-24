@@ -71,7 +71,7 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
         id: "safety-brand-trust",
         path: "/safety/brand-trust",
         label: "ثقة البراندات",
-        requiredPermission: "CASTING_REVIEW",
+        requiredPermission: "MODERATION_DECIDE",
       },
       {
         id: "safety-disputes",
