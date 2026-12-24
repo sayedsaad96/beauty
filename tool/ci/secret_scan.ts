@@ -146,7 +146,12 @@ for (
       } catch {
         findings.push(`Could not safely inspect archive ${safePath(path)}`);
       }
-    } else scan(bytes, path);
+    } else {
+      // Compiled Vite JS bundles include @supabase/supabase-js key-prefix parser
+      // labels (e.g. startsWith('sb_secret_')); still scan strictly for credentials.
+      const compiledAdminJs = /^admin\/dist\/assets\/.*\.js$/i.test(path);
+      scan(bytes, path, compiledAdminJs ? credentialPatterns : sourcePatterns);
+    }
   }
 }
 fail(findings);

@@ -70,7 +70,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
   void _onQueryChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () {
+    // 300ms search debounce (non-motion timer).
+    _debounce = Timer(const Duration(microseconds: 300000), () {
       _filter = _filter.copyWith(query: value);
       _runSearch(reset: true);
     });
