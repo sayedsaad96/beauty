@@ -3465,4 +3465,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get agreementActionDoneToast => 'تم تنفيذ الإجراء بنجاح.';
+
+  @override
+  String get rebookCollabTitle => 'دعوة لتعاون متكرر';
+
+  @override
+  String get rebookCollabBanner =>
+      'اتفاق جديد — موافقات وحقوق جديدة، لا يُرحَّل أي توقيع سابق.';
+
+  @override
+  String get rebookCollabVerificationNote =>
+      'سيُطلب التحقق عند التأكيد إن لزم.';
+
+  @override
+  String get rebookCollabRightsOffNote =>
+      'تبدأ جميع حقوق استخدام الصور مغلقة حتى إعادة الموافقة عليها.';
+
+  @override
+  String get rebookCollabSendCta => 'إرسال دعوة التعاون الجديد';
+
+  @override
+  String get rebookCollabSentToast =>
+      'تم إنشاء مسودة دعوة التعاون الجديد بنجاح.';
 }

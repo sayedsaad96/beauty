@@ -6617,6 +6617,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تنفيذ الإجراء بنجاح.'**
   String get agreementActionDoneToast;
+
+  /// No description provided for @rebookCollabTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة لتعاون متكرر'**
+  String get rebookCollabTitle;
+
+  /// No description provided for @rebookCollabBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفاق جديد — موافقات وحقوق جديدة، لا يُرحَّل أي توقيع سابق.'**
+  String get rebookCollabBanner;
+
+  /// No description provided for @rebookCollabVerificationNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُطلب التحقق عند التأكيد إن لزم.'**
+  String get rebookCollabVerificationNote;
+
+  /// No description provided for @rebookCollabRightsOffNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبدأ جميع حقوق استخدام الصور مغلقة حتى إعادة الموافقة عليها.'**
+  String get rebookCollabRightsOffNote;
+
+  /// No description provided for @rebookCollabSendCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال دعوة التعاون الجديد'**
+  String get rebookCollabSendCta;
+
+  /// No description provided for @rebookCollabSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء مسودة دعوة التعاون الجديد بنجاح.'**
+  String get rebookCollabSentToast;
 }
 
 class _AppLocalizationsDelegate

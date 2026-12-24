@@ -36,6 +36,7 @@ import 'package:beauty/features/collab_business/castings/presentation/casting_ed
 import 'package:beauty/features/collab_business/directory/presentation/business_model_profile_screen.dart';
 import 'package:beauty/features/collab_business/directory/presentation/model_directory_screen.dart';
 import 'package:beauty/features/collab_business/hub/presentation/business_collab_hub_screen.dart';
+import 'package:beauty/features/collab_business/rebook/presentation/rebook_collab_screen.dart';
 import 'package:beauty/features/collab_business/sessions/presentation/business_session_detail_screen.dart';
 import 'package:beauty/features/collab_business/sessions/presentation/business_sessions_screen.dart';
 import 'package:beauty/features/collab_shared/agreement/presentation/agreement_detail_view.dart';
@@ -417,6 +418,18 @@ GoRouter createAppRouter({
             ),
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.businessRebookCollab,
+        builder: (context, state) => RebookCollabScreen(
+          agreementId: state.uri.queryParameters['agreementId'] ?? '',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.muaCollabs),
+          onCompleted: (_) => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessSessions),
+        ),
       ),
       GoRoute(
         path: AppRoutes.businessSessions,

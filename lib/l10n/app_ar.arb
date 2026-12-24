@@ -1324,5 +1324,12 @@
   "agreementConfirmSlotUnavailable": "الموعد أو المورد لم يعد متاحاً.",
   "agreementConfirmBlocked": "تعذّر تأكيد الاتفاق حالياً. يرجى مراجعة حالة التحقق والأهلية.",
   "agreementRebookCta": "دعوة لتعاون متكرر",
-  "agreementActionDoneToast": "تم تنفيذ الإجراء بنجاح."
+  "agreementActionDoneToast": "تم تنفيذ الإجراء بنجاح.",
+
+  "rebookCollabTitle": "دعوة لتعاون متكرر",
+  "rebookCollabBanner": "اتفاق جديد — موافقات وحقوق جديدة، لا يُرحَّل أي توقيع سابق.",
+  "rebookCollabVerificationNote": "سيُطلب التحقق عند التأكيد إن لزم.",
+  "rebookCollabRightsOffNote": "تبدأ جميع حقوق استخدام الصور مغلقة حتى إعادة الموافقة عليها.",
+  "rebookCollabSendCta": "إرسال دعوة التعاون الجديد",
+  "rebookCollabSentToast": "تم إنشاء مسودة دعوة التعاون الجديد بنجاح."
 }
