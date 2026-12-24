@@ -1501,5 +1501,17 @@
   },
   "homeVisitWithdrawalGuidance": "في حال تعذّر الدخول أو الشعور بعدم الأمان، انسحبي فوراً لمكان عام وبلّغي فريق السلامة. لا يطلب التطبيق تتبع موقعكِ الجغرافي.",
   "homeVisitReportShortcutCta": "إبلاغ عن سلامة الزيارة المنزلية",
-  "homeVisitLegalDocCta": "إرشادات سلامة الزيارة المنزلية"
+  "homeVisitLegalDocCta": "إرشادات سلامة الزيارة المنزلية",
+
+  "recoveryTitle": "استرداد ملكية البراند",
+  "recoveryIntro": "في حال فقدتِ الوصول لرقم هاتفكِ السابق، أرسلي طلباً موثّقاً بالرقم الجديد مع مراجع إثبات نصية (لا يوجد رفع ملفات في هذا الإصدار). يُراجع الطلب من مراجعَين مختلفَين.",
+  "recoveryBrandSlugLabel": "معرّف البراند (slug)",
+  "recoveryEvidenceBrandOwnership": "مرجع إثبات ملكية البراند",
+  "recoveryEvidencePrevControl": "مرجع يثبت التحكم السابق بالبراند",
+  "recoveryEvidenceAdditional": "مرجع إضافي (اختياري)",
+  "recoverySubmitCta": "إرسال طلب الاسترداد",
+  "recoverySubmittedToast": "تم إرسال طلب استرداد الملكية بنجاح.",
+  "recoveryValidationError": "تأكدي من صحة slug وكتابة مرجعَين على الأقل (3 أحرف لكل مرجع).",
+  "recoveryRequestsHeading": "طلباتي السابقة",
+  "recoveryNoRequests": "لا توجد طلبات استرداد سابقة."
 }

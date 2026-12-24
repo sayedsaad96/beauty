@@ -6,6 +6,7 @@ import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/features/account/preferences/presentation/preferences_screen.dart';
+import 'package:beauty/features/account/recovery/presentation/ownership_recovery_screen.dart';
 import 'package:beauty/features/account/presentation/account_deletion_screen.dart';
 import 'package:beauty/features/account/presentation/account_hub_screen.dart';
 import 'package:beauty/features/account/presentation/data_export_screen.dart';
@@ -961,11 +962,20 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: '/account/recovery',
+        builder: (context, state) => OwnershipRecoveryScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.accountHelp),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.accountHelp,
         builder: (context, state) => HelpSupportScreen(
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientAccount),
+          onOpenRecovery: () => context.push('/account/recovery'),
         ),
       ),
       GoRoute(

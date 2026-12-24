@@ -3954,4 +3954,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeVisitLegalDocCta => 'إرشادات سلامة الزيارة المنزلية';
+
+  @override
+  String get recoveryTitle => 'استرداد ملكية البراند';
+
+  @override
+  String get recoveryIntro =>
+      'في حال فقدتِ الوصول لرقم هاتفكِ السابق، أرسلي طلباً موثّقاً بالرقم الجديد مع مراجع إثبات نصية (لا يوجد رفع ملفات في هذا الإصدار). يُراجع الطلب من مراجعَين مختلفَين.';
+
+  @override
+  String get recoveryBrandSlugLabel => 'معرّف البراند (slug)';
+
+  @override
+  String get recoveryEvidenceBrandOwnership => 'مرجع إثبات ملكية البراند';
+
+  @override
+  String get recoveryEvidencePrevControl => 'مرجع يثبت التحكم السابق بالبراند';
+
+  @override
+  String get recoveryEvidenceAdditional => 'مرجع إضافي (اختياري)';
+
+  @override
+  String get recoverySubmitCta => 'إرسال طلب الاسترداد';
+
+  @override
+  String get recoverySubmittedToast => 'تم إرسال طلب استرداد الملكية بنجاح.';
+
+  @override
+  String get recoveryValidationError =>
+      'تأكدي من صحة slug وكتابة مرجعَين على الأقل (3 أحرف لكل مرجع).';
+
+  @override
+  String get recoveryRequestsHeading => 'طلباتي السابقة';
+
+  @override
+  String get recoveryNoRequests => 'لا توجد طلبات استرداد سابقة.';
 }

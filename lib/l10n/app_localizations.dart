@@ -7511,6 +7511,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إرشادات سلامة الزيارة المنزلية'**
   String get homeVisitLegalDocCta;
+
+  /// No description provided for @recoveryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد ملكية البراند'**
+  String get recoveryTitle;
+
+  /// No description provided for @recoveryIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'في حال فقدتِ الوصول لرقم هاتفكِ السابق، أرسلي طلباً موثّقاً بالرقم الجديد مع مراجع إثبات نصية (لا يوجد رفع ملفات في هذا الإصدار). يُراجع الطلب من مراجعَين مختلفَين.'**
+  String get recoveryIntro;
+
+  /// No description provided for @recoveryBrandSlugLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرّف البراند (slug)'**
+  String get recoveryBrandSlugLabel;
+
+  /// No description provided for @recoveryEvidenceBrandOwnership.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجع إثبات ملكية البراند'**
+  String get recoveryEvidenceBrandOwnership;
+
+  /// No description provided for @recoveryEvidencePrevControl.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجع يثبت التحكم السابق بالبراند'**
+  String get recoveryEvidencePrevControl;
+
+  /// No description provided for @recoveryEvidenceAdditional.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجع إضافي (اختياري)'**
+  String get recoveryEvidenceAdditional;
+
+  /// No description provided for @recoverySubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب الاسترداد'**
+  String get recoverySubmitCta;
+
+  /// No description provided for @recoverySubmittedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب استرداد الملكية بنجاح.'**
+  String get recoverySubmittedToast;
+
+  /// No description provided for @recoveryValidationError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكدي من صحة slug وكتابة مرجعَين على الأقل (3 أحرف لكل مرجع).'**
+  String get recoveryValidationError;
+
+  /// No description provided for @recoveryRequestsHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي السابقة'**
+  String get recoveryRequestsHeading;
+
+  /// No description provided for @recoveryNoRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات استرداد سابقة.'**
+  String get recoveryNoRequests;
 }
 
 class _AppLocalizationsDelegate

@@ -14,6 +14,7 @@ typedef ExternalUrlLauncher = Future<bool> Function(Uri uri);
 class HelpSupportScreen extends StatelessWidget {
   const HelpSupportScreen({
     this.onBack,
+    this.onOpenRecovery,
     this.urlLauncher,
     this.supportWhatsAppUri,
     this.supportEmailUri,
@@ -21,6 +22,7 @@ class HelpSupportScreen extends StatelessWidget {
   });
 
   final VoidCallback? onBack;
+  final VoidCallback? onOpenRecovery;
   final ExternalUrlLauncher? urlLauncher;
   final Uri? supportWhatsAppUri;
   final Uri? supportEmailUri;
@@ -130,6 +132,15 @@ class HelpSupportScreen extends StatelessWidget {
                       onPressed: () =>
                           _open(context, supportEmailUri ?? _defaultEmail),
                     ),
+                    if (onOpenRecovery != null) ...[
+                      const SizedBox(height: BeautySpacing.space10),
+                      AppButton(
+                        label: l10n.recoveryTitle,
+                        variant: AppButtonVariant.ghost,
+                        icon: const Icon(LucideIcons.keyRound),
+                        onPressed: onOpenRecovery,
+                      ),
+                    ],
                   ],
                 ),
               ),
