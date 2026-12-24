@@ -5135,6 +5135,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الإبلاغ عن مشكلة'**
   String get clientBookingDisputeCta;
+
+  /// No description provided for @savesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظات'**
+  String get savesTitle;
+
+  /// No description provided for @savesTabProfessionals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحترفات والمراكز'**
+  String get savesTabProfessionals;
+
+  /// No description provided for @savesGuestPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلي دخولك لعرض المحفوظات الخاصة بك.'**
+  String get savesGuestPrompt;
+
+  /// No description provided for @savesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عناصر محفوظة حالياً.'**
+  String get savesEmpty;
+
+  /// No description provided for @savesUnavailableItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يعد متاحًا'**
+  String get savesUnavailableItem;
+
+  /// No description provided for @savesRemoveCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get savesRemoveCta;
+
+  /// No description provided for @savesRecentlyViewedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاهدتِه مؤخراً (على هذا الجهاز فقط)'**
+  String get savesRecentlyViewedTitle;
 }
 
 class _AppLocalizationsDelegate

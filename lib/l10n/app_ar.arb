@@ -1012,5 +1012,13 @@
   "clientBookingCancelConfirmBody": "هل أنت متأكدة من إلغاء هذا الحجز وفق السياسة المطبقة؟",
   "clientBookingAckCompletionCta": "تأكيد إتمام الخدمة",
   "clientBookingReviewCta": "إضافة تقييم",
-  "clientBookingDisputeCta": "الإبلاغ عن مشكلة"
+  "clientBookingDisputeCta": "الإبلاغ عن مشكلة",
+
+  "savesTitle": "المحفوظات",
+  "savesTabProfessionals": "المحترفات والمراكز",
+  "savesGuestPrompt": "سجّلي دخولك لعرض المحفوظات الخاصة بك.",
+  "savesEmpty": "لا توجد عناصر محفوظة حالياً.",
+  "savesUnavailableItem": "لم يعد متاحًا",
+  "savesRemoveCta": "إزالة",
+  "savesRecentlyViewedTitle": "شاهدتِه مؤخراً (على هذا الجهاز فقط)"
 }

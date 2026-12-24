@@ -28,6 +28,7 @@ import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
 import 'package:beauty/features/portfolio_view/presentation/look_detail_screen.dart';
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
+import 'package:beauty/features/saves/presentation/saves_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/team/presentation/team_screen.dart';
@@ -630,8 +631,15 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.clientSaves,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navClientSaves,
+                builder: (context, state) => SavesScreen(
+                  onSignIn: () => context.push(
+                    Uri(
+                      path: AppRoutes.authPhone,
+                      queryParameters: {'returnTo': AppRoutes.clientSaves},
+                    ).toString(),
+                  ),
+                  onOpenLook: (id) => context.push('/looks/$id'),
+                  onOpenBrand: (id) => context.push('/brands/id/$id'),
                 ),
               ),
             ],

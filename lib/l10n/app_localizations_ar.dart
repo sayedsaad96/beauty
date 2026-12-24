@@ -2681,4 +2681,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clientBookingDisputeCta => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get savesTitle => 'المحفوظات';
+
+  @override
+  String get savesTabProfessionals => 'المحترفات والمراكز';
+
+  @override
+  String get savesGuestPrompt => 'سجّلي دخولك لعرض المحفوظات الخاصة بك.';
+
+  @override
+  String get savesEmpty => 'لا توجد عناصر محفوظة حالياً.';
+
+  @override
+  String get savesUnavailableItem => 'لم يعد متاحًا';
+
+  @override
+  String get savesRemoveCta => 'إزالة';
+
+  @override
+  String get savesRecentlyViewedTitle => 'شاهدتِه مؤخراً (على هذا الجهاز فقط)';
 }
