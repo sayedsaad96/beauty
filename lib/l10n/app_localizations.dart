@@ -5459,6 +5459,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل عدم حضور'**
   String get bookingAdminNoShowCta;
+
+  /// No description provided for @crmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملاء (CRM)'**
+  String get crmTitle;
+
+  /// No description provided for @crmPurposeNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُستخدم بيانات العميلة لإدارة حجوزاتها لدى البراند فقط'**
+  String get crmPurposeNotice;
+
+  /// No description provided for @crmSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحثي بالاسم'**
+  String get crmSearchHint;
+
+  /// No description provided for @crmAddCustomerCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة عميلة يدوياً'**
+  String get crmAddCustomerCta;
+
+  /// No description provided for @crmEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عميلات مسجّلات بعد.'**
+  String get crmEmpty;
+
+  /// No description provided for @crmErasedLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عميلة محذوفة'**
+  String get crmErasedLabel;
+
+  /// No description provided for @crmBookForCustomerCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز لهذه العميلة'**
+  String get crmBookForCustomerCta;
+
+  /// No description provided for @crmEraseCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف البيانات'**
+  String get crmEraseCta;
+
+  /// No description provided for @crmEraseConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.'**
+  String get crmEraseConfirmBody;
 }
 
 class _AppLocalizationsDelegate

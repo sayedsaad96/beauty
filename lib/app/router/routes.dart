@@ -27,6 +27,7 @@ import 'package:beauty/features/calendar/presentation/business_calendar_screen.d
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
+import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
 import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
@@ -367,6 +368,28 @@ GoRouter createAppRouter({
               ? context.pop()
               : context.go(AppRoutes.clientHome),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessCrm,
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return CrmScreen(
+            brandId: brandId,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.muaMore),
+            onBookForCustomer: (id, name) => context.push(
+              Uri(
+                path: AppRoutes.businessManualBooking,
+                queryParameters: {
+                  'brandId': brandId,
+                  'customerId': id,
+                  'customerName': name,
+                },
+              ).toString(),
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.businessBookings,

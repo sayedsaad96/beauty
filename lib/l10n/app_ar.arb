@@ -1087,5 +1087,15 @@
   "bookingAdminVerifyDepositCta": "تأكيد استلام العربون يدوياً",
   "bookingAdminDepositFailedCta": "تسجيل تعذّر العربون",
   "bookingAdminCompleteCta": "إتمام الخدمة",
-  "bookingAdminNoShowCta": "تسجيل عدم حضور"
+  "bookingAdminNoShowCta": "تسجيل عدم حضور",
+
+  "crmTitle": "العملاء (CRM)",
+  "crmPurposeNotice": "تُستخدم بيانات العميلة لإدارة حجوزاتها لدى البراند فقط",
+  "crmSearchHint": "ابحثي بالاسم",
+  "crmAddCustomerCta": "إضافة عميلة يدوياً",
+  "crmEmpty": "لا توجد عميلات مسجّلات بعد.",
+  "crmErasedLabel": "عميلة محذوفة",
+  "crmBookForCustomerCta": "حجز لهذه العميلة",
+  "crmEraseCta": "حذف البيانات",
+  "crmEraseConfirmBody": "سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة."
 }

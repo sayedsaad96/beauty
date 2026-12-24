@@ -2852,4 +2852,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingAdminNoShowCta => 'تسجيل عدم حضور';
+
+  @override
+  String get crmTitle => 'العملاء (CRM)';
+
+  @override
+  String get crmPurposeNotice =>
+      'تُستخدم بيانات العميلة لإدارة حجوزاتها لدى البراند فقط';
+
+  @override
+  String get crmSearchHint => 'ابحثي بالاسم';
+
+  @override
+  String get crmAddCustomerCta => 'إضافة عميلة يدوياً';
+
+  @override
+  String get crmEmpty => 'لا توجد عميلات مسجّلات بعد.';
+
+  @override
+  String get crmErasedLabel => 'عميلة محذوفة';
+
+  @override
+  String get crmBookForCustomerCta => 'حجز لهذه العميلة';
+
+  @override
+  String get crmEraseCta => 'حذف البيانات';
+
+  @override
+  String get crmEraseConfirmBody =>
+      'سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.';
 }
