@@ -28,6 +28,8 @@ import 'package:beauty/features/calendar/presentation/business_calendar_screen.d
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
+import 'package:beauty/features/collab_business/directory/presentation/business_model_profile_screen.dart';
+import 'package:beauty/features/collab_business/directory/presentation/model_directory_screen.dart';
 import 'package:beauty/features/collab_business/hub/presentation/business_collab_hub_screen.dart';
 import 'package:beauty/features/crm/presentation/crm_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
@@ -390,6 +392,37 @@ GoRouter createAppRouter({
               ? context.pop()
               : context.go(AppRoutes.clientHome),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessDirectory,
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return ModelDirectoryScreen(
+            brandId: brandId,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.muaCollabs),
+            onOpenProfile: (modelId) => context.push(
+              '${AppRoutes.businessDirectory}/$modelId?brandId=$brandId',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessDirectory}/:modelId',
+        builder: (context, state) {
+          final brandId = state.uri.queryParameters['brandId'] ?? '';
+          return BusinessModelProfileScreen(
+            brandId: brandId,
+            modelUserId: state.pathParameters['modelId'] ?? '',
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.businessDirectory),
+            onCreateInviteOnlyCasting: () => context.push(
+              '${AppRoutes.businessCastings}/new?brandId=$brandId&visibility=INVITE_ONLY',
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.businessActivity,

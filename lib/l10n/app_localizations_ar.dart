@@ -3018,4 +3018,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get todayCollabUpcomingSessions => 'جلسات قادمة';
+
+  @override
+  String get directoryTitle => 'دليل الموديلز';
+
+  @override
+  String get directoryFiltersTitle => 'تصفية الدليل';
+
+  @override
+  String get directoryOpenCallOnly => 'مفتوحة للتعاون فقط';
+
+  @override
+  String get directoryWorkTypeHint => 'نوع العمل (مثال: عرائس، تصوير)';
+
+  @override
+  String get directoryCompAll => 'الكل';
+
+  @override
+  String get directoryCompPaid => 'مدفوع';
+
+  @override
+  String get directoryCompTfp => 'TFP';
+
+  @override
+  String get directoryCompNegotiable => 'قابل للتفاوض';
+
+  @override
+  String get directoryEmpty => 'لا توجد نتائج مطابقة في دليل الموديلز حالياً.';
+
+  @override
+  String get directoryQuotaTitle => 'وصلتِ للحد اليومي لعرض الدليل';
+
+  @override
+  String get directoryQuotaBody =>
+      'يمكنكِ معاودة البحث والمشاهدة بعد إعادة تعيين الحد اليومي.';
+
+  @override
+  String directoryQuotaResetAt(String time) {
+    return 'موعد إعادة التعيين: $time';
+  }
+
+  @override
+  String get directoryEligibleReady => 'جاهزة للتأكيد';
+
+  @override
+  String get directoryEligiblePending => 'قيد المراجعة';
+
+  @override
+  String get directoryOpenCallBadge => 'مفتوحة للتعاون';
+
+  @override
+  String get directoryProfileTitle => 'ملف الموديل';
+
+  @override
+  String get directoryInviteCta => 'دعوة لكاستينج';
+
+  @override
+  String get directoryInviteCreateNewCta => 'إنشاء كاستينج بدعوة خاصة';
+
+  @override
+  String get directoryInviteNoCastings =>
+      'لا توجد كاستينغ نشطة حالياً. يمكنك إنشاء كاستينج بدعوة خاصة.';
+
+  @override
+  String get directoryInviteSentToast => 'تم إرسال الدعوة بنجاح.';
+
+  @override
+  String get directoryPortfolioTitle => 'معرض الأعمال';
+
+  @override
+  String get directoryPortfolioEmpty => 'لا توجد صور مضافة في المعرض حالياً.';
+
+  @override
+  String get directoryOpenCallTitle => 'إعلان الاستعداد للتعاون';
+
+  @override
+  String get directoryRatingTitle => 'تقييم التعاونات';
+
+  @override
+  String directoryRatingValue(String average, int count) {
+    return '$average ($count تقييم)';
+  }
+
+  @override
+  String get directoryBlockCta => 'حظر';
+
+  @override
+  String get directoryReportCta => 'إبلاغ';
+
+  @override
+  String get directoryCapReached => 'تم الوصول للحد الأقصى لصفحات الدليل.';
 }

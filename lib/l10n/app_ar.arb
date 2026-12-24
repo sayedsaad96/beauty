@@ -1145,5 +1145,51 @@
   "todayCollabPendingApps": "طلبات معلّقة",
   "todayCollabAwaitingSign": "بانتظار التوقيع",
   "todayCollabDeliverablesDue": "تسليمات مستحقة",
-  "todayCollabUpcomingSessions": "جلسات قادمة"
+  "todayCollabUpcomingSessions": "جلسات قادمة",
+
+  "directoryTitle": "دليل الموديلز",
+  "directoryFiltersTitle": "تصفية الدليل",
+  "directoryOpenCallOnly": "مفتوحة للتعاون فقط",
+  "directoryWorkTypeHint": "نوع العمل (مثال: عرائس، تصوير)",
+  "directoryCompAll": "الكل",
+  "directoryCompPaid": "مدفوع",
+  "directoryCompTfp": "TFP",
+  "directoryCompNegotiable": "قابل للتفاوض",
+  "directoryEmpty": "لا توجد نتائج مطابقة في دليل الموديلز حالياً.",
+  "directoryQuotaTitle": "وصلتِ للحد اليومي لعرض الدليل",
+  "directoryQuotaBody": "يمكنكِ معاودة البحث والمشاهدة بعد إعادة تعيين الحد اليومي.",
+  "directoryQuotaResetAt": "موعد إعادة التعيين: {time}",
+  "@directoryQuotaResetAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryEligibleReady": "جاهزة للتأكيد",
+  "directoryEligiblePending": "قيد المراجعة",
+  "directoryOpenCallBadge": "مفتوحة للتعاون",
+  "directoryProfileTitle": "ملف الموديل",
+  "directoryInviteCta": "دعوة لكاستينج",
+  "directoryInviteCreateNewCta": "إنشاء كاستينج بدعوة خاصة",
+  "directoryInviteNoCastings": "لا توجد كاستينغ نشطة حالياً. يمكنك إنشاء كاستينج بدعوة خاصة.",
+  "directoryInviteSentToast": "تم إرسال الدعوة بنجاح.",
+  "directoryPortfolioTitle": "معرض الأعمال",
+  "directoryPortfolioEmpty": "لا توجد صور مضافة في المعرض حالياً.",
+  "directoryOpenCallTitle": "إعلان الاستعداد للتعاون",
+  "directoryRatingTitle": "تقييم التعاونات",
+  "directoryRatingValue": "{average} ({count} تقييم)",
+  "@directoryRatingValue": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directoryBlockCta": "حظر",
+  "directoryReportCta": "إبلاغ",
+  "directoryCapReached": "تم الوصول للحد الأقصى لصفحات الدليل."
 }

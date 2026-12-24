@@ -5777,6 +5777,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جلسات قادمة'**
   String get todayCollabUpcomingSessions;
+
+  /// No description provided for @directoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل الموديلز'**
+  String get directoryTitle;
+
+  /// No description provided for @directoryFiltersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية الدليل'**
+  String get directoryFiltersTitle;
+
+  /// No description provided for @directoryOpenCallOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة للتعاون فقط'**
+  String get directoryOpenCallOnly;
+
+  /// No description provided for @directoryWorkTypeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع العمل (مثال: عرائس، تصوير)'**
+  String get directoryWorkTypeHint;
+
+  /// No description provided for @directoryCompAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get directoryCompAll;
+
+  /// No description provided for @directoryCompPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدفوع'**
+  String get directoryCompPaid;
+
+  /// No description provided for @directoryCompTfp.
+  ///
+  /// In ar, this message translates to:
+  /// **'TFP'**
+  String get directoryCompTfp;
+
+  /// No description provided for @directoryCompNegotiable.
+  ///
+  /// In ar, this message translates to:
+  /// **'قابل للتفاوض'**
+  String get directoryCompNegotiable;
+
+  /// No description provided for @directoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج مطابقة في دليل الموديلز حالياً.'**
+  String get directoryEmpty;
+
+  /// No description provided for @directoryQuotaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتِ للحد اليومي لعرض الدليل'**
+  String get directoryQuotaTitle;
+
+  /// No description provided for @directoryQuotaBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنكِ معاودة البحث والمشاهدة بعد إعادة تعيين الحد اليومي.'**
+  String get directoryQuotaBody;
+
+  /// No description provided for @directoryQuotaResetAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد إعادة التعيين: {time}'**
+  String directoryQuotaResetAt(String time);
+
+  /// No description provided for @directoryEligibleReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهزة للتأكيد'**
+  String get directoryEligibleReady;
+
+  /// No description provided for @directoryEligiblePending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get directoryEligiblePending;
+
+  /// No description provided for @directoryOpenCallBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة للتعاون'**
+  String get directoryOpenCallBadge;
+
+  /// No description provided for @directoryProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف الموديل'**
+  String get directoryProfileTitle;
+
+  /// No description provided for @directoryInviteCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة لكاستينج'**
+  String get directoryInviteCta;
+
+  /// No description provided for @directoryInviteCreateNewCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء كاستينج بدعوة خاصة'**
+  String get directoryInviteCreateNewCta;
+
+  /// No description provided for @directoryInviteNoCastings.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كاستينغ نشطة حالياً. يمكنك إنشاء كاستينج بدعوة خاصة.'**
+  String get directoryInviteNoCastings;
+
+  /// No description provided for @directoryInviteSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الدعوة بنجاح.'**
+  String get directoryInviteSentToast;
+
+  /// No description provided for @directoryPortfolioTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض الأعمال'**
+  String get directoryPortfolioTitle;
+
+  /// No description provided for @directoryPortfolioEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد صور مضافة في المعرض حالياً.'**
+  String get directoryPortfolioEmpty;
+
+  /// No description provided for @directoryOpenCallTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان الاستعداد للتعاون'**
+  String get directoryOpenCallTitle;
+
+  /// No description provided for @directoryRatingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم التعاونات'**
+  String get directoryRatingTitle;
+
+  /// No description provided for @directoryRatingValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{average} ({count} تقييم)'**
+  String directoryRatingValue(String average, int count);
+
+  /// No description provided for @directoryBlockCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر'**
+  String get directoryBlockCta;
+
+  /// No description provided for @directoryReportCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ'**
+  String get directoryReportCta;
+
+  /// No description provided for @directoryCapReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الوصول للحد الأقصى لصفحات الدليل.'**
+  String get directoryCapReached;
 }
 
 class _AppLocalizationsDelegate
