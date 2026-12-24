@@ -50,6 +50,9 @@ import 'package:beauty/features/model/castings/presentation/model_opportunities_
 import 'package:beauty/features/model/collaborations/presentation/model_agreement_detail_screen.dart';
 import 'package:beauty/features/model/collaborations/presentation/model_collaborations_screen.dart';
 import 'package:beauty/features/model/onboarding/presentation/model_onboarding_screen.dart';
+import 'package:beauty/features/model/profile/presentation/model_open_call_screen.dart';
+import 'package:beauty/features/model/profile/presentation/model_portfolio_screen.dart';
+import 'package:beauty/features/model/profile/presentation/model_profile_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
@@ -388,13 +391,22 @@ GoRouter createAppRouter({
         },
       ),
       GoRoute(
+        path: '/model/open-call',
+        builder: (context, state) => ModelOpenCallScreen(
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.modelProfile),
+        ),
+      ),
+      GoRoute(
         path: '/models/:id',
-        builder: (context, state) => TabPlaceholderScreen(
-          title: AppLocalizations.of(context)!.roleExperienceModel,
-          backLabel: AppLocalizations.of(context)!.designBack,
+        builder: (context, state) => ModelProfileScreen(
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+          onOpenOpenCall: () => context.push('/model/open-call'),
+          onStartVerification: () => context.push('/model/verification'),
+          onOpenAccount: () => context.push(AppRoutes.clientAccount),
         ),
       ),
       GoRoute(
@@ -1353,9 +1365,7 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.modelPortfolio,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navModelPortfolio,
-                ),
+                builder: (context, state) => const ModelPortfolioScreen(),
               ),
             ],
           ),
@@ -1391,7 +1401,12 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.modelProfile,
-                builder: (context, state) => buildAccountHub(context),
+                builder: (context, state) => ModelProfileScreen(
+                  onOpenOpenCall: () => context.push('/model/open-call'),
+                  onStartVerification: () =>
+                      context.push('/model/verification'),
+                  onOpenAccount: () => context.push(AppRoutes.clientAccount),
+                ),
               ),
             ],
           ),

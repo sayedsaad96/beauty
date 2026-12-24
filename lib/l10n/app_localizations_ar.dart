@@ -3696,4 +3696,70 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get verificationProviderPending =>
       'مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02).';
+
+  @override
+  String get modelProfileTitle => 'ملفي المهني';
+
+  @override
+  String get modelProfileBioLabel => 'نبذة مهنية';
+
+  @override
+  String get modelProfileWorkTypesLabel => 'مجالات العمل (افصلي بفاصلة)';
+
+  @override
+  String get modelProfileDirectoryVisible =>
+      'الظهور للمحترفين الموثّقين في الدليل';
+
+  @override
+  String get modelProfileShareLinkCta => 'مشاركة رابط الملف';
+
+  @override
+  String get modelProfileShareLinkCopied => 'تم إنشاء رابط الملف المقيّد.';
+
+  @override
+  String get modelProfileOpenCallCta => 'إعلان الاستعداد للتعاون';
+
+  @override
+  String get modelProfileVerifyEarlyCta => 'توثيق الصورة مبكراً (اختياري)';
+
+  @override
+  String get modelProfileAccountSettingsCta => 'إعدادات الحساب';
+
+  @override
+  String get modelProfileBadgesTitle => 'الشارات والحالة';
+
+  @override
+  String get modelProfileSavedToast => 'تم حفظ تعديلات الملف بنجاح.';
+
+  @override
+  String get modelPortfolioTitle => 'معرضي الخاص';
+
+  @override
+  String get modelPortfolioPrivacyBanner =>
+      'مرئي لكِ وللمحترفين المصرَّح لهم فقط — لا يمكن تحويل المعرض إلى عام.';
+
+  @override
+  String get modelPortfolioCollabRightsNote =>
+      'صورة ناتجة عن تعاون — تخضع للحقوق الموقّعة في الاتفاق.';
+
+  @override
+  String get modelPortfolioEmpty => 'لا توجد صور في معرضكِ الخاص بعد.';
+
+  @override
+  String get modelPortfolioUploadCta => 'إضافة صورة خاصة';
+
+  @override
+  String get modelPortfolioHiddenLabel => 'مخفية';
+
+  @override
+  String get modelOpenCallTitle => 'إعلان الاستعداد للتعاون';
+
+  @override
+  String get modelOpenCallActiveSwitch => 'تفعيل الإعلان في الدليل المهني';
+
+  @override
+  String get modelOpenCallAvailabilityLabel => 'ملاحظة التوافر';
+
+  @override
+  String get modelOpenCallSavedToast => 'تم حفظ إعدادات الإعلان.';
 }

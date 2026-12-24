@@ -7031,6 +7031,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02).'**
   String get verificationProviderPending;
+
+  /// No description provided for @modelProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفي المهني'**
+  String get modelProfileTitle;
+
+  /// No description provided for @modelProfileBioLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة مهنية'**
+  String get modelProfileBioLabel;
+
+  /// No description provided for @modelProfileWorkTypesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجالات العمل (افصلي بفاصلة)'**
+  String get modelProfileWorkTypesLabel;
+
+  /// No description provided for @modelProfileDirectoryVisible.
+  ///
+  /// In ar, this message translates to:
+  /// **'الظهور للمحترفين الموثّقين في الدليل'**
+  String get modelProfileDirectoryVisible;
+
+  /// No description provided for @modelProfileShareLinkCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط الملف'**
+  String get modelProfileShareLinkCta;
+
+  /// No description provided for @modelProfileShareLinkCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء رابط الملف المقيّد.'**
+  String get modelProfileShareLinkCopied;
+
+  /// No description provided for @modelProfileOpenCallCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان الاستعداد للتعاون'**
+  String get modelProfileOpenCallCta;
+
+  /// No description provided for @modelProfileVerifyEarlyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق الصورة مبكراً (اختياري)'**
+  String get modelProfileVerifyEarlyCta;
+
+  /// No description provided for @modelProfileAccountSettingsCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الحساب'**
+  String get modelProfileAccountSettingsCta;
+
+  /// No description provided for @modelProfileBadgesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشارات والحالة'**
+  String get modelProfileBadgesTitle;
+
+  /// No description provided for @modelProfileSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ تعديلات الملف بنجاح.'**
+  String get modelProfileSavedToast;
+
+  /// No description provided for @modelPortfolioTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرضي الخاص'**
+  String get modelPortfolioTitle;
+
+  /// No description provided for @modelPortfolioPrivacyBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرئي لكِ وللمحترفين المصرَّح لهم فقط — لا يمكن تحويل المعرض إلى عام.'**
+  String get modelPortfolioPrivacyBanner;
+
+  /// No description provided for @modelPortfolioCollabRightsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة ناتجة عن تعاون — تخضع للحقوق الموقّعة في الاتفاق.'**
+  String get modelPortfolioCollabRightsNote;
+
+  /// No description provided for @modelPortfolioEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد صور في معرضكِ الخاص بعد.'**
+  String get modelPortfolioEmpty;
+
+  /// No description provided for @modelPortfolioUploadCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صورة خاصة'**
+  String get modelPortfolioUploadCta;
+
+  /// No description provided for @modelPortfolioHiddenLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفية'**
+  String get modelPortfolioHiddenLabel;
+
+  /// No description provided for @modelOpenCallTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان الاستعداد للتعاون'**
+  String get modelOpenCallTitle;
+
+  /// No description provided for @modelOpenCallActiveSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الإعلان في الدليل المهني'**
+  String get modelOpenCallActiveSwitch;
+
+  /// No description provided for @modelOpenCallAvailabilityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة التوافر'**
+  String get modelOpenCallAvailabilityLabel;
+
+  /// No description provided for @modelOpenCallSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ إعدادات الإعلان.'**
+  String get modelOpenCallSavedToast;
 }
 
 class _AppLocalizationsDelegate

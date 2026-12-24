@@ -356,7 +356,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('وصول مقيّد'), findsNothing);
-        expect(find.text('موديل'), findsOneWidget);
+        expect(find.text('ملفي المهني'), findsOneWidget);
       },
     );
   });

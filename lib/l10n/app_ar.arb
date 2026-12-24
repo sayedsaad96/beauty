@@ -1406,5 +1406,27 @@
   "verificationRetryCta": "إعادة المحاولة",
   "verificationExpiredTitle": "انتهت صلاحية التوثيق السابق",
   "verificationExpiredBody": "يرجى إعادة التحقق قبل تأكيد الاتفاق الجديد.",
-  "verificationProviderPending": "مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02)."
+  "verificationProviderPending": "مزوّد التحقق الحي قيد الاعتماد النهائي لهذا الإصدار (OD-02).",
+
+  "modelProfileTitle": "ملفي المهني",
+  "modelProfileBioLabel": "نبذة مهنية",
+  "modelProfileWorkTypesLabel": "مجالات العمل (افصلي بفاصلة)",
+  "modelProfileDirectoryVisible": "الظهور للمحترفين الموثّقين في الدليل",
+  "modelProfileShareLinkCta": "مشاركة رابط الملف",
+  "modelProfileShareLinkCopied": "تم إنشاء رابط الملف المقيّد.",
+  "modelProfileOpenCallCta": "إعلان الاستعداد للتعاون",
+  "modelProfileVerifyEarlyCta": "توثيق الصورة مبكراً (اختياري)",
+  "modelProfileAccountSettingsCta": "إعدادات الحساب",
+  "modelProfileBadgesTitle": "الشارات والحالة",
+  "modelProfileSavedToast": "تم حفظ تعديلات الملف بنجاح.",
+  "modelPortfolioTitle": "معرضي الخاص",
+  "modelPortfolioPrivacyBanner": "مرئي لكِ وللمحترفين المصرَّح لهم فقط — لا يمكن تحويل المعرض إلى عام.",
+  "modelPortfolioCollabRightsNote": "صورة ناتجة عن تعاون — تخضع للحقوق الموقّعة في الاتفاق.",
+  "modelPortfolioEmpty": "لا توجد صور في معرضكِ الخاص بعد.",
+  "modelPortfolioUploadCta": "إضافة صورة خاصة",
+  "modelPortfolioHiddenLabel": "مخفية",
+  "modelOpenCallTitle": "إعلان الاستعداد للتعاون",
+  "modelOpenCallActiveSwitch": "تفعيل الإعلان في الدليل المهني",
+  "modelOpenCallAvailabilityLabel": "ملاحظة التوافر",
+  "modelOpenCallSavedToast": "تم حفظ إعدادات الإعلان."
 }
