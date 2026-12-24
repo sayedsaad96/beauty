@@ -5513,6 +5513,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.'**
   String get crmEraseConfirmBody;
+
+  /// No description provided for @reviewsManageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة التقييمات'**
+  String get reviewsManageTitle;
+
+  /// No description provided for @reviewsManageReplyCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد على التقييم'**
+  String get reviewsManageReplyCta;
 }
 
 class _AppLocalizationsDelegate

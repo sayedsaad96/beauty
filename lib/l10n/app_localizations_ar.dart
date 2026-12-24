@@ -2881,4 +2881,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get crmEraseConfirmBody =>
       'سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.';
+
+  @override
+  String get reviewsManageTitle => 'إدارة التقييمات';
+
+  @override
+  String get reviewsManageReplyCta => 'رد على التقييم';
 }

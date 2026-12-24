@@ -1097,5 +1097,8 @@
   "crmErasedLabel": "عميلة محذوفة",
   "crmBookForCustomerCta": "حجز لهذه العميلة",
   "crmEraseCta": "حذف البيانات",
-  "crmEraseConfirmBody": "سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة."
+  "crmEraseConfirmBody": "سيتم إخفاء اسم العميلة وحذف رقم هاتفها مع الاحتفاظ بسجل الحجوزات باسم عميلة محذوفة.",
+
+  "reviewsManageTitle": "إدارة التقييمات",
+  "reviewsManageReplyCta": "رد على التقييم"
 }

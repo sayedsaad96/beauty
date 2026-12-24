@@ -37,6 +37,7 @@ import 'package:beauty/features/portfolio_view/presentation/look_detail_screen.d
 import 'package:beauty/features/resources/presentation/resources_screen.dart';
 import 'package:beauty/features/reviews/presentation/report_review_dialog.dart';
 import 'package:beauty/features/reviews/presentation/submit_service_review_sheet.dart';
+import 'package:beauty/features/reviews_manage/presentation/reviews_manage_screen.dart';
 import 'package:beauty/features/saves/presentation/saves_screen.dart';
 import 'package:beauty/features/search/presentation/explore_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
@@ -367,6 +368,14 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessReviews,
+        builder: (context, state) => ReviewsManageScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
       ),
       GoRoute(
