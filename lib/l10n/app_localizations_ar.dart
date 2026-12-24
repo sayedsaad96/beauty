@@ -2801,4 +2801,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarEmpty => 'لا توجد مواعيد أو فترات حظر في هذه الفترة.';
+
+  @override
+  String get manualBookingTitle => 'إضافة حجز خارجي';
+
+  @override
+  String get manualBookingCreatedTitle => 'تم تسجيل الحجز الخارجي';
+
+  @override
+  String get manualBookingNoCommissionNotice =>
+      'هذا الحجز الخارجي لا ينشئ حساب عميلة أو تقييماً أو عمولة.';
+
+  @override
+  String get manualBookingCustomerNameLabel => 'اسم العميلة';
+
+  @override
+  String get manualBookingPhoneOptionalLabel => 'رقم الهاتف (اختياري)';
+
+  @override
+  String get manualBookingChannelLabel => 'قناة الحجز';
+
+  @override
+  String get manualBookingDepositVerifiedLabel =>
+      'تم استلام العربون مسبقاً (تحقق يدوي)';
+
+  @override
+  String get manualBookingDepositPermissionNote =>
+      'يتطلب تسجيل استلام العربون صلاحية DEPOSITS_VERIFY؛ سيُحفظ كمنتظر للعربون.';
+
+  @override
+  String get manualBookingSubmitCta => 'حفظ الحجز الخارجي';
 }

@@ -26,6 +26,7 @@ import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
 import 'package:beauty/features/discovery/home/presentation/home_screen.dart';
+import 'package:beauty/features/manual_booking/presentation/manual_booking_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/plans/presentation/plan_status_screen.dart';
 import 'package:beauty/features/portfolio_manage/presentation/portfolio_manage_screen.dart';
@@ -363,6 +364,16 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessManualBooking,
+        builder: (context, state) => ManualBookingScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          initialCustomerId: state.uri.queryParameters['customerId'],
+          initialCustomerName: state.uri.queryParameters['customerName'],
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaHome),
         ),
       ),
       GoRoute(

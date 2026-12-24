@@ -5363,6 +5363,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد مواعيد أو فترات حظر في هذه الفترة.'**
   String get calendarEmpty;
+
+  /// No description provided for @manualBookingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حجز خارجي'**
+  String get manualBookingTitle;
+
+  /// No description provided for @manualBookingCreatedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الحجز الخارجي'**
+  String get manualBookingCreatedTitle;
+
+  /// No description provided for @manualBookingNoCommissionNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحجز الخارجي لا ينشئ حساب عميلة أو تقييماً أو عمولة.'**
+  String get manualBookingNoCommissionNotice;
+
+  /// No description provided for @manualBookingCustomerNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العميلة'**
+  String get manualBookingCustomerNameLabel;
+
+  /// No description provided for @manualBookingPhoneOptionalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف (اختياري)'**
+  String get manualBookingPhoneOptionalLabel;
+
+  /// No description provided for @manualBookingChannelLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'قناة الحجز'**
+  String get manualBookingChannelLabel;
+
+  /// No description provided for @manualBookingDepositVerifiedLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلام العربون مسبقاً (تحقق يدوي)'**
+  String get manualBookingDepositVerifiedLabel;
+
+  /// No description provided for @manualBookingDepositPermissionNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب تسجيل استلام العربون صلاحية DEPOSITS_VERIFY؛ سيُحفظ كمنتظر للعربون.'**
+  String get manualBookingDepositPermissionNote;
+
+  /// No description provided for @manualBookingSubmitCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الحجز الخارجي'**
+  String get manualBookingSubmitCta;
 }
 
 class _AppLocalizationsDelegate

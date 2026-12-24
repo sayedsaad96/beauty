@@ -1069,5 +1069,15 @@
   "calendarTitle": "التقويم الموحّد",
   "calendarDay": "يوم",
   "calendarWeek": "أسبوع",
-  "calendarEmpty": "لا توجد مواعيد أو فترات حظر في هذه الفترة."
+  "calendarEmpty": "لا توجد مواعيد أو فترات حظر في هذه الفترة.",
+
+  "manualBookingTitle": "إضافة حجز خارجي",
+  "manualBookingCreatedTitle": "تم تسجيل الحجز الخارجي",
+  "manualBookingNoCommissionNotice": "هذا الحجز الخارجي لا ينشئ حساب عميلة أو تقييماً أو عمولة.",
+  "manualBookingCustomerNameLabel": "اسم العميلة",
+  "manualBookingPhoneOptionalLabel": "رقم الهاتف (اختياري)",
+  "manualBookingChannelLabel": "قناة الحجز",
+  "manualBookingDepositVerifiedLabel": "تم استلام العربون مسبقاً (تحقق يدوي)",
+  "manualBookingDepositPermissionNote": "يتطلب تسجيل استلام العربون صلاحية DEPOSITS_VERIFY؛ سيُحفظ كمنتظر للعربون.",
+  "manualBookingSubmitCta": "حفظ الحجز الخارجي"
 }
