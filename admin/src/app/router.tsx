@@ -19,6 +19,7 @@ import { GrantsPage } from "../features/grants/GrantsPage";
 import { FounderInvitesPage } from "../features/invites/FounderInvitesPage";
 import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
+import { PlansPage } from "../features/plans/PlansPage";
 import { AreasPage } from "../features/reference-data/AreasPage";
 import { CategoriesPage } from "../features/reference-data/CategoriesPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
@@ -102,6 +103,8 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <FounderInvitesPage />
                 ) : item.id === "pro-grants-list" ? (
                   <GrantsPage />
+                ) : item.id === "plans-list" ? (
+                  <PlansPage />
                 ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
