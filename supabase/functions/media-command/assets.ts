@@ -21,7 +21,10 @@ import type { CommandRoute } from "../_shared/command.ts";
 import { compileRequest } from "../_shared/validate.ts";
 import { inspectImage, sha256Hex } from "./image.ts";
 import { type StorageAdapter, StorageObjectTooLarge } from "./storage.ts";
-import { type PlatformPublicationLease, publishPlatformMedia } from "./platform.ts";
+import {
+  type PlatformPublicationLease,
+  publishPlatformMedia,
+} from "./platform.ts";
 
 export const assetRoutes = new Map<string, CommandRoute>([
   ["media.requestUpload", {
@@ -37,13 +40,19 @@ export const assetRoutes = new Map<string, CommandRoute>([
     validate: compileRequest(read),
   }],
   ["admin.platformMedia.requestUpload", {
-    principals: ["authenticated"], validate: compileRequest(platformUpload), mfa: { maxAgeSeconds: 300 },
+    principals: ["authenticated"],
+    validate: compileRequest(platformUpload),
+    mfa: { maxAgeSeconds: 300 },
   }],
   ["admin.platformMedia.finalize", {
-    principals: ["authenticated"], validate: compileRequest(platformFinalize), mfa: { maxAgeSeconds: 300 },
+    principals: ["authenticated"],
+    validate: compileRequest(platformFinalize),
+    mfa: { maxAgeSeconds: 300 },
   }],
   ["admin.platformMedia.publish", {
-    principals: ["authenticated"], validate: compileRequest(platformPublish), mfa: { maxAgeSeconds: 300 },
+    principals: ["authenticated"],
+    validate: compileRequest(platformPublish),
+    mfa: { maxAgeSeconds: 300 },
   }],
 ]);
 type RunTransaction = <T>(
@@ -71,7 +80,10 @@ export async function executeAssetCommand(
 ): Promise<unknown> {
   const body = JSON.stringify(request);
   const platform = name.startsWith("admin.platformMedia.");
-  if (name === "media.requestUpload" || name === "admin.platformMedia.requestUpload") {
+  if (
+    name === "media.requestUpload" ||
+    name === "admin.platformMedia.requestUpload"
+  ) {
     const result = await run(async (tx) => {
       const rows = await (platform
         ? tx`select command.platform_media_request_upload(${body}::text::jsonb) as response`
@@ -97,12 +109,18 @@ export async function executeAssetCommand(
   }
   if (name === "admin.platformMedia.publish") {
     const result = await publishPlatformMedia(
-      () => run(async (tx) => (await tx`
+      () =>
+        run(async (tx) =>
+          (await tx`
         select command.platform_media_publish_prepare(${body}::text::jsonb) as response
-      `)[0].response as PlatformPublicationLease | { result: unknown }),
-      (operationId) => run(async (tx) => (await tx`
+      `)[0].response as PlatformPublicationLease | { result: unknown }
+        ),
+      (operationId) =>
+        run(async (tx) =>
+          (await tx`
         select command.platform_media_publish_commit(${operationId}::uuid) as response
-      `)[0].response),
+      `)[0].response
+        ),
       storage,
     );
     return result;
@@ -129,7 +147,9 @@ export async function executeAssetCommand(
       ),
     };
   }
-  if (name !== "media.finalize" && name !== "admin.platformMedia.finalize") throw new Error("Invalid media command");
+  if (name !== "media.finalize" && name !== "admin.platformMedia.finalize") {
+    throw new Error("Invalid media command");
+  }
   const asset = await run(async (tx) => {
     const rows = await (platform
       ? tx`select command.platform_media_asset_context(${body}::text::jsonb) as response`

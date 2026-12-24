@@ -28,18 +28,37 @@ export async function publishPlatformMedia<T>(
     !/^[0-9a-f]{64}$/.test(lease.content_hash) ||
     lease.public_path !== `cms/${lease.content_hash}.webp`
   ) throw new Error("Invalid platform publication lease");
-  const bytes = await storage.download(lease.bucket, lease.path_full, lease.bytes);
-  if (bytes.length !== lease.bytes || await sha256Hex(bytes) !== lease.content_hash) {
+  const bytes = await storage.download(
+    lease.bucket,
+    lease.path_full,
+    lease.bytes,
+  );
+  if (
+    bytes.length !== lease.bytes ||
+    await sha256Hex(bytes) !== lease.content_hash
+  ) {
     throw new Error("PLATFORM_MEDIA_CHANGED");
   }
   inspectImage(bytes, lease.mime);
   try {
-    await storage.upload("public-platform", lease.public_path, bytes, "image/webp");
+    await storage.upload(
+      "public-platform",
+      lease.public_path,
+      bytes,
+      "image/webp",
+    );
   } catch (error) {
     // A lost response after a successful content-addressed upload is safe to retry
     // only when the existing public bytes are exactly the verified source bytes.
-    const existing = await storage.download("public-platform", lease.public_path, lease.bytes);
-    if (existing.length !== bytes.length || await sha256Hex(existing) !== lease.content_hash) throw error;
+    const existing = await storage.download(
+      "public-platform",
+      lease.public_path,
+      lease.bytes,
+    );
+    if (
+      existing.length !== bytes.length ||
+      await sha256Hex(existing) !== lease.content_hash
+    ) throw error;
   }
   return await commit(lease.operation_id);
 }

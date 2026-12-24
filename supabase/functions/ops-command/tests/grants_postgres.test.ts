@@ -4,12 +4,14 @@ import { createOpsCommandCaller } from "../db.ts";
 import { createOpsCommandHandler } from "../handler.ts";
 
 const variable = "TEST_PROMO_EDGE_DB_URL";
-const url = Deno.permissions.querySync({ name: "env", variable }).state === "granted"
-  ? Deno.env.get(variable)
-  : undefined;
+const url =
+  Deno.permissions.querySync({ name: "env", variable }).state === "granted"
+    ? Deno.env.get(variable)
+    : undefined;
 
 Deno.test({
-  name: "M9-09 PostgreSQL-backed Edge issues, extends and revokes with fresh MFA",
+  name:
+    "M9-09 PostgreSQL-backed Edge issues, extends and revokes with fresh MFA",
   ignore: !url,
   async fn() {
     const endpoint = new URL(url!);
@@ -26,33 +28,53 @@ Deno.test({
             kind: "authenticated",
             actorId: "90900000-0000-4000-8000-000000000001",
             aal: "aal2",
-            verifiedMfaTime: new Date(Date.now() - (auth === "stale" ? 360_000 : 1000)).toISOString(),
+            verifiedMfaTime: new Date(
+              Date.now() - (auth === "stale" ? 360_000 : 1000),
+            ).toISOString(),
           });
         },
         callCommand: createOpsCommandCaller(sql),
         allowedOrigins: [],
         log: () => {},
-      }, (request, permission) => Promise.resolve(
-        permission === "GRANTS_MANAGE" && request.headers.get("authorization") !== "moderator",
-      ));
-      const make = (command: string, aggregate_id: string, expected_version: number | null, payload: object) => ({
-        command, aggregate_id, expected_version, payload, request_id: crypto.randomUUID(), idempotency_key: crypto.randomUUID(),
+      }, (request, permission) =>
+        Promise.resolve(
+          permission === "GRANTS_MANAGE" &&
+            request.headers.get("authorization") !== "moderator",
+        ));
+      const make = (
+        command: string,
+        aggregate_id: string,
+        expected_version: number | null,
+        payload: object,
+      ) => ({
+        command,
+        aggregate_id,
+        expected_version,
+        payload,
+        request_id: crypto.randomUUID(),
+        idempotency_key: crypto.randomUUID(),
       });
       const send = async (body: object, auth = "owner") => {
-        const response = await handler(new Request("http://localhost/ops-command", {
-          method: "POST",
-          headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) },
-          body: JSON.stringify(body),
-        }));
+        const response = await handler(
+          new Request("http://localhost/ops-command", {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              ...(auth ? { authorization: auth } : {}),
+            },
+            body: JSON.stringify(body),
+          }),
+        );
         return { status: response.status, data: await response.json() };
       };
-      const issue = () => make("admin.grantPromo", "90900000-0000-4000-8000-000000000010", null, {
-        benefit_bundle_id: "90900000-0000-4000-8000-000000000020",
-        bundle_version: 2,
-        starts_at: "2100-01-01T00:00:00Z",
-        expires_at: "2100-02-01T00:00:00Z",
-        reason_text: "Synthetic pilot",
-      });
+      const issue = () =>
+        make("admin.grantPromo", "90900000-0000-4000-8000-000000000010", null, {
+          benefit_bundle_id: "90900000-0000-4000-8000-000000000020",
+          bundle_version: 2,
+          starts_at: "2100-01-01T00:00:00Z",
+          expires_at: "2100-02-01T00:00:00Z",
+          reason_text: "Synthetic pilot",
+        });
       const issueRequest = issue();
       equal((await send(issueRequest, "")).status, 401);
       equal((await send(issueRequest, "stale")).status, 403);
@@ -63,13 +85,19 @@ Deno.test({
       const overlap = await send(issue());
       equal(overlap.status, 409);
       equal(overlap.data.error.code, "GRANT_OVERLAP");
-      const extended = await send(make("admin.extendPromo", issued.data.entity_id, 1, {
-        expires_at: "2100-03-01T00:00:00Z",
-        reason_text: "Extend synthetic pilot",
-      }));
+      const extended = await send(
+        make("admin.extendPromo", issued.data.entity_id, 1, {
+          expires_at: "2100-03-01T00:00:00Z",
+          reason_text: "Extend synthetic pilot",
+        }),
+      );
       equal(extended.status, 200);
       equal(extended.data.version, 2);
-      const revoked = await send(make("admin.revokePromo", issued.data.entity_id, 2, { reason_text: "Close synthetic pilot" }));
+      const revoked = await send(
+        make("admin.revokePromo", issued.data.entity_id, 2, {
+          reason_text: "Close synthetic pilot",
+        }),
+      );
       equal(revoked.status, 200);
       equal(revoked.data.state, "REVOKED");
     } finally {

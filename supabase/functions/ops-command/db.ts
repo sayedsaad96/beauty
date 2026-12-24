@@ -33,11 +33,13 @@ export function createOpsCommandCaller(
 ): CallCommand {
   return async (name, context, request) => {
     const isAccountCommand = accountPermission(name) !== undefined;
-    const statement = cmsStatements.get(name) ?? bundleStatements.get(name) ?? settingStatements.get(name);
+    const statement = cmsStatements.get(name) ?? bundleStatements.get(name) ??
+      settingStatements.get(name);
     const isFounderAdmin = founderAdminRoutes.has(name);
     const isGrant = grantRoutes.has(name);
     if (
-      (!isAccountCommand && !moderationRoutes.has(name) && !statement && !isFounderAdmin && !isGrant && ![
+      (!isAccountCommand && !moderationRoutes.has(name) && !statement &&
+        !isFounderAdmin && !isGrant && ![
         "admin.manageStaff",
         "admin.reviewBrandTrust",
         "admin.reviewCasting",
@@ -57,63 +59,121 @@ export function createOpsCommandCaller(
     }
     if (isGrant) {
       const body = JSON.stringify(request);
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        name === "admin.grantPromo"
-          ? tx<{ response: unknown }[]>`select command.admin_grant_promo(${body}::text::jsonb) as response`
-          : tx<{ response: unknown }[]>`select command.admin_extend_or_revoke_promo(${body}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          name === "admin.grantPromo"
+            ? tx<
+              { response: unknown }[]
+            >`select command.admin_grant_promo(${body}::text::jsonb) as response`
+            : tx<
+              { response: unknown }[]
+            >`select command.admin_extend_or_revoke_promo(${body}::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (isFounderAdmin) {
       const body = JSON.stringify(request);
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        name === "admin.issueFounderInvite"
-          ? tx<{ response: unknown }[]>`select command.admin_issue_founder_invite(${body}::text::jsonb) as response`
-          : tx<{ response: unknown }[]>`select command.admin_revoke_founder_invite(${body}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          name === "admin.issueFounderInvite"
+            ? tx<
+              { response: unknown }[]
+            >`select command.admin_issue_founder_invite(${body}::text::jsonb) as response`
+            : tx<
+              { response: unknown }[]
+            >`select command.admin_revoke_founder_invite(${body}::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (statement) {
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        statement(tx, JSON.stringify(request)));
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) => statement(tx, JSON.stringify(request)),
+      );
       return validateResponse(row?.response);
     }
-    if (name === "admin.retryOutbox" || name === "admin.emergencyWithdraw" || name === "admin.exportRestricted") {
+    if (
+      name === "admin.retryOutbox" || name === "admin.emergencyWithdraw" ||
+      name === "admin.exportRestricted"
+    ) {
       const body = JSON.stringify(request);
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        name === "admin.retryOutbox"
-          ? tx<{ response: unknown }[]>`select command.admin_retry_outbox(${body}::text::jsonb) as response`
-          : name === "admin.emergencyWithdraw"
-          ? tx<{ response: unknown }[]>`select command.admin_emergency_withdraw(${body}::text::jsonb) as response`
-          : tx<{ response: unknown }[]>`select command.admin_export_restricted(${body}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          name === "admin.retryOutbox"
+            ? tx<
+              { response: unknown }[]
+            >`select command.admin_retry_outbox(${body}::text::jsonb) as response`
+            : name === "admin.emergencyWithdraw"
+            ? tx<
+              { response: unknown }[]
+            >`select command.admin_emergency_withdraw(${body}::text::jsonb) as response`
+            : tx<
+              { response: unknown }[]
+            >`select command.admin_export_restricted(${body}::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (moderationRoutes.has(name)) {
       const body = JSON.stringify(request);
       return await runCommandTransaction(sql, context, async (tx) => {
         const [row] = name === "admin.assignCase"
-          ? await tx<{ response: unknown }[]>`select command.admin_assign_case(${body}::text::jsonb) as response`
+          ? await tx<
+            { response: unknown }[]
+          >`select command.admin_assign_case(${body}::text::jsonb) as response`
           : name === "admin.decideCase"
-          ? await tx<{ response: unknown }[]>`select command.admin_decide_case(${body}::text::jsonb) as response`
-          : await tx<{ response: unknown }[]>`select command.admin_moderate_content(${body}::text::jsonb) as response`;
+          ? await tx<
+            { response: unknown }[]
+          >`select command.admin_decide_case(${body}::text::jsonb) as response`
+          : await tx<
+            { response: unknown }[]
+          >`select command.admin_moderate_content(${body}::text::jsonb) as response`;
         return validateResponse(row?.response);
       });
     }
     if (isAccountCommand) {
       const body = JSON.stringify(request);
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        name === "admin.revealSensitive"
-          ? tx<{ response: unknown }[]>`select command.admin_reveal_sensitive(${body}::text::jsonb) as response`
-          : tx<{ response: unknown }[]>`select command.admin_account_action(${body}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          name === "admin.revealSensitive"
+            ? tx<
+              { response: unknown }[]
+            >`select command.admin_reveal_sensitive(${body}::text::jsonb) as response`
+            : tx<
+              { response: unknown }[]
+            >`select command.admin_account_action(${body}::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (name === "admin.reviewRecovery") {
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        tx<{ response: unknown }[]>`select command.admin_review_recovery(${JSON.stringify(request)}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          tx<{ response: unknown }[]>`select command.admin_review_recovery(${
+            JSON.stringify(request)
+          }::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (name === "admin.resolveBookingDispute") {
       const body = JSON.stringify(request);
-      const [row] = await runCommandTransaction(sql, context, (tx) =>
-        tx<{ response: unknown }[]>`select command.admin_resolve_booking_dispute(${body}::text::jsonb) as response`);
+      const [row] = await runCommandTransaction(
+        sql,
+        context,
+        (tx) =>
+          tx<
+            { response: unknown }[]
+          >`select command.admin_resolve_booking_dispute(${body}::text::jsonb) as response`,
+      );
       return validateResponse(row?.response);
     }
     if (

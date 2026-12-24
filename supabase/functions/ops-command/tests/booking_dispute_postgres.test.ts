@@ -4,12 +4,14 @@ import { createOpsCommandCaller } from "../db.ts";
 import { createOpsCommandHandler } from "../handler.ts";
 
 const variable = "TEST_BOOKING_DISPUTE_EDGE_DB_URL";
-const url = Deno.permissions.querySync({ name: "env", variable }).state === "granted"
-  ? Deno.env.get(variable)
-  : undefined;
+const url =
+  Deno.permissions.querySync({ name: "env", variable }).state === "granted"
+    ? Deno.env.get(variable)
+    : undefined;
 
 Deno.test({
-  name: "M9-06 PostgreSQL-backed Edge booking dispute and refund recommendation",
+  name:
+    "M9-06 PostgreSQL-backed Edge booking dispute and refund recommendation",
   ignore: !url,
   async fn() {
     const endpoint = new URL(url!);
@@ -18,21 +20,27 @@ Deno.test({
     }
     const sql = connectCommandDatabase(endpoint.href);
     try {
-      const handler = createOpsCommandHandler({
-        authenticate(request) {
-          const authorization = request.headers.get("authorization");
-          if (!authorization) return Promise.resolve({ kind: "anonymous" });
-          return Promise.resolve({
-            kind: "authenticated",
-            actorId: "90600000-0000-4000-8000-000000000001",
-            aal: "aal2",
-            verifiedMfaTime: new Date(Date.now() - (authorization === "stale" ? 360_000 : 1000)).toISOString(),
-          });
+      const handler = createOpsCommandHandler(
+        {
+          authenticate(request) {
+            const authorization = request.headers.get("authorization");
+            if (!authorization) return Promise.resolve({ kind: "anonymous" });
+            return Promise.resolve({
+              kind: "authenticated",
+              actorId: "90600000-0000-4000-8000-000000000001",
+              aal: "aal2",
+              verifiedMfaTime: new Date(
+                Date.now() - (authorization === "stale" ? 360_000 : 1000),
+              ).toISOString(),
+            });
+          },
+          callCommand: createOpsCommandCaller(sql),
+          allowedOrigins: [],
+          log: () => {},
         },
-        callCommand: createOpsCommandCaller(sql),
-        allowedOrigins: [],
-        log: () => {},
-      }, (_request, permission) => Promise.resolve(permission === "MODERATION_DECIDE"));
+        (_request, permission) =>
+          Promise.resolve(permission === "MODERATION_DECIDE"),
+      );
       const make = (expected_version: number, action: string, extra = {}) => ({
         command: "admin.resolveBookingDispute",
         request_id: crypto.randomUUID(),
@@ -47,20 +55,34 @@ Deno.test({
         },
       });
       const send = (body: object, auth = "recent") =>
-        handler(new Request("http://localhost/ops-command", {
-          method: "POST",
-          headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) },
-          body: JSON.stringify(body),
-        }));
+        handler(
+          new Request("http://localhost/ops-command", {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              ...(auth ? { authorization: auth } : {}),
+            },
+            body: JSON.stringify(body),
+          }),
+        );
 
       const review = make(1, "START_REVIEW");
       equal((await send(review, "")).status, 401);
       equal((await send(review, "stale")).status, 403);
-      equal((await send(make(1, "RESOLVE", { payment_status: "RECEIVED_CONFIRMED" }))).status, 400);
+      equal(
+        (await send(
+          make(1, "RESOLVE", { payment_status: "RECEIVED_CONFIRMED" }),
+        )).status,
+        400,
+      );
       const started = await send(review);
       equal(started.status, 200);
       equal((await started.json()).state, "UNDER_REVIEW");
-      equal((await send(make(1, "RESOLVE", { resolution_code: "REFUND_DUE" }))).status, 409);
+      equal(
+        (await send(make(1, "RESOLVE", { resolution_code: "REFUND_DUE" })))
+          .status,
+        409,
+      );
       const resolution = make(2, "RESOLVE", { resolution_code: "REFUND_DUE" });
       const resolved = await send(resolution);
       equal(resolved.status, 200);

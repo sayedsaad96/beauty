@@ -92,9 +92,11 @@ Deno.test("OTP outcome telemetry receives an opaque receipt after a signed send"
     },
   })(request());
   assert(response.status === 200);
-  assert(JSON.stringify(recorded) === JSON.stringify([
-    { eventKey: reserved[0].eventKey, outcome: "SENT" },
-  ]));
+  assert(
+    JSON.stringify(recorded) === JSON.stringify([
+      { eventKey: reserved[0].eventKey, outcome: "SENT" },
+    ]),
+  );
   assert(!JSON.stringify(recorded).includes(phone));
   assert(!JSON.stringify(recorded).includes(otp));
 });

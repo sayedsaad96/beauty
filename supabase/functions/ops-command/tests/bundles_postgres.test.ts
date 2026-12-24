@@ -1,18 +1,26 @@
 import { equal } from "node:assert/strict";
-import draft from "../../../../contracts/fixtures/admin.upsertBenefitBundleDraft.request.json" with { type: "json" };
-import approval from "../../../../contracts/fixtures/admin.approveBenefitBundle.request.json" with { type: "json" };
-import retirement from "../../../../contracts/fixtures/admin.retireBenefitBundle.request.json" with { type: "json" };
+import draft from "../../../../contracts/fixtures/admin.upsertBenefitBundleDraft.request.json" with {
+  type: "json",
+};
+import approval from "../../../../contracts/fixtures/admin.approveBenefitBundle.request.json" with {
+  type: "json",
+};
+import retirement from "../../../../contracts/fixtures/admin.retireBenefitBundle.request.json" with {
+  type: "json",
+};
 import { connectCommandDatabase } from "../../_shared/db.ts";
 import { createOpsCommandCaller } from "../db.ts";
 import { createOpsCommandHandler } from "../handler.ts";
 
 const variable = "TEST_BUNDLE_EDGE_DB_URL";
-const url = Deno.permissions.querySync({ name: "env", variable }).state === "granted"
-  ? Deno.env.get(variable)
-  : undefined;
+const url =
+  Deno.permissions.querySync({ name: "env", variable }).state === "granted"
+    ? Deno.env.get(variable)
+    : undefined;
 
 Deno.test({
-  name: "M9-10 PostgreSQL-backed Edge validates OD-11, revisions and the M9-09 grant lifecycle",
+  name:
+    "M9-10 PostgreSQL-backed Edge validates OD-11, revisions and the M9-09 grant lifecycle",
   ignore: !url,
   async fn() {
     const endpoint = new URL(url!);
@@ -29,24 +37,36 @@ Deno.test({
             kind: "authenticated",
             actorId: "90900000-0000-4000-8000-000000000001",
             aal: "aal2",
-            verifiedMfaTime: new Date(Date.now() - (auth === "stale" ? 360_000 : 1000)).toISOString(),
+            verifiedMfaTime: new Date(
+              Date.now() - (auth === "stale" ? 360_000 : 1000),
+            ).toISOString(),
           });
         },
         callCommand: createOpsCommandCaller(sql),
         allowedOrigins: [],
         log: () => {},
-      }, (request, permission) => Promise.resolve(
-        permission === "GRANTS_MANAGE" && request.headers.get("authorization") !== "moderator",
-      ));
+      }, (request, permission) =>
+        Promise.resolve(
+          permission === "GRANTS_MANAGE" &&
+            request.headers.get("authorization") !== "moderator",
+        ));
       const send = async (body: object, auth = "owner") => {
-        const response = await handler(new Request("http://localhost/ops-command", {
-          method: "POST",
-          headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) },
-          body: JSON.stringify(body),
-        }));
+        const response = await handler(
+          new Request("http://localhost/ops-command", {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              ...(auth ? { authorization: auth } : {}),
+            },
+            body: JSON.stringify(body),
+          }),
+        );
         return { status: response.status, data: await response.json() };
       };
-      const fresh = () => ({ request_id: crypto.randomUUID(), idempotency_key: crypto.randomUUID() });
+      const fresh = () => ({
+        request_id: crypto.randomUUID(),
+        idempotency_key: crypto.randomUUID(),
+      });
       const grant = () => ({
         ...fresh(),
         command: "admin.grantPromo",

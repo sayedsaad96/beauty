@@ -7,9 +7,12 @@ import fixture from "../../../../contracts/fixtures/safety.report.request.json" 
 Deno.test("home visit reports require an authenticated booking target before dispatch", async () => {
   let calls = 0;
   const handle = createSafetyCommandHandler({
-    authenticate: (request) => Promise.resolve(request.headers.has("authorization")
-      ? { kind: "authenticated", actorId: crypto.randomUUID(), aal: "aal1" }
-      : { kind: "anonymous" }),
+    authenticate: (request) =>
+      Promise.resolve(
+        request.headers.has("authorization")
+          ? { kind: "authenticated", actorId: crypto.randomUUID(), aal: "aal1" }
+          : { kind: "anonymous" },
+      ),
     allowedOrigins: [],
     log: () => {},
     callCommand: (command, context, request) => {
@@ -27,18 +30,25 @@ Deno.test("home visit reports require an authenticated booking target before dis
       });
     },
   });
-  const send = (body: object, signedIn = true) => handle(
-    new Request("https://beauty.invalid/safety-command", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        ...(signedIn ? { authorization: "Bearer test" } : {}),
-      },
-      body: JSON.stringify(body),
-    }),
-  );
+  const send = (body: object, signedIn = true) =>
+    handle(
+      new Request("https://beauty.invalid/safety-command", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(signedIn ? { authorization: "Bearer test" } : {}),
+        },
+        body: JSON.stringify(body),
+      }),
+    );
   equal((await send(fixture, false)).status, 401);
-  equal((await send({ ...fixture, payload: { ...fixture.payload, target_type: "CASTING" } })).status, 400);
+  equal(
+    (await send({
+      ...fixture,
+      payload: { ...fixture.payload, target_type: "CASTING" },
+    })).status,
+    400,
+  );
   equal((await send(fixture)).status, 200);
   equal(calls, 1);
 });

@@ -30,7 +30,9 @@ export function createStaffAuthAdmin(
 ): StaffAuthAdmin {
   const project = trustedUrl(projectUrl);
   const redirect = trustedUrl(inviteRedirectUrl);
-  if (redirect.search) throw new Error("Staff invite URL cannot contain a query");
+  if (redirect.search) {
+    throw new Error("Staff invite URL cannot contain a query");
+  }
   const request = async (url: URL, init: RequestInit): Promise<Response> => {
     try {
       return await fetcher(url, {

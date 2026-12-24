@@ -20,7 +20,11 @@ const pushKey = Deno.env.get("PUSH_TOKEN_KEY");
 let dispatchPush: (() => Promise<Record<string, number>>) | undefined;
 if (pushConfig && pushKey) {
   try {
-    dispatchPush = createPushDispatcher(sql, new FcmHttpV1(pushConfig), pushKey);
+    dispatchPush = createPushDispatcher(
+      sql,
+      new FcmHttpV1(pushConfig),
+      pushKey,
+    );
   } catch {
     console.error("FCM configuration rejected");
   }

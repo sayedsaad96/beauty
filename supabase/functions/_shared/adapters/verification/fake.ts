@@ -1,6 +1,6 @@
 import type {
-  VerificationProvider,
   VerificationClientSession,
+  VerificationProvider,
 } from "./provider.ts";
 
 export interface FakeVerificationConfig {
@@ -26,7 +26,9 @@ function loopbackUrl(
   }
 }
 
-export function canUseFakeVerification(config: FakeVerificationConfig): boolean {
+export function canUseFakeVerification(
+  config: FakeVerificationConfig,
+): boolean {
   return config.deploymentEnvironment === "local" &&
     config.syntheticFixtures === "true" &&
     !config.hosted &&
@@ -45,10 +47,16 @@ export function createFakeVerificationProvider(
     clientSession(
       session: VerificationClientSession,
     ): Record<string, string | number> {
-      if (!/^fake-local:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(session.providerSessionId)) {
+      if (
+        !/^fake-local:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+          .test(session.providerSessionId)
+      ) {
         throw new Error("Invalid committed fake verification session");
       }
-      if (!Number.isSafeInteger(session.referenceMediaVersion) || session.referenceMediaVersion < 1) {
+      if (
+        !Number.isSafeInteger(session.referenceMediaVersion) ||
+        session.referenceMediaVersion < 1
+      ) {
         throw new Error("Invalid committed verification reference version");
       }
       return {

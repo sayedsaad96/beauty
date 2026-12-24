@@ -26,11 +26,14 @@ export class FcmHttpV1 implements PushAdapter {
       typeof account?.project_id !== "string" ||
       !/^[a-z][a-z0-9-]{4,29}$/.test(account.project_id) ||
       typeof account.client_email !== "string" ||
-      !/^[^@\s]+@[^@\s]+\.iam\.gserviceaccount\.com$/.test(account.client_email) ||
+      !/^[^@\s]+@[^@\s]+\.iam\.gserviceaccount\.com$/.test(
+        account.client_email,
+      ) ||
       typeof account.private_key !== "string" ||
-      !/^-----BEGIN PRIVATE KEY-----\s+[A-Za-z0-9+/=\s]+-----END PRIVATE KEY-----\s*$/.test(
-        account.private_key,
-      )
+      !/^-----BEGIN PRIVATE KEY-----\s+[A-Za-z0-9+/=\s]+-----END PRIVATE KEY-----\s*$/
+        .test(
+          account.private_key,
+        )
     ) throw new Error("Invalid FCM configuration");
     this.account = account as ServiceAccount;
   }
@@ -76,15 +79,18 @@ export class FcmHttpV1 implements PushAdapter {
       signal: AbortSignal.timeout(4000),
       body: new URLSearchParams({
         grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-        assertion: unsigned + "." + Buffer.from(signature).toString("base64url"),
+        assertion: unsigned + "." +
+          Buffer.from(signature).toString("base64url"),
       }),
     });
     if (!response.ok) throw new Error("FCM authorization unavailable");
 
-    const value: { access_token?: unknown; expires_in?: unknown } = await response.json();
+    const value: { access_token?: unknown; expires_in?: unknown } =
+      await response.json();
     if (
       typeof value.access_token !== "string" || !value.access_token ||
-      typeof value.expires_in !== "number" || !Number.isFinite(value.expires_in) ||
+      typeof value.expires_in !== "number" ||
+      !Number.isFinite(value.expires_in) ||
       value.expires_in <= 0
     ) throw new Error("Invalid FCM authorization response");
     this.accessToken = {
@@ -124,8 +130,10 @@ export class FcmHttpV1 implements PushAdapter {
     if (response.status === 404) {
       const body: { error?: { details?: unknown } } = await response.json();
       if (
-        Array.isArray(body.error?.details) && body.error.details.some((detail) =>
-          detail?.["@type"] === "type.googleapis.com/google.firebase.fcm.v1.FcmError" &&
+        Array.isArray(body.error?.details) &&
+        body.error.details.some((detail) =>
+          detail?.["@type"] ===
+            "type.googleapis.com/google.firebase.fcm.v1.FcmError" &&
           detail.errorCode === "UNREGISTERED"
         )
       ) return "unregistered";

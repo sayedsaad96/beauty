@@ -30,7 +30,8 @@ export const notificationTemplates = {
   "collaboration_agreement_confirmed": "تم تأكيد اتفاق التعاون.",
   "collaboration_agreement_cancelled": "تم إلغاء اتفاق التعاون.",
   "collaboration_agreement_amendment_applied": "تم تطبيق تعديل اتفاق التعاون.",
-  "collaboration_agreement_amendment_proposed": "هناك تعديل مقترح لاتفاق التعاون.",
+  "collaboration_agreement_amendment_proposed":
+    "هناك تعديل مقترح لاتفاق التعاون.",
   "collaboration_dispute_opened": "تم فتح نزاع بخصوص التعاون.",
   "collaboration_dispute_resolved": "تم إغلاق نزاع التعاون.",
   "collaboration_reviews_published": "تم نشر تقييمات التعاون.",
@@ -51,7 +52,8 @@ export const notificationTemplates = {
   "collaboration_session_reminder": "اقترب موعد جلسة التعاون.",
   "collaboration_deliverable_due": "اقترب موعد تسليم التعاون.",
   "safety_case_decided": "اتّخذ فريق السلامة قرارًا بشأن الحالة.",
-  "collaboration_verification_required": "يلزم التحقق من الهوية قبل تأكيد التعاون.",
+  "collaboration_verification_required":
+    "يلزم التحقق من الهوية قبل تأكيد التعاون.",
   "collaboration_approvals_complete": "تمت الموافقة على شروط التعاون.",
   "casting_invitation_received": "لديك دعوة جديدة للمشاركة.",
   "safety_account_restriction_lifted": "تم رفع التقييد عن حسابك.",

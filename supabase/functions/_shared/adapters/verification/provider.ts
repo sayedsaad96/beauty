@@ -20,7 +20,5 @@ export function resultFromSignals(
   liveness: VerificationSignal,
   faceMatch: VerificationSignal,
 ): "PASSED" | "FAILED" {
-  return liveness === "PASSED" && faceMatch === "PASSED"
-    ? "PASSED"
-    : "FAILED";
+  return liveness === "PASSED" && faceMatch === "PASSED" ? "PASSED" : "FAILED";
 }

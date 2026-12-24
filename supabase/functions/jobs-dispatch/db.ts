@@ -39,10 +39,16 @@ export function createJobStore(
       }, 15000);
       // A failure to queue reminders must leave the completed expiry sweep
       // committed. The next scheduled run can retry the reminders separately.
-      const reminders = await runCommandTransaction(sql, context, async (tx) => {
-        const [row] = await tx<{ result: number }[]>`select command.queue_due_notifications() as result`;
-        return row.result;
-      });
+      const reminders = await runCommandTransaction(
+        sql,
+        context,
+        async (tx) => {
+          const [row] = await tx<
+            { result: number }[]
+          >`select command.queue_due_notifications() as result`;
+          return row.result;
+        },
+      );
       const maintenance = { ...result, notification_reminders: reminders };
       // The Storage worker runs outside the database transaction. Exact
       // generation cleanup remains queued until the object deletion succeeds.

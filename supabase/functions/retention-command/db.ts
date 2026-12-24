@@ -11,7 +11,12 @@ export function createRetentionCommandCaller(
 ): CallCommand {
   return async (name, context, request) => {
     if (
-      !["portfolio.save", "retention.rebookCollaboration", "retention.updatePreferences", "retention.rebookService"].includes(name) ||
+      ![
+        "portfolio.save",
+        "retention.rebookCollaboration",
+        "retention.updatePreferences",
+        "retention.rebookService",
+      ].includes(name) ||
       context.scope !== name ||
       request.command !== name || context.principal.kind !== "authenticated"
     ) {
@@ -22,11 +27,19 @@ export function createRetentionCommandCaller(
     }
     return await runCommandTransaction(sql, context, async (tx) => {
       if (name === "retention.rebookService") {
-        const [row] = await tx<{ response: unknown }[]>`select command.retention_rebook_service(${JSON.stringify(request)}::text::jsonb) as response`;
+        const [row] = await tx<
+          { response: unknown }[]
+        >`select command.retention_rebook_service(${
+          JSON.stringify(request)
+        }::text::jsonb) as response`;
         return validateResponse(row?.response);
       }
       if (name === "retention.updatePreferences") {
-        const [row] = await tx<{ response: unknown }[]>`select command.retention_update_preferences(${JSON.stringify(request)}::text::jsonb) as response`;
+        const [row] = await tx<
+          { response: unknown }[]
+        >`select command.retention_update_preferences(${
+          JSON.stringify(request)
+        }::text::jsonb) as response`;
         return validateResponse(row?.response);
       }
       if (name === "retention.rebookCollaboration") {

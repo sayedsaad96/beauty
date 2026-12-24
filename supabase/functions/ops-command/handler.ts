@@ -30,47 +30,70 @@ import { founderAdminRoutes } from "./founder.ts";
 import { grantRoutes } from "./grants.ts";
 import { bundleRoutes } from "./bundles.ts";
 import { settingRoutes } from "./settings.ts";
-import retryOutbox from "../../../contracts/commands/admin.retryOutbox.request.json" with { type: "json" };
-import emergency from "../../../contracts/commands/admin.emergencyWithdraw.request.json" with { type: "json" };
-import restrictedExport from "../../../contracts/commands/admin.exportRestricted.request.json" with { type: "json" };
+import retryOutbox from "../../../contracts/commands/admin.retryOutbox.request.json" with {
+  type: "json",
+};
+import emergency from "../../../contracts/commands/admin.emergencyWithdraw.request.json" with {
+  type: "json",
+};
+import restrictedExport from "../../../contracts/commands/admin.exportRestricted.request.json" with {
+  type: "json",
+};
 
-const routes = new Map<string, CommandRoute>([["admin.manageStaff", {
-  principals: ["authenticated"],
-  validate: compileRequest(manageStaff),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.reviewBrandTrust", {
-  principals: ["authenticated"],
-  validate: compileRequest(reviewBrandTrust),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.reviewCasting", {
-  principals: ["authenticated"],
-  validate: compileRequest(reviewCasting),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.resolveDispute", {
-  principals: ["authenticated"],
-  validate: compileRequest(resolveDispute),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.resolveBookingDispute", {
-  principals: ["authenticated"],
-  validate: compileRequest(resolveBookingDispute),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.reviewRecovery", {
-  principals: ["authenticated"],
-  validate: compileRequest(reviewRecovery),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.retryOutbox", {
-  principals: ["authenticated"],
-  validate: compileRequest(retryOutbox),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.emergencyWithdraw", {
-  principals: ["authenticated"],
-  validate: compileRequest(emergency),
-  mfa: { maxAgeSeconds: 300 },
-}], ["admin.exportRestricted", {
-  principals: ["authenticated"],
-  validate: compileRequest(restrictedExport),
-  mfa: { maxAgeSeconds: 300 },
-}], ...accountRoutes, ...moderationRoutes, ...cmsRoutes, ...founderAdminRoutes, ...grantRoutes, ...bundleRoutes, ...settingRoutes]);
+const routes = new Map<string, CommandRoute>([
+  ["admin.manageStaff", {
+    principals: ["authenticated"],
+    validate: compileRequest(manageStaff),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.reviewBrandTrust", {
+    principals: ["authenticated"],
+    validate: compileRequest(reviewBrandTrust),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.reviewCasting", {
+    principals: ["authenticated"],
+    validate: compileRequest(reviewCasting),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.resolveDispute", {
+    principals: ["authenticated"],
+    validate: compileRequest(resolveDispute),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.resolveBookingDispute", {
+    principals: ["authenticated"],
+    validate: compileRequest(resolveBookingDispute),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.reviewRecovery", {
+    principals: ["authenticated"],
+    validate: compileRequest(reviewRecovery),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.retryOutbox", {
+    principals: ["authenticated"],
+    validate: compileRequest(retryOutbox),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.emergencyWithdraw", {
+    principals: ["authenticated"],
+    validate: compileRequest(emergency),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ["admin.exportRestricted", {
+    principals: ["authenticated"],
+    validate: compileRequest(restrictedExport),
+    mfa: { maxAgeSeconds: 300 },
+  }],
+  ...accountRoutes,
+  ...moderationRoutes,
+  ...cmsRoutes,
+  ...founderAdminRoutes,
+  ...grantRoutes,
+  ...bundleRoutes,
+  ...settingRoutes,
+]);
 
 export function createOpsCommandHandler(
   dependencies: CommandDependencies,
@@ -80,30 +103,32 @@ export function createOpsCommandHandler(
     createCommandHandler(routes, {
       ...dependencies,
       async callCommand(name, context, body) {
-        const permission = accountPermission(name) ?? (grantRoutes.has(name) || bundleRoutes.has(name)
-          ? "GRANTS_MANAGE"
-          : settingRoutes.has(name) || name === "admin.emergencyWithdraw"
-          ? "FLAGS_MANAGE"
-          : name === "admin.retryOutbox" || name === "admin.exportRestricted"
-          ? "AUDIT_READ"
-          : founderAdminRoutes.has(name)
-          ? "INVITES_MANAGE"
-          : cmsRoutes.has(name)
-          ? "CMS_PUBLISH"
-          : name === "admin.manageStaff"
-          ? "STAFF_MANAGE"
-          : name === "admin.reviewCasting"
-          ? "CASTING_REVIEW"
-          : name === "admin.reviewRecovery"
-          ? "RECOVERY_REVIEW"
-          : "MODERATION_DECIDE");
+        const permission = accountPermission(name) ??
+          (grantRoutes.has(name) || bundleRoutes.has(name)
+            ? "GRANTS_MANAGE"
+            : settingRoutes.has(name) || name === "admin.emergencyWithdraw"
+            ? "FLAGS_MANAGE"
+            : name === "admin.retryOutbox" || name === "admin.exportRestricted"
+            ? "AUDIT_READ"
+            : founderAdminRoutes.has(name)
+            ? "INVITES_MANAGE"
+            : cmsRoutes.has(name)
+            ? "CMS_PUBLISH"
+            : name === "admin.manageStaff"
+            ? "STAFF_MANAGE"
+            : name === "admin.reviewCasting"
+            ? "CASTING_REVIEW"
+            : name === "admin.reviewRecovery"
+            ? "RECOVERY_REVIEW"
+            : "MODERATION_DECIDE");
         const restrictsAccount = name === "admin.decideCase" &&
           ["RESTRICT_SCOPE", "SUSPEND_ACCOUNT", "MODIFY"].some(
             (decision) => decision === body.payload.decision,
           );
         if (
           !await canManageStaff(request, permission) ||
-          (restrictsAccount && !await canManageStaff(request, "ACCOUNT_RESTRICT"))
+          (restrictsAccount &&
+            !await canManageStaff(request, "ACCOUNT_RESTRICT"))
         ) {
           throw new CommandError(
             "FORBIDDEN_SCOPE",

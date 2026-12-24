@@ -4,7 +4,10 @@ import { CommandError } from "./errors.ts";
 import { retryWithSameKey } from "./idempotency.ts";
 import { isErrorCode, validateResponse } from "./validate.ts";
 
-function databaseUrl(value: string, loginPattern = /^edge_command(?:\.[a-z0-9]+)?$/): URL {
+function databaseUrl(
+  value: string,
+  loginPattern = /^edge_command(?:\.[a-z0-9]+)?$/,
+): URL {
   let url: URL;
   try {
     url = new URL(value);

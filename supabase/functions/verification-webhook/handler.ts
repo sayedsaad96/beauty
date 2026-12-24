@@ -45,7 +45,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function parseCallback(value: unknown): VerificationCallback | undefined {
-  if (!isRecord(value) || Object.keys(value).length < 3 ||
+  if (
+    !isRecord(value) || Object.keys(value).length < 3 ||
     Object.keys(value).some((key) =>
       ![
         "external_event_id",
@@ -57,7 +58,8 @@ function parseCallback(value: unknown): VerificationCallback | undefined {
         "evidence_ref",
         "checked_at",
       ].includes(key)
-    )) return;
+    )
+  ) return;
   const externalEventId = value.external_event_id;
   const providerSessionId = value.provider_session_id;
   const liveness = value.liveness;
@@ -68,21 +70,25 @@ function parseCallback(value: unknown): VerificationCallback | undefined {
   const checkedAt = value.checked_at;
   if (
     typeof externalEventId !== "string" ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(externalEventId) ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      .test(externalEventId) ||
     typeof providerSessionId !== "string" ||
-    !/^fake-local:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(providerSessionId) ||
+    !/^fake-local:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      .test(providerSessionId) ||
     (liveness !== "PASSED" && liveness !== "FAILED") ||
     (faceMatch !== "PASSED" && faceMatch !== "FAILED") ||
     (typeof referenceMediaVersion !== "number" ||
       !Number.isSafeInteger(referenceMediaVersion) ||
       referenceMediaVersion < 1 || referenceMediaVersion > 2_147_483_647) ||
     (assuranceLevel !== undefined &&
-      (typeof assuranceLevel !== "string" || !/^[A-Z0-9_]{1,64}$/.test(assuranceLevel))) ||
+      (typeof assuranceLevel !== "string" ||
+        !/^[A-Z0-9_]{1,64}$/.test(assuranceLevel))) ||
     (evidenceRef !== undefined &&
       (typeof evidenceRef !== "string" ||
         !/^[A-Za-z0-9._:-]{1,256}$/.test(evidenceRef))) ||
     (typeof checkedAt !== "string" ||
-      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/.test(checkedAt))
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/
+        .test(checkedAt))
   ) return;
   return {
     external_event_id: externalEventId,
@@ -90,15 +96,18 @@ function parseCallback(value: unknown): VerificationCallback | undefined {
     liveness,
     face_match: faceMatch,
     reference_media_version: referenceMediaVersion,
-    ...(assuranceLevel === undefined ? {} : { assurance_level: assuranceLevel }),
+    ...(assuranceLevel === undefined
+      ? {}
+      : { assurance_level: assuranceLevel }),
     ...(evidenceRef === undefined ? {} : { evidence_ref: evidenceRef }),
     checked_at: checkedAt,
   };
 }
 
 function hex(bytes: ArrayBuffer): string {
-  return Array.from(new Uint8Array(bytes), (byte) =>
-    byte.toString(16).padStart(2, "0")
+  return Array.from(
+    new Uint8Array(bytes),
+    (byte) => byte.toString(16).padStart(2, "0"),
   ).join("");
 }
 
@@ -147,7 +156,7 @@ export function createVerificationWebhook(
       );
     }
     const expected = await hmac(signingSecret, `${timestamp}.${rawBody}`);
-  const supplied = signature.slice("sha256=".length).toLowerCase();
+    const supplied = signature.slice("sha256=".length).toLowerCase();
     if (
       !timingSafeEqual(encoder.encode(expected), encoder.encode(supplied))
     ) return webhookError(401, "INVALID_VERIFICATION_SIGNATURE");
@@ -165,7 +174,9 @@ export function createVerificationWebhook(
         error instanceof CommandError &&
         (error.code === "CONFLICT_RETRY" || error.code === "NOT_FOUND")
       ) return webhookError(error.status, error.messageKey);
-      if (error instanceof CommandError) return webhookError(422, error.messageKey);
+      if (error instanceof CommandError) {
+        return webhookError(422, error.messageKey);
+      }
       return webhookError(503, "VERIFICATION_RECORD_UNAVAILABLE");
     }
     return Response.json({}, { headers: { "Cache-Control": "no-store" } });

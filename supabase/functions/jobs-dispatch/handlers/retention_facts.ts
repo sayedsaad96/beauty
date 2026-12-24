@@ -1,5 +1,8 @@
 import type { OutboxEvent } from "../dispatch.ts";
-import { type connectCommandDatabase, runCommandTransaction } from "../../_shared/db.ts";
+import {
+  type connectCommandDatabase,
+  runCommandTransaction,
+} from "../../_shared/db.ts";
 
 export function createOutboxDelivery(
   sql: ReturnType<typeof connectCommandDatabase>,

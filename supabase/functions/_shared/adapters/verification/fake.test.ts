@@ -26,14 +26,19 @@ Deno.test("fake verification only creates client data from a committed local ses
 });
 
 Deno.test("fake verification rejects hosted and incomplete environments", () => {
-  for (const config of [
-    { ...local, hosted: true },
-    { ...local, deploymentEnvironment: "staging" },
-    { ...local, syntheticFixtures: "false" },
-    { ...local, projectUrl: "https://project.supabase.co" },
-    { ...local, databaseUrl: "postgresql://edge_command:local@db.example.com/postgres" },
-    { deploymentEnvironment: "local", syntheticFixtures: "true" },
-  ]) {
+  for (
+    const config of [
+      { ...local, hosted: true },
+      { ...local, deploymentEnvironment: "staging" },
+      { ...local, syntheticFixtures: "false" },
+      { ...local, projectUrl: "https://project.supabase.co" },
+      {
+        ...local,
+        databaseUrl: "postgresql://edge_command:local@db.example.com/postgres",
+      },
+      { deploymentEnvironment: "local", syntheticFixtures: "true" },
+    ]
+  ) {
     equal(canUseFakeVerification(config), false);
     throws(() => createFakeVerificationProvider(config));
   }

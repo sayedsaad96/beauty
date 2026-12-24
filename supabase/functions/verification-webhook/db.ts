@@ -23,7 +23,9 @@ export function createVerificationResultRecorder(
       source_payload_sha256: payloadHash,
     };
     await runCommandTransaction(sql, context, async (tx) => {
-      await tx`select command.verification_record_result(${JSON.stringify(payload)}::text::jsonb)`;
+      await tx`select command.verification_record_result(${
+        JSON.stringify(payload)
+      }::text::jsonb)`;
     });
   };
 }

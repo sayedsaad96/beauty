@@ -11,7 +11,9 @@ import type { CommandRoute } from "../_shared/command.ts";
 import { compileRequest } from "../_shared/validate.ts";
 
 export const moderationRoutes = new Map<string, CommandRoute>(
-  [assignCase, decideCase, moderateContent].map((schema): [string, CommandRoute] => [
+  [assignCase, decideCase, moderateContent].map((
+    schema,
+  ): [string, CommandRoute] => [
     schema.properties.command.const,
     {
       principals: ["authenticated"],

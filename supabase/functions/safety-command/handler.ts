@@ -10,7 +10,11 @@ import unblock from "../../../contracts/commands/safety.unblock.request.json" wi
 import appeal from "../../../contracts/commands/safety.appeal.request.json" with {
   type: "json",
 };
-import { type CommandDependencies, type CommandRoute, createCommandHandler } from "../_shared/command.ts";
+import {
+  type CommandDependencies,
+  type CommandRoute,
+  createCommandHandler,
+} from "../_shared/command.ts";
 import { compileRequest } from "../_shared/validate.ts";
 
 const routes = new Map<string, CommandRoute>([

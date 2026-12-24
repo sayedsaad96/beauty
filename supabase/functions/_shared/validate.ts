@@ -24,7 +24,12 @@ export type CommandResponse = CommandSuccess | CommandFailure;
 export type RequestValidator = ValidateFunction<RequestBody>;
 
 const validator = new Ajv2020({ strict: true });
-validator.addSchema([requestEnvelope, responseEnvelope, errorSchema, collaborationTerms]);
+validator.addSchema([
+  requestEnvelope,
+  responseEnvelope,
+  errorSchema,
+  collaborationTerms,
+]);
 const responseValidator = validator.compile<CommandResponse>({
   $ref: responseEnvelope.$id,
 });

@@ -28,22 +28,24 @@ function envelope(payload: object = {}) {
 Deno.test("verification start accepts an authenticated model with an empty payload", async () => {
   let calls = 0;
   const handler = createVerificationCommandHandler({
-    authenticate: async (request) =>
-      request.headers.has("authorization")
-        ? { kind: "authenticated", actorId: actor, aal: "aal1" }
-        : { kind: "anonymous" },
-    callCommand: async (name, context, submitted) => {
+    authenticate: (request) =>
+      Promise.resolve(
+        request.headers.has("authorization")
+          ? { kind: "authenticated", actorId: actor, aal: "aal1" }
+          : { kind: "anonymous" },
+      ),
+    callCommand: (name, context, submitted) => {
       calls++;
       equal(name, "verification.start");
       equal(context.principal.kind, "authenticated");
-      return {
+      return Promise.resolve({
         request_id: submitted.request_id,
         entity_id: actor,
         state: "PENDING",
         version: 1,
         next_action: null,
         audit_event_id: crypto.randomUUID(),
-      };
+      });
     },
     allowedOrigins: [],
     log: () => {},

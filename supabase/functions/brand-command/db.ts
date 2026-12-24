@@ -14,15 +14,25 @@ type Statement = (
   body: string,
 ) => Promise<{ response: unknown }[]>;
 const statements = new Map<string, Statement>([
-  ["brand.setEditorialLicense", (tx, body) =>
-    tx`select command.brand_set_editorial_license(${body}::text::jsonb) as response`],
-  ["brand.requestOwnershipRecovery", (tx, body) =>
-    tx`select command.brand_request_ownership_recovery(${body}::text::jsonb) as response`],
-  ["review.reply", (tx, body) =>
-    tx`select command.service_review_command(${body}::text::jsonb) as response`],
+  [
+    "brand.setEditorialLicense",
+    (tx, body) =>
+      tx`select command.brand_set_editorial_license(${body}::text::jsonb) as response`,
+  ],
+  [
+    "brand.requestOwnershipRecovery",
+    (tx, body) =>
+      tx`select command.brand_request_ownership_recovery(${body}::text::jsonb) as response`,
+  ],
+  [
+    "review.reply",
+    (tx, body) =>
+      tx`select command.service_review_command(${body}::text::jsonb) as response`,
+  ],
   ...crmRoutes.map(([name]): [string, Statement] => [
     name,
-    (tx, body) => tx`select command.crm_customer_command(${body}::text::jsonb) as response`,
+    (tx, body) =>
+      tx`select command.crm_customer_command(${body}::text::jsonb) as response`,
   ]),
   [
     "brand.requestProfessionalAccess",

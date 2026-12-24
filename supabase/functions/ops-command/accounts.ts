@@ -1,14 +1,31 @@
-import restrict from "../../../contracts/commands/admin.restrictAccount.request.json" with { type: "json" };
-import unrestrict from "../../../contracts/commands/admin.unrestrictAccount.request.json" with { type: "json" };
-import reveal from "../../../contracts/commands/admin.revealSensitive.request.json" with { type: "json" };
+import restrict from "../../../contracts/commands/admin.restrictAccount.request.json" with {
+  type: "json",
+};
+import unrestrict from "../../../contracts/commands/admin.unrestrictAccount.request.json" with {
+  type: "json",
+};
+import reveal from "../../../contracts/commands/admin.revealSensitive.request.json" with {
+  type: "json",
+};
 import type { CommandRoute } from "../_shared/command.ts";
 import { compileRequest } from "../_shared/validate.ts";
 
-const accountCommands = new Map<string, { schema: object; permission: string }>([
-  ["admin.restrictAccount", { schema: restrict, permission: "ACCOUNT_RESTRICT" }],
-  ["admin.unrestrictAccount", { schema: unrestrict, permission: "ACCOUNT_RESTRICT" }],
-  ["admin.revealSensitive", { schema: reveal, permission: "SENSITIVE_REVEAL" }],
-]);
+const accountCommands = new Map<string, { schema: object; permission: string }>(
+  [
+    ["admin.restrictAccount", {
+      schema: restrict,
+      permission: "ACCOUNT_RESTRICT",
+    }],
+    ["admin.unrestrictAccount", {
+      schema: unrestrict,
+      permission: "ACCOUNT_RESTRICT",
+    }],
+    ["admin.revealSensitive", {
+      schema: reveal,
+      permission: "SENSITIVE_REVEAL",
+    }],
+  ],
+);
 
 export const accountRoutes = Array.from(
   accountCommands,

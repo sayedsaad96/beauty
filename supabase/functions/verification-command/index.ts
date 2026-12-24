@@ -25,7 +25,9 @@ if (Deno.env.get("VERIFICATION_PROVIDER_MODE") === "fake") {
     provider = createFakeVerificationProvider({
       deploymentEnvironment: Deno.env.get("VERIFICATION_DEPLOYMENT_ENV"),
       syntheticFixtures: Deno.env.get("VERIFICATION_SYNTHETIC_FIXTURES"),
-      hosted: Boolean(Deno.env.get("DENO_DEPLOYMENT_ID") || Deno.env.get("SB_REGION")),
+      hosted: Boolean(
+        Deno.env.get("DENO_DEPLOYMENT_ID") || Deno.env.get("SB_REGION"),
+      ),
       projectUrl,
       databaseUrl: Deno.env.get("EDGE_COMMAND_DB_URL"),
     });

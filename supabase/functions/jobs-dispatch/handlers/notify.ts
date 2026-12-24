@@ -41,17 +41,26 @@ export function createPushDispatcher(
         notificationId: target.notification_id,
       });
       if (result === "unregistered") {
-        await runCommandTransaction(sql, context, (tx) =>
-          tx`select command.revoke_notification_push_device(
+        await runCommandTransaction(
+          sql,
+          context,
+          (tx) =>
+            tx`select command.revoke_notification_push_device(
             ${target.device_id}::uuid,${target.device_version}::integer
-          )`);
+          )`,
+        );
       }
       return result;
     }));
     return {
       push_attempted: targets.length,
-      push_sent: results.filter((r) => r.status === "fulfilled" && r.value === "sent").length,
-      push_unregistered: results.filter((r) => r.status === "fulfilled" && r.value === "unregistered").length,
+      push_sent:
+        results.filter((r) => r.status === "fulfilled" && r.value === "sent")
+          .length,
+      push_unregistered:
+        results.filter((r) =>
+          r.status === "fulfilled" && r.value === "unregistered"
+        ).length,
       push_failed: results.filter((r) => r.status === "rejected").length,
     };
   };

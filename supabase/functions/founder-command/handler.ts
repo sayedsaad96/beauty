@@ -1,4 +1,6 @@
-import claim from "../../../contracts/commands/founder.claimInvite.request.json" with { type: "json" };
+import claim from "../../../contracts/commands/founder.claimInvite.request.json" with {
+  type: "json",
+};
 import {
   type CommandDependencies,
   type CommandRoute,

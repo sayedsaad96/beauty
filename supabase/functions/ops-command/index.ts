@@ -31,13 +31,22 @@ const callCommand = createOpsCommandCaller(sql, staffAuth);
 const allowedOrigins = (Deno.env.get("EDGE_COMMAND_ALLOWED_ORIGINS") ?? "")
   .split(",").map((origin) => origin.trim()).filter(Boolean);
 
-const authenticate = createSupabaseAuthenticator({ projectUrl, publishableKey });
+const authenticate = createSupabaseAuthenticator({
+  projectUrl,
+  publishableKey,
+});
 const handleCommand = createOpsCommandHandler({
   authenticate,
   callCommand,
   allowedOrigins,
 }, createStaffAccessReader(projectUrl, publishableKey));
-const handleDownload = createRestrictedExportHandler(sql, authenticate, allowedOrigins);
-Deno.serve((request) => new URL(request.url).searchParams.has("export")
-  ? handleDownload(request)
-  : handleCommand(request));
+const handleDownload = createRestrictedExportHandler(
+  sql,
+  authenticate,
+  allowedOrigins,
+);
+Deno.serve((request) =>
+  new URL(request.url).searchParams.has("export")
+    ? handleDownload(request)
+    : handleCommand(request)
+);

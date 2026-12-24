@@ -18,8 +18,9 @@ async function signature(timestamp: string, body: string) {
     key,
     new TextEncoder().encode(`${timestamp}.${body}`),
   );
-  return Array.from(new Uint8Array(result), (byte) =>
-    byte.toString(16).padStart(2, "0")
+  return Array.from(
+    new Uint8Array(result),
+    (byte) => byte.toString(16).padStart(2, "0"),
   ).join("");
 }
 
@@ -58,21 +59,28 @@ Deno.test("a signed fake callback records two passing signals only once", async 
   const recorded: unknown[] = [];
   const webhook = createVerificationWebhook({
     signingSecret: secret,
-    record: async (item, digest) => {
+    record: (item, digest) => {
       recorded.push({ item, digest });
+      return Promise.resolve();
     },
   });
   equal((await webhook(await request(callback()))).status, 200);
   equal(recorded.length, 1);
-  equal(callbackResult((recorded[0] as { item: Parameters<typeof callbackResult>[0] }).item), "PASSED");
+  equal(
+    callbackResult(
+      (recorded[0] as { item: Parameters<typeof callbackResult>[0] }).item,
+    ),
+    "PASSED",
+  );
 });
 
 Deno.test("forged, stale, and unsigned callbacks have no record side effect", async () => {
   let count = 0;
   const webhook = createVerificationWebhook({
     signingSecret: secret,
-    record: async () => {
+    record: () => {
       count++;
+      return Promise.resolve();
     },
   });
   const forged = await request(callback(), { signature: "b".repeat(64) });
@@ -94,25 +102,34 @@ Deno.test("fake callback requires both signed liveness and face-match signals", 
   const recorded: Parameters<typeof callbackResult>[0][] = [];
   const webhook = createVerificationWebhook({
     signingSecret: secret,
-    record: async (item) => {
+    record: (item) => {
       recorded.push(item);
+      return Promise.resolve();
     },
   });
-  equal((await webhook(await request(callback({ face_match: "FAILED" })))).status, 200);
+  equal(
+    (await webhook(await request(callback({ face_match: "FAILED" })))).status,
+    200,
+  );
   equal(recorded.length, 1);
   equal(callbackResult(recorded[0]), "FAILED");
-  equal((await webhook(await request(callback({ liveness: "CLIENT_PASSED" })))).status, 400);
+  equal(
+    (await webhook(await request(callback({ liveness: "CLIENT_PASSED" }))))
+      .status,
+    400,
+  );
 });
 
 Deno.test("replayed callback stays a single provider-record operation", async () => {
   const seen = new Set<string>();
   const webhook = createVerificationWebhook({
     signingSecret: secret,
-    record: async (item) => {
+    record: (item) => {
       if (seen.has(item.external_event_id)) {
-        throw new Error("deduplicated by database");
+        return Promise.reject(new Error("deduplicated by database"));
       }
       seen.add(item.external_event_id);
+      return Promise.resolve();
     },
   });
   const first = await request(callback());
