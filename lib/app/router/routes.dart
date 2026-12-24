@@ -16,6 +16,7 @@ import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
+import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
@@ -357,6 +358,15 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        path: AppRoutes.businessBranches,
+        builder: (context, state) => BranchesScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.centerMore),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.accountProfile,
         builder: (context, state) => EditProfileScreen(
           onBack: () => context.canPop()
@@ -589,9 +599,21 @@ GoRouter createAppRouter({
             routes: [
               GoRoute(
                 path: AppRoutes.centerBranches,
-                builder: (context, state) => TabPlaceholderScreen(
-                  title: AppLocalizations.of(context)!.navBusinessBranches,
-                ),
+                builder: (context, state) {
+                  final caps =
+                      ref.read(userCapabilitiesProvider).asData?.value ??
+                      UserCapabilities.guest;
+                  final match = caps.brandMemberships.where(
+                    (m) => m.isBeautyCenter,
+                  );
+                  final brandId = match.isNotEmpty ? match.first.brandId : '';
+                  if (brandId.isEmpty) {
+                    return TabPlaceholderScreen(
+                      title: AppLocalizations.of(context)!.navBusinessBranches,
+                    );
+                  }
+                  return BranchesScreen(brandId: brandId);
+                },
               ),
             ],
           ),

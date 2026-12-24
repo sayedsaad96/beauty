@@ -721,5 +721,19 @@
   "shareLinkCopied": "تم نسخ الرابط.",
   "shareLinkShareCta": "مشاركة الرابط",
   "shareLinkRotateCta": "تجديد الرابط",
-  "shareLinkRotateNote": "تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً."
+  "shareLinkRotateNote": "تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً.",
+
+  "branchesTitle": "الفروع وموقع العمل",
+  "branchesMuaTitle": "موقع العمل الأساسي",
+  "branchesAddCta": "إضافة فرع جديد",
+  "branchesTimezoneNote": "التوقيت المعتمد للعرض والحجز: القاهرة (Africa/Cairo)",
+  "branchesQuotaExceeded": "وصلتِ للحد الأقصى للفروع في خطتكِ الحالية. تبقى الفروع القائمة كما هي بدون أي حذف.",
+  "branchesHoursSection": "ساعات العمل الأسبوعية",
+  "branchesAddInterval": "إضافة فترة عمل",
+  "branchesHoursOverlapError": "يوجد تداخل بين فترتي عمل في نفس اليوم. عدّلي الأوقات قبل الحفظ.",
+  "branchesCoverageSection": "مناطق التغطية للزيارة المنزلية",
+  "branchesAddCoverage": "إضافة منطقة تغطية",
+  "branchesTravelFeeLabel": "رسوم الانتقال (ج.م)",
+  "branchesTravelBufferLabel": "وقت الانتقال (دقيقة)",
+  "branchesSavedToast": "تم حفظ بيانات الفرع بنجاح."
 }

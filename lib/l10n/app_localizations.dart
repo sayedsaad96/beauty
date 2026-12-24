@@ -3797,6 +3797,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً.'**
   String get shareLinkRotateNote;
+
+  /// No description provided for @branchesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع وموقع العمل'**
+  String get branchesTitle;
+
+  /// No description provided for @branchesMuaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع العمل الأساسي'**
+  String get branchesMuaTitle;
+
+  /// No description provided for @branchesAddCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فرع جديد'**
+  String get branchesAddCta;
+
+  /// No description provided for @branchesTimezoneNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوقيت المعتمد للعرض والحجز: القاهرة (Africa/Cairo)'**
+  String get branchesTimezoneNote;
+
+  /// No description provided for @branchesQuotaExceeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتِ للحد الأقصى للفروع في خطتكِ الحالية. تبقى الفروع القائمة كما هي بدون أي حذف.'**
+  String get branchesQuotaExceeded;
+
+  /// No description provided for @branchesHoursSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات العمل الأسبوعية'**
+  String get branchesHoursSection;
+
+  /// No description provided for @branchesAddInterval.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فترة عمل'**
+  String get branchesAddInterval;
+
+  /// No description provided for @branchesHoursOverlapError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد تداخل بين فترتي عمل في نفس اليوم. عدّلي الأوقات قبل الحفظ.'**
+  String get branchesHoursOverlapError;
+
+  /// No description provided for @branchesCoverageSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق التغطية للزيارة المنزلية'**
+  String get branchesCoverageSection;
+
+  /// No description provided for @branchesAddCoverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة منطقة تغطية'**
+  String get branchesAddCoverage;
+
+  /// No description provided for @branchesTravelFeeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم الانتقال (ج.م)'**
+  String get branchesTravelFeeLabel;
+
+  /// No description provided for @branchesTravelBufferLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الانتقال (دقيقة)'**
+  String get branchesTravelBufferLabel;
+
+  /// No description provided for @branchesSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ بيانات الفرع بنجاح.'**
+  String get branchesSavedToast;
 }
 
 class _AppLocalizationsDelegate

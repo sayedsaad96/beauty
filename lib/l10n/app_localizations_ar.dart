@@ -1962,4 +1962,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shareLinkRotateNote =>
       'تجديد الرابط يلغي الرابط السابق ويصدر رابطاً جديداً فوراً.';
+
+  @override
+  String get branchesTitle => 'الفروع وموقع العمل';
+
+  @override
+  String get branchesMuaTitle => 'موقع العمل الأساسي';
+
+  @override
+  String get branchesAddCta => 'إضافة فرع جديد';
+
+  @override
+  String get branchesTimezoneNote =>
+      'التوقيت المعتمد للعرض والحجز: القاهرة (Africa/Cairo)';
+
+  @override
+  String get branchesQuotaExceeded =>
+      'وصلتِ للحد الأقصى للفروع في خطتكِ الحالية. تبقى الفروع القائمة كما هي بدون أي حذف.';
+
+  @override
+  String get branchesHoursSection => 'ساعات العمل الأسبوعية';
+
+  @override
+  String get branchesAddInterval => 'إضافة فترة عمل';
+
+  @override
+  String get branchesHoursOverlapError =>
+      'يوجد تداخل بين فترتي عمل في نفس اليوم. عدّلي الأوقات قبل الحفظ.';
+
+  @override
+  String get branchesCoverageSection => 'مناطق التغطية للزيارة المنزلية';
+
+  @override
+  String get branchesAddCoverage => 'إضافة منطقة تغطية';
+
+  @override
+  String get branchesTravelFeeLabel => 'رسوم الانتقال (ج.م)';
+
+  @override
+  String get branchesTravelBufferLabel => 'وقت الانتقال (دقيقة)';
+
+  @override
+  String get branchesSavedToast => 'تم حفظ بيانات الفرع بنجاح.';
 }
