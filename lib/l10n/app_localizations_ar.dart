@@ -2039,4 +2039,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalogSavedToast => 'تم حفظ إعدادات الخدمة بنجاح.';
+
+  @override
+  String get resourcesTitle => 'الموارد وحظر الأوقات';
+
+  @override
+  String get resourcesDescription =>
+      'إدارة الكراسي والغرف والأماكن المتاحة للحجز وفترات الإغلاق (لا تُستخدم هذه الشاشة لإدارة ورديات الموظفين).';
+
+  @override
+  String get resourcesAddCta => 'إضافة مورد';
+
+  @override
+  String get resourcesNameLabel => 'اسم المورد';
+
+  @override
+  String get resourcesCapacityLabel => 'السعة (وحدات)';
+
+  @override
+  String get resourcesConflictBanner =>
+      'توجد حجوزات مؤكدة متعارضة مع التعديل أو فترة الحظر؛ لا تُلغى تلقائياً ويجب مراجعتها يدوياً.';
+
+  @override
+  String get timeBlocksSection => 'فترات حظر الأوقات';
+
+  @override
+  String get timeBlocksAddCta => 'إضافة فترة حظر';
+
+  @override
+  String get timeBlocksRemoveCta => 'إزالة الحظر';
+
+  @override
+  String get timeBlocksBranchWide => 'على مستوى الفرع بالكامل';
+
+  @override
+  String get resourcesSavedToast => 'تم حفظ المورد بنجاح.';
 }

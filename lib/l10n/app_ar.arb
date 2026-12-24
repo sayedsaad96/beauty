@@ -747,5 +747,17 @@
   "catalogMaxQuantityLabel": "أقصى عدد في الحجز",
   "catalogHoldPolicyLabel": "سياسة الحجز المؤقت",
   "catalogActiveLabel": "مفعّلة في هذا الفرع",
-  "catalogSavedToast": "تم حفظ إعدادات الخدمة بنجاح."
+  "catalogSavedToast": "تم حفظ إعدادات الخدمة بنجاح.",
+
+  "resourcesTitle": "الموارد وحظر الأوقات",
+  "resourcesDescription": "إدارة الكراسي والغرف والأماكن المتاحة للحجز وفترات الإغلاق (لا تُستخدم هذه الشاشة لإدارة ورديات الموظفين).",
+  "resourcesAddCta": "إضافة مورد",
+  "resourcesNameLabel": "اسم المورد",
+  "resourcesCapacityLabel": "السعة (وحدات)",
+  "resourcesConflictBanner": "توجد حجوزات مؤكدة متعارضة مع التعديل أو فترة الحظر؛ لا تُلغى تلقائياً ويجب مراجعتها يدوياً.",
+  "timeBlocksSection": "فترات حظر الأوقات",
+  "timeBlocksAddCta": "إضافة فترة حظر",
+  "timeBlocksRemoveCta": "إزالة الحظر",
+  "timeBlocksBranchWide": "على مستوى الفرع بالكامل",
+  "resourcesSavedToast": "تم حفظ المورد بنجاح."
 }

@@ -19,6 +19,7 @@ import 'package:beauty/features/brand_settings/presentation/business_more_hub_sc
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/onboarding/presentation/client_profile_onboarding_screen.dart';
+import 'package:beauty/features/resources/presentation/resources_screen.dart';
 import 'package:beauty/features/share_links/presentation/share_link_screen.dart';
 import 'package:beauty/features/onboarding/presentation/splash_screen.dart';
 import 'package:beauty/features/onboarding/presentation/welcome_screen.dart';
@@ -370,6 +371,14 @@ GoRouter createAppRouter({
       GoRoute(
         path: AppRoutes.businessCatalog,
         builder: (context, state) => CatalogScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessResources,
+        builder: (context, state) => ResourcesScreen(
           brandId: state.uri.queryParameters['brandId'] ?? '',
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),

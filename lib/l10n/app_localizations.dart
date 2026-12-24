@@ -3941,6 +3941,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حفظ إعدادات الخدمة بنجاح.'**
   String get catalogSavedToast;
+
+  /// No description provided for @resourcesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموارد وحظر الأوقات'**
+  String get resourcesTitle;
+
+  /// No description provided for @resourcesDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الكراسي والغرف والأماكن المتاحة للحجز وفترات الإغلاق (لا تُستخدم هذه الشاشة لإدارة ورديات الموظفين).'**
+  String get resourcesDescription;
+
+  /// No description provided for @resourcesAddCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مورد'**
+  String get resourcesAddCta;
+
+  /// No description provided for @resourcesNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المورد'**
+  String get resourcesNameLabel;
+
+  /// No description provided for @resourcesCapacityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعة (وحدات)'**
+  String get resourcesCapacityLabel;
+
+  /// No description provided for @resourcesConflictBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'توجد حجوزات مؤكدة متعارضة مع التعديل أو فترة الحظر؛ لا تُلغى تلقائياً ويجب مراجعتها يدوياً.'**
+  String get resourcesConflictBanner;
+
+  /// No description provided for @timeBlocksSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترات حظر الأوقات'**
+  String get timeBlocksSection;
+
+  /// No description provided for @timeBlocksAddCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فترة حظر'**
+  String get timeBlocksAddCta;
+
+  /// No description provided for @timeBlocksRemoveCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الحظر'**
+  String get timeBlocksRemoveCta;
+
+  /// No description provided for @timeBlocksBranchWide.
+  ///
+  /// In ar, this message translates to:
+  /// **'على مستوى الفرع بالكامل'**
+  String get timeBlocksBranchWide;
+
+  /// No description provided for @resourcesSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المورد بنجاح.'**
+  String get resourcesSavedToast;
 }
 
 class _AppLocalizationsDelegate
