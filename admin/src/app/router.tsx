@@ -13,6 +13,7 @@ import { AccountsPage } from "../features/accounts/AccountsPage";
 import { AuditHealthPage } from "../features/audit-health/AuditHealthPage";
 import { BrandTrustPage } from "../features/brand-trust/BrandTrustPage";
 import { CastingReviewPage } from "../features/casting-review/CastingReviewPage";
+import { DisputesPage } from "../features/disputes/DisputesPage";
 import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { RecoveryPage } from "../features/recovery-emergency/RecoveryPage";
@@ -82,6 +83,8 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <CastingReviewPage />
                 ) : item.id === "safety-brand-trust" ? (
                   <BrandTrustPage />
+                ) : item.id === "safety-disputes" ? (
+                  <DisputesPage />
                 ) : item.id === "safety-appeals" ? (
                   <ModerationPage mode="appeals" />
                 ) : item.id === "system-staff" ? (
