@@ -1,0 +1,6 @@
+# Copy to android/key.properties ONLY on CI/local signing hosts. NEVER commit real values.
+# Release keystore material must live exclusively in CI secret storage.
+storePassword=REPLACE_WITH_CI_SECRET
+keyPassword=REPLACE_WITH_CI_SECRET
+keyAlias=beauty-release
+storeFile=/absolute/path/to/beauty-release.jks

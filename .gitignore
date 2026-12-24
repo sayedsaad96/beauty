@@ -68,6 +68,7 @@ app.*.map.json
 !/admin/.env.example
 /env/*.json
 !/env/*.example.json
+*.jks
 *.keystore
 key.properties
 /android/app/google-services.json
