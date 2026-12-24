@@ -15,6 +15,7 @@ import { BrandTrustPage } from "../features/brand-trust/BrandTrustPage";
 import { CastingReviewPage } from "../features/casting-review/CastingReviewPage";
 import { CmsPage } from "../features/cms/CmsPage";
 import { DisputesPage } from "../features/disputes/DisputesPage";
+import { GrantsPage } from "../features/grants/GrantsPage";
 import { FounderInvitesPage } from "../features/invites/FounderInvitesPage";
 import { ModerationPage } from "../features/moderation/ModerationPage";
 import { OverviewPage } from "../features/overview/OverviewPage";
@@ -99,6 +100,8 @@ export function AppRoutes({ envName }: { envName?: string }) {
                   <AreasPage />
                 ) : item.id === "founder-invites-list" ? (
                   <FounderInvitesPage />
+                ) : item.id === "pro-grants-list" ? (
+                  <GrantsPage />
                 ) : item.id === "system-staff" ? (
                   <StaffPage />
                 ) : item.id === "system-flags" ? (
