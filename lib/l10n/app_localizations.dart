@@ -6197,6 +6197,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إلغاء الكاستينغ.'**
   String get castingsCancelledToast;
+
+  /// No description provided for @termsEditorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحرير بنود التعاون'**
+  String get termsEditorTitle;
+
+  /// No description provided for @termsVersionBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String termsVersionBadge(int version);
+
+  /// No description provided for @termsNewVersionWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيؤدي تعديل البنود إلى إنشاء نسخة جديدة تتطلب موافقة الطرفين مجددًا.'**
+  String get termsNewVersionWarning;
+
+  /// No description provided for @termsCompAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ (بالجنيه المصري)'**
+  String get termsCompAmountLabel;
+
+  /// No description provided for @termsDeliverablesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسليمات المتفق عليها'**
+  String get termsDeliverablesTitle;
+
+  /// No description provided for @termsAddDeliverableCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تسليم'**
+  String get termsAddDeliverableCta;
+
+  /// No description provided for @termsDeliverableTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع التسليم (مثال: صور معدّلة)'**
+  String get termsDeliverableTypeLabel;
+
+  /// No description provided for @termsDeliverableQtyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get termsDeliverableQtyLabel;
+
+  /// No description provided for @termsDeliverableOwedByBrand.
+  ///
+  /// In ar, this message translates to:
+  /// **'على البراند'**
+  String get termsDeliverableOwedByBrand;
+
+  /// No description provided for @termsDeliverableOwedByModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الموديل'**
+  String get termsDeliverableOwedByModel;
+
+  /// No description provided for @termsBrandRespLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسؤوليات البراند (سطر لكل بند)'**
+  String get termsBrandRespLabel;
+
+  /// No description provided for @termsModelRespLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسؤوليات الموديل (سطر لكل بند)'**
+  String get termsModelRespLabel;
+
+  /// No description provided for @termsRightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصفوفة حقوق استخدام الصور'**
+  String get termsRightsTitle;
+
+  /// No description provided for @termsRightPortfolio.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض الأعمال (Portfolio)'**
+  String get termsRightPortfolio;
+
+  /// No description provided for @termsRightSocial.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسائل التواصل الاجتماعي'**
+  String get termsRightSocial;
+
+  /// No description provided for @termsRightPaidAds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات المدفوعة'**
+  String get termsRightPaidAds;
+
+  /// No description provided for @termsRightPaidAdsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.'**
+  String get termsRightPaidAdsHint;
+
+  /// No description provided for @termsRightCommercial.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدامات تجارية أخرى'**
+  String get termsRightCommercial;
+
+  /// No description provided for @termsRightCommercialHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.'**
+  String get termsRightCommercialHint;
+
+  /// No description provided for @termsSendOfferCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال العرض'**
+  String get termsSendOfferCta;
+
+  /// No description provided for @termsValidationError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى التأكد من صحة التوقيت والمبلغ والبنود.'**
+  String get termsValidationError;
+
+  /// No description provided for @applicationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات والدعوات'**
+  String get applicationsTitle;
+
+  /// No description provided for @applicationsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات أو دعوات حالياً.'**
+  String get applicationsEmpty;
+
+  /// No description provided for @applicationsShortlistCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة مختصرة'**
+  String get applicationsShortlistCta;
+
+  /// No description provided for @applicationsDeclineCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get applicationsDeclineCta;
+
+  /// No description provided for @applicationsOfferCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال عرض'**
+  String get applicationsOfferCta;
+
+  /// No description provided for @applicationsUpdatedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة الطلب.'**
+  String get applicationsUpdatedToast;
+
+  /// No description provided for @applicationsOfferSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال عرض البنود بنجاح.'**
+  String get applicationsOfferSentToast;
 }
 
 class _AppLocalizationsDelegate

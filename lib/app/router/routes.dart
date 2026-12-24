@@ -28,6 +28,7 @@ import 'package:beauty/features/calendar/presentation/business_calendar_screen.d
 import 'package:beauty/features/catalog/presentation/catalog_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_booking_detail_screen.dart';
 import 'package:beauty/features/client_bookings/presentation/client_bookings_screen.dart';
+import 'package:beauty/features/collab_business/applications/presentation/business_applications_screen.dart';
 import 'package:beauty/features/collab_business/castings/domain/casting_models.dart';
 import 'package:beauty/features/collab_business/castings/presentation/business_castings_screen.dart';
 import 'package:beauty/features/collab_business/castings/presentation/casting_editor_screen.dart';
@@ -394,6 +395,26 @@ GoRouter createAppRouter({
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.businessApplications,
+        builder: (context, state) => BusinessApplicationsScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          castingId: state.uri.queryParameters['castingId'],
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.muaCollabs),
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.businessCastings}/:id/applications',
+        builder: (context, state) => BusinessApplicationsScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
+          castingId: state.pathParameters['id'],
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.businessCastings),
         ),
       ),
       GoRoute(

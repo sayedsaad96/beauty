@@ -3237,4 +3237,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get castingsCancelledToast => 'تم إلغاء الكاستينغ.';
+
+  @override
+  String get termsEditorTitle => 'تحرير بنود التعاون';
+
+  @override
+  String termsVersionBadge(int version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get termsNewVersionWarning =>
+      'سيؤدي تعديل البنود إلى إنشاء نسخة جديدة تتطلب موافقة الطرفين مجددًا.';
+
+  @override
+  String get termsCompAmountLabel => 'المبلغ (بالجنيه المصري)';
+
+  @override
+  String get termsDeliverablesTitle => 'التسليمات المتفق عليها';
+
+  @override
+  String get termsAddDeliverableCta => 'إضافة تسليم';
+
+  @override
+  String get termsDeliverableTypeLabel => 'نوع التسليم (مثال: صور معدّلة)';
+
+  @override
+  String get termsDeliverableQtyLabel => 'العدد';
+
+  @override
+  String get termsDeliverableOwedByBrand => 'على البراند';
+
+  @override
+  String get termsDeliverableOwedByModel => 'على الموديل';
+
+  @override
+  String get termsBrandRespLabel => 'مسؤوليات البراند (سطر لكل بند)';
+
+  @override
+  String get termsModelRespLabel => 'مسؤوليات الموديل (سطر لكل بند)';
+
+  @override
+  String get termsRightsTitle => 'مصفوفة حقوق استخدام الصور';
+
+  @override
+  String get termsRightPortfolio => 'معرض الأعمال (Portfolio)';
+
+  @override
+  String get termsRightSocial => 'وسائل التواصل الاجتماعي';
+
+  @override
+  String get termsRightPaidAds => 'الإعلانات المدفوعة';
+
+  @override
+  String get termsRightPaidAdsHint =>
+      'مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.';
+
+  @override
+  String get termsRightCommercial => 'استخدامات تجارية أخرى';
+
+  @override
+  String get termsRightCommercialHint =>
+      'مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.';
+
+  @override
+  String get termsSendOfferCta => 'إرسال العرض';
+
+  @override
+  String get termsValidationError =>
+      'يرجى التأكد من صحة التوقيت والمبلغ والبنود.';
+
+  @override
+  String get applicationsTitle => 'الطلبات والدعوات';
+
+  @override
+  String get applicationsEmpty => 'لا توجد طلبات أو دعوات حالياً.';
+
+  @override
+  String get applicationsShortlistCta => 'قائمة مختصرة';
+
+  @override
+  String get applicationsDeclineCta => 'رفض';
+
+  @override
+  String get applicationsOfferCta => 'إرسال عرض';
+
+  @override
+  String get applicationsUpdatedToast => 'تم تحديث حالة الطلب.';
+
+  @override
+  String get applicationsOfferSentToast => 'تم إرسال عرض البنود بنجاح.';
 }

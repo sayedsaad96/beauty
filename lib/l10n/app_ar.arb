@@ -1234,5 +1234,42 @@
   "castingsSavedToast": "تم حفظ مسودة الكاستينغ.",
   "castingsPublishedToast": "تم إرسال الكاستينغ بنجاح.",
   "castingsClosedToast": "تم إغلاق الكاستينغ.",
-  "castingsCancelledToast": "تم إلغاء الكاستينغ."
+  "castingsCancelledToast": "تم إلغاء الكاستينغ.",
+
+  "termsEditorTitle": "تحرير بنود التعاون",
+  "termsVersionBadge": "الإصدار {version}",
+  "@termsVersionBadge": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "termsNewVersionWarning": "سيؤدي تعديل البنود إلى إنشاء نسخة جديدة تتطلب موافقة الطرفين مجددًا.",
+  "termsCompAmountLabel": "المبلغ (بالجنيه المصري)",
+  "termsDeliverablesTitle": "التسليمات المتفق عليها",
+  "termsAddDeliverableCta": "إضافة تسليم",
+  "termsDeliverableTypeLabel": "نوع التسليم (مثال: صور معدّلة)",
+  "termsDeliverableQtyLabel": "العدد",
+  "termsDeliverableOwedByBrand": "على البراند",
+  "termsDeliverableOwedByModel": "على الموديل",
+  "termsBrandRespLabel": "مسؤوليات البراند (سطر لكل بند)",
+  "termsModelRespLabel": "مسؤوليات الموديل (سطر لكل بند)",
+  "termsRightsTitle": "مصفوفة حقوق استخدام الصور",
+  "termsRightPortfolio": "معرض الأعمال (Portfolio)",
+  "termsRightSocial": "وسائل التواصل الاجتماعي",
+  "termsRightPaidAds": "الإعلانات المدفوعة",
+  "termsRightPaidAdsHint": "مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.",
+  "termsRightCommercial": "استخدامات تجارية أخرى",
+  "termsRightCommercialHint": "مغلقة افتراضياً لحماية حقوق الطرفين. فعّليها فقط عند الاتفاق الصريح.",
+  "termsSendOfferCta": "إرسال العرض",
+  "termsValidationError": "يرجى التأكد من صحة التوقيت والمبلغ والبنود.",
+
+  "applicationsTitle": "الطلبات والدعوات",
+  "applicationsEmpty": "لا توجد طلبات أو دعوات حالياً.",
+  "applicationsShortlistCta": "قائمة مختصرة",
+  "applicationsDeclineCta": "رفض",
+  "applicationsOfferCta": "إرسال عرض",
+  "applicationsUpdatedToast": "تم تحديث حالة الطلب.",
+  "applicationsOfferSentToast": "تم إرسال عرض البنود بنجاح."
 }
