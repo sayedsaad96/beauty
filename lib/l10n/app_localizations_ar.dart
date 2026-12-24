@@ -2482,4 +2482,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lookDetailOtherWorksTitle => 'أعمال أخرى للعلامة';
+
+  @override
+  String get brandProfileTitle => 'ملف العلامة';
+
+  @override
+  String get brandProfileSaveLabel => 'حفظ العلامة';
+
+  @override
+  String get brandProfileShareLabel => 'مشاركة رابط العلامة';
+
+  @override
+  String get brandProfileTabServices => 'الخدمات';
+
+  @override
+  String get brandProfileTabWorks => 'الأعمال';
+
+  @override
+  String get brandProfileTabReviews => 'التقييمات';
+
+  @override
+  String get brandProfileTabBranches => 'الفروع';
+
+  @override
+  String get brandProfileUnavailable => 'غير متاح حاليًا';
+
+  @override
+  String get brandProfileWhatsappCta => 'تواصل عبر واتساب';
+
+  @override
+  String brandProfileWhatsappPrefill(String brandName) {
+    return 'مرحباً، أرغب في الاستفسار عن خدمات $brandName.';
+  }
+
+  @override
+  String get brandProfilePriceDiffersByBranch => 'السعر يختلف حسب الفرع';
+
+  @override
+  String get brandProfileNoServices =>
+      'لا توجد خدمات متاحة في هذا الفرع حالياً.';
+
+  @override
+  String get brandProfileDepositRequired => 'يتطلب عربوناً';
+
+  @override
+  String get brandProfileApprovalRequired => 'يتطلب موافقة';
+
+  @override
+  String get brandProfileNoWorks => 'لا توجد أعمال منشورة حالياً.';
+
+  @override
+  String get brandProfileHomeCoverageTitle => 'مناطق التغطية المنزلية';
 }

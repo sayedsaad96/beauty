@@ -934,5 +934,29 @@
   "lookDetailShareLabel": "مشاركة الإطلالة",
   "lookDetailReportLabel": "إبلاغ عن المحتوى",
   "lookDetailBranchLabel": "اختاري الفرع المتاح",
-  "lookDetailOtherWorksTitle": "أعمال أخرى للعلامة"
+  "lookDetailOtherWorksTitle": "أعمال أخرى للعلامة",
+
+  "brandProfileTitle": "ملف العلامة",
+  "brandProfileSaveLabel": "حفظ العلامة",
+  "brandProfileShareLabel": "مشاركة رابط العلامة",
+  "brandProfileTabServices": "الخدمات",
+  "brandProfileTabWorks": "الأعمال",
+  "brandProfileTabReviews": "التقييمات",
+  "brandProfileTabBranches": "الفروع",
+  "brandProfileUnavailable": "غير متاح حاليًا",
+  "brandProfileWhatsappCta": "تواصل عبر واتساب",
+  "brandProfileWhatsappPrefill": "مرحباً، أرغب في الاستفسار عن خدمات {brandName}.",
+  "@brandProfileWhatsappPrefill": {
+    "placeholders": {
+      "brandName": {
+        "type": "String"
+      }
+    }
+  },
+  "brandProfilePriceDiffersByBranch": "السعر يختلف حسب الفرع",
+  "brandProfileNoServices": "لا توجد خدمات متاحة في هذا الفرع حالياً.",
+  "brandProfileDepositRequired": "يتطلب عربوناً",
+  "brandProfileApprovalRequired": "يتطلب موافقة",
+  "brandProfileNoWorks": "لا توجد أعمال منشورة حالياً.",
+  "brandProfileHomeCoverageTitle": "مناطق التغطية المنزلية"
 }

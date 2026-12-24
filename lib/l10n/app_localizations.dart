@@ -4769,6 +4769,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أعمال أخرى للعلامة'**
   String get lookDetailOtherWorksTitle;
+
+  /// No description provided for @brandProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف العلامة'**
+  String get brandProfileTitle;
+
+  /// No description provided for @brandProfileSaveLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ العلامة'**
+  String get brandProfileSaveLabel;
+
+  /// No description provided for @brandProfileShareLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة رابط العلامة'**
+  String get brandProfileShareLabel;
+
+  /// No description provided for @brandProfileTabServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get brandProfileTabServices;
+
+  /// No description provided for @brandProfileTabWorks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعمال'**
+  String get brandProfileTabWorks;
+
+  /// No description provided for @brandProfileTabReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get brandProfileTabReviews;
+
+  /// No description provided for @brandProfileTabBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع'**
+  String get brandProfileTabBranches;
+
+  /// No description provided for @brandProfileUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متاح حاليًا'**
+  String get brandProfileUnavailable;
+
+  /// No description provided for @brandProfileWhatsappCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل عبر واتساب'**
+  String get brandProfileWhatsappCta;
+
+  /// No description provided for @brandProfileWhatsappPrefill.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً، أرغب في الاستفسار عن خدمات {brandName}.'**
+  String brandProfileWhatsappPrefill(String brandName);
+
+  /// No description provided for @brandProfilePriceDiffersByBranch.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر يختلف حسب الفرع'**
+  String get brandProfilePriceDiffersByBranch;
+
+  /// No description provided for @brandProfileNoServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات متاحة في هذا الفرع حالياً.'**
+  String get brandProfileNoServices;
+
+  /// No description provided for @brandProfileDepositRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب عربوناً'**
+  String get brandProfileDepositRequired;
+
+  /// No description provided for @brandProfileApprovalRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب موافقة'**
+  String get brandProfileApprovalRequired;
+
+  /// No description provided for @brandProfileNoWorks.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أعمال منشورة حالياً.'**
+  String get brandProfileNoWorks;
+
+  /// No description provided for @brandProfileHomeCoverageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق التغطية المنزلية'**
+  String get brandProfileHomeCoverageTitle;
 }
 
 class _AppLocalizationsDelegate

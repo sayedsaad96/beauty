@@ -14,6 +14,7 @@ import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
 import 'package:beauty/features/brand_onboarding/presentation/brand_onboarding_screen.dart';
+import 'package:beauty/features/brand_profile/presentation/brand_profile_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/brand_settings_screen.dart';
 import 'package:beauty/features/brand_settings/presentation/business_more_hub_screen.dart';
 import 'package:beauty/features/branches/presentation/branches_screen.dart';
@@ -380,6 +381,36 @@ GoRouter createAppRouter({
           brandId: state.uri.queryParameters['brandId'] ?? '',
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
+        ),
+      ),
+      GoRoute(
+        path: '/brands/id/:id',
+        builder: (context, state) => BrandProfileScreen(
+          brandId: state.pathParameters['id'],
+          linkDomain: env.linkDomain,
+          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onOpenLook: (lookId) => context.push('/looks/$lookId'),
+          onBookService: (brandId, branchId, serviceId) => context.push(
+            '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/brands/:slug',
+        builder: (context, state) => BrandProfileScreen(
+          slug: state.pathParameters['slug'],
+          linkDomain: env.linkDomain,
+          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.clientHome),
+          onOpenLook: (lookId) => context.push('/looks/$lookId'),
+          onBookService: (brandId, branchId, serviceId) => context.push(
+            '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
+          ),
         ),
       ),
       GoRoute(
