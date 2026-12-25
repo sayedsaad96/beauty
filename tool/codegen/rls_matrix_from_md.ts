@@ -98,6 +98,24 @@ const MATRIX_GROUP_ALIASES: Record<string, string> = {
   portfolio_service_links: "v_public_portfolio",
   rights_evidence: "brands",
   session_resource_requirements: "collaboration_sessions",
+  // P1 flag-gated tables (default OFF, RLS enabled, revoke all).
+  cms_schedule_reviews: "admin_*",
+  fee_ledger: "service_bookings",
+  fee_ledger_disputes: "service_bookings",
+  paid_subscription_receipts: "promotion_grants",
+  featured_placements: "v_public_home_content",
+  promoted_castings: "castings",
+  loyalty_offers: "promotion_grants",
+  loyalty_offer_redemptions: "service_bookings",
+  brand_follows: "brands",
+  marketing_campaigns: "campaign_*",
+  marketing_campaign_deliveries: "campaign_*",
+  referral_codes: "campaign_*",
+  referral_claims: "campaign_*",
+  p1_admin_role_capabilities: "admin_*",
+  admin_action_requests: "admin_*",
+  crm_import_batches: "brand_customers",
+  crm_account_link_requests: "brand_customers",
 };
 
 function stripSqlCommentsAndStrings(sql: string): string {
