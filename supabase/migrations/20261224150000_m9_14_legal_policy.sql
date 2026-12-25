@@ -150,8 +150,8 @@ declare
 begin
   -- Owner-only safeguard: only OWNER_SUPERADMIN may record eligibility policy decisions (OD-01).
   if not exists (
-    select 1 from public.admin_staff s
-    where s.user_id = actor and s.role = 'OWNER_SUPERADMIN' and s.status = 'ACTIVE'
+    select 1 from public.admin_staff_memberships s
+    where s.user_id = actor and s.staff_role = 'OWNER_SUPERADMIN' and s.status = 'ACTIVE'
   ) then
     perform public.raise_command_error('FORBIDDEN_SCOPE', 'OWNER_ROLE_REQUIRED');
   end if;

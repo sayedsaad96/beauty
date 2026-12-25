@@ -49,7 +49,42 @@ export function createJobStore(
           return row.result;
         },
       );
-      const maintenance = { ...result, notification_reminders: reminders };
+      let homeAddressesBlanked = -1;
+      try {
+        homeAddressesBlanked = await runCommandTransaction(
+          sql,
+          context,
+          async (tx) => {
+            const [row] = await tx<
+              { result: number }[]
+            >`select command.blank_expired_home_addresses() as result`;
+            return row.result;
+          },
+        );
+      } catch {
+        homeAddressesBlanked = -1;
+      }
+      let profilesAnonymized = -1;
+      try {
+        profilesAnonymized = await runCommandTransaction(
+          sql,
+          context,
+          async (tx) => {
+            const [row] = await tx<
+              { result: number }[]
+            >`select command.process_pending_deletions() as result`;
+            return row.result;
+          },
+        );
+      } catch {
+        profilesAnonymized = -1;
+      }
+      const maintenance = {
+        ...result,
+        notification_reminders: reminders,
+        home_addresses_blanked: homeAddressesBlanked,
+        profiles_anonymized: profilesAnonymized,
+      };
       // The Storage worker runs outside the database transaction. Exact
       // generation cleanup remains queued until the object deletion succeeds.
       if (!cleanupMedia) return maintenance;
