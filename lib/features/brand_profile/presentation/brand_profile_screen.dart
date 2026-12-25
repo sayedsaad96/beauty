@@ -1,3 +1,4 @@
+import 'package:beauty/core/analytics/impression_tracker.dart';
 import 'package:beauty/core/format/money.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
@@ -85,6 +86,9 @@ class _BrandProfileScreenState extends ConsumerState<BrandProfileScreen> {
       if (!widget.fromShareLink) {
         await repo.recordDiscoveryTouch(data.id, intentId: _uuid.v4());
       }
+      ref
+          .read(impressionTrackerProvider)
+          .record(ImpressionEventName.brandProfileViewed, data.id);
     } catch (_) {
       if (!mounted) return;
       setState(() => _status = AsyncViewStatus.error);

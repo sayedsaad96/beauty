@@ -1,3 +1,4 @@
+import 'package:beauty/core/analytics/impression_tracker.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
@@ -80,6 +81,9 @@ class _LookDetailScreenState extends ConsumerState<LookDetailScreen> {
       if (!widget.fromShareLink) {
         await repo.recordDiscoveryTouch(data.brandId, intentId: _uuid.v4());
       }
+      ref
+          .read(impressionTrackerProvider)
+          .record(ImpressionEventName.lookViewed, data.id);
     } catch (_) {
       if (!mounted) return;
       setState(() => _status = AsyncViewStatus.error);
