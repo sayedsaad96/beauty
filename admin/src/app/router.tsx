@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useRoutes } from "react-router-dom";
 import { PageState } from "../design/components";
 import { AcceptStaffInvitePage } from "../features/auth/AcceptStaffInvitePage";
@@ -58,6 +59,20 @@ function PermissionGuardedSection({
   );
 }
 
+function PermissionGuardedP1Route({
+  requiredPermission,
+  children,
+}: {
+  requiredPermission: AdminPermission;
+  children: ReactNode;
+}) {
+  const { adminMe } = useAdminAuth();
+  if (!hasAdminPermission(adminMe, requiredPermission)) {
+    return <PageState status="forbidden" />;
+  }
+  return <>{children}</>;
+}
+
 function NotFound() {
   return (
     <>
@@ -98,7 +113,7 @@ export function AppRoutes({ envName }: { envName?: string }) {
                 ) : item.id === "safety-appeals" ? (
                   <ModerationPage mode="appeals" />
                 ) : item.id === "content-cms" ? (
-                  <CmsPage />
+                  <CmsPage envName={envName} />
                 ) : item.id === "content-categories" ? (
                   <CategoriesPage />
                 ) : item.id === "content-areas" ? (
@@ -131,9 +146,30 @@ export function AppRoutes({ envName }: { envName?: string }) {
                 ),
             })),
             { path: "/accounts/:accountId", element: <Account360Page /> },
-            { path: "/p1/campaigns", element: <MarketingCampaignsPage /> },
-            { path: "/p1/analytics", element: <AdvancedAnalyticsPage /> },
-            { path: "/p1/governance", element: <AdminGovernanceP1Page /> },
+            {
+              path: "/p1/campaigns",
+              element: (
+                <PermissionGuardedP1Route requiredPermission="CMS_PUBLISH">
+                  <MarketingCampaignsPage envName={envName} />
+                </PermissionGuardedP1Route>
+              ),
+            },
+            {
+              path: "/p1/analytics",
+              element: (
+                <PermissionGuardedP1Route requiredPermission="AUDIT_READ">
+                  <AdvancedAnalyticsPage envName={envName} />
+                </PermissionGuardedP1Route>
+              ),
+            },
+            {
+              path: "/p1/governance",
+              element: (
+                <PermissionGuardedP1Route requiredPermission="GRANTS_MANAGE">
+                  <AdminGovernanceP1Page envName={envName} />
+                </PermissionGuardedP1Route>
+              ),
+            },
             { path: "*", element: <NotFound /> },
           ],
         },

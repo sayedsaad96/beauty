@@ -7,7 +7,13 @@ import {
   StatusPill,
 } from "../../design/components";
 import { makeAdminCommand, useAdminCommand } from "../../lib/opsCommand";
+import { useAdminFeatureFlag } from "../../lib/p1Flags";
+import {
+  loadCmsScheduleReviews,
+  type CmsScheduleReviewRow,
+} from "../../lib/p1Reads";
 import { useAdminAuth } from "../auth/useAdminAuth";
+import { useCurrentAdminUserId } from "../auth/useCurrentAdminUserId";
 import "../audit-health/operations.css";
 import {
   loadAdminAreas,
@@ -31,12 +37,26 @@ const PLACEMENT_LABELS: Record<CmsPlacement, string> = {
 };
 
 export function CmsPage({
-  cmsSchedulingEnabled = false,
+  cmsSchedulingEnabled,
+  envName,
 }: {
   cmsSchedulingEnabled?: boolean;
+  envName?: string;
 }) {
   const { adminMe } = useAdminAuth();
   const allowed = hasAdminPermission(adminMe, "CMS_PUBLISH");
+  const schedulingFlag = useAdminFeatureFlag(
+    "cms_scheduling",
+    cmsSchedulingEnabled,
+    envName,
+  );
+  const currentAdminId = useCurrentAdminUserId();
+  const [selectedReviewCollectionId, setSelectedReviewCollectionId] =
+    useState("");
+  const [pendingScheduleReviewId, setPendingScheduleReviewId] = useState("");
+  const [scheduleReviews, setScheduleReviews] = useState<
+    CmsScheduleReviewRow[]
+  >([]);
 
   const [rows, setRows] = useState<AdminEditorialRow[] | null>(null);
   const [licensed, setLicensed] = useState<LicensedPortfolioItem[]>([]);
@@ -84,12 +104,16 @@ export function CmsPage({
       loadAdminEditorial(),
       loadLicensedPortfolioItems().catch(() => []),
       loadAdminAreas().catch(() => []),
+      schedulingFlag.enabled
+        ? loadCmsScheduleReviews().catch(() => [])
+        : Promise.resolve([]),
     ])
-      .then(([editorial, lic, areaList]) => {
+      .then(([editorial, lic, areaList, reviews]) => {
         if (!active) return;
         setRows(editorial);
         setLicensed(lic);
         setAreas(areaList);
+        setScheduleReviews(reviews);
         setLoadError(false);
       })
       .catch(() => {
@@ -99,7 +123,7 @@ export function CmsPage({
     return () => {
       active = false;
     };
-  }, [allowed, refreshTick]);
+  }, [allowed, refreshTick, schedulingFlag.enabled]);
 
   const filtered = useMemo(() => {
     if (!rows) return [];
@@ -403,10 +427,84 @@ export function CmsPage({
         />
       </PageState>
 
+      <div className="operations-filters">
+        {schedulingFlag.enabled && (
+          <>
+            <div className="field">
+              <label htmlFor="cms-schedule-collection">
+                معرّف المجموعة للجدولة
+              </label>
+              <input
+                id="cms-schedule-collection"
+                dir="ltr"
+                value={selectedReviewCollectionId}
+                placeholder="UUID"
+                onChange={(e) => setSelectedReviewCollectionId(e.target.value)}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="cms-schedule-review">
+                معرّف المراجعة للاعتماد الثاني
+              </label>
+              <input
+                id="cms-schedule-review"
+                dir="ltr"
+                value={pendingScheduleReviewId}
+                placeholder="UUID"
+                onChange={(e) => setPendingScheduleReviewId(e.target.value)}
+              />
+            </div>
+          </>
+        )}
+      </div>
+
       <CmsSchedulingPanel
-        enabled={cmsSchedulingEnabled}
-        currentAdminId={adminMe?.role ?? ""}
-        authorId=""
+        enabled={schedulingFlag.enabled}
+        currentAdminId={currentAdminId}
+        authorId={
+          scheduleReviews.find((r) => r.id === pendingScheduleReviewId.trim())
+            ?.submitted_by ?? ""
+        }
+        onSubmitForReview={(scheduledAt) => {
+          const collectionId = selectedReviewCollectionId.trim();
+          if (!collectionId) return;
+          void cmd
+            .execute(
+              makeAdminCommand({
+                command: "admin.cmsSubmitReview",
+                aggregate_id: collectionId,
+                expected_version: null,
+                payload: {
+                  scheduled_publish_at: new Date(scheduledAt).toISOString(),
+                  reason_text: "إرسال للمراجعة الثانية وجدولة النشر",
+                },
+              }),
+            )
+            .then((res) => {
+              if (res?.entity_id) {
+                setPendingScheduleReviewId(res.entity_id);
+                setNotice(`تم إنشاء مراجعة الجدولة (${res.entity_id}).`);
+              }
+            });
+        }}
+        onApproveSchedule={() => {
+          const reviewId = pendingScheduleReviewId.trim();
+          if (!reviewId) return;
+          void cmd
+            .execute(
+              makeAdminCommand({
+                command: "admin.cmsApproveSchedule",
+                aggregate_id: reviewId,
+                expected_version: null,
+                payload: {
+                  reason_text: "اعتماد المحرر الثاني وجدولة النشر",
+                },
+              }),
+            )
+            .then((res) => {
+              if (res) setNotice(`تم اعتماد الجدولة (${reviewId}).`);
+            });
+        }}
       />
 
       <Dialog
