@@ -4,6 +4,7 @@ import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/discovery/collections/data/editorial_collections_repository.dart';
 import 'package:beauty/features/discovery/collections/domain/editorial_collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,8 +24,11 @@ class EditorialCollectionsRail extends ConsumerWidget {
         .isEnabled('editorial_collections_rail');
     if (!enabled) return const SizedBox.shrink();
 
-    final collections = ref
-        .watch(editorialCollectionsProvider)
+    final directCollections = ref.watch(editorialCollectionsProvider);
+    final rawCollections = directCollections.isNotEmpty
+        ? directCollections
+        : (ref.watch(editorialCollectionsAsyncProvider).value ?? const []);
+    final collections = rawCollections
         .where((c) => c.visibleItems.isNotEmpty)
         .toList(growable: false);
     if (collections.isEmpty) return const SizedBox.shrink();

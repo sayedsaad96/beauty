@@ -23,6 +23,8 @@ class CommissionEntry {
     required this.attributionConfidence,
     required this.acceptedFeePolicyVersion,
     this.disputed = false,
+    this.feeAmountEgp,
+    this.ledgerStatus,
   });
 
   final String id;
@@ -32,6 +34,8 @@ class CommissionEntry {
   final String attributionConfidence;
   final bool acceptedFeePolicyVersion;
   final bool disputed;
+  final double? feeAmountEgp;
+  final String? ledgerStatus;
 
   bool get eligible => isCommissionEligible(
     bookingOrigin: bookingOrigin,

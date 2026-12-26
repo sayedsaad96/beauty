@@ -1,4 +1,8 @@
+import 'dart:async';
+
+import 'package:beauty/features/follow/data/follow_digest_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 /// Only public Brands may be followed by clients — Model Directory is never
 /// exposed through follow lists (FR-RT09, AT-55).
@@ -39,15 +43,56 @@ class WeeklyDigestPreferences {
 }
 
 class LocalFollowController extends Notifier<Set<String>> {
+  static const _uuid = Uuid();
+  bool _mutatedSinceBuild = false;
+  bool _disposed = false;
+
   @override
-  Set<String> build() => const {};
+  Set<String> build() {
+    _mutatedSinceBuild = false;
+    _disposed = false;
+    ref.onDispose(() => _disposed = true);
+    final repo = ref.watch(followDigestRepositoryProvider);
+    if (repo != null) {
+      unawaited(_hydrate(repo));
+    }
+    return const {};
+  }
+
+  Future<void> _hydrate(FollowDigestRepository repo) async {
+    try {
+      final fetched = await repo.fetchFollowedBrandIds();
+      if (_disposed || _mutatedSinceBuild) return;
+      state = fetched;
+    } catch (_) {
+      // Keep current local state when remote read fails or flag is OFF.
+    }
+  }
 
   void toggle(String brandId) {
-    final next = Set<String>.from(state);
-    if (!next.remove(brandId)) {
-      next.add(brandId);
+    _mutatedSinceBuild = true;
+    final previous = state;
+    final next = Set<String>.from(previous);
+    final shouldFollow = next.add(brandId);
+    if (!shouldFollow) {
+      next.remove(brandId);
     }
     state = next;
+
+    final repo = ref.read(followDigestRepositoryProvider);
+    if (repo == null) return;
+    final digestOptIn = ref.read(weeklyDigestPreferencesProvider).optIn;
+    unawaited(() async {
+      final res = await repo.setBrandFollow(
+        brandId: brandId,
+        follow: shouldFollow,
+        digestOptIn: digestOptIn,
+        intentId: _uuid.v4(),
+      );
+      if (!res.isSuccess && !_disposed) {
+        state = previous;
+      }
+    }());
   }
 }
 
@@ -57,10 +102,51 @@ final followedBrandsProvider =
     );
 
 class LocalDigestController extends Notifier<WeeklyDigestPreferences> {
-  @override
-  WeeklyDigestPreferences build() => const WeeklyDigestPreferences();
+  static const _uuid = Uuid();
+  bool _mutatedSinceBuild = false;
+  bool _disposed = false;
 
-  void setOptIn(bool value) => state = state.copyWith(optIn: value);
+  @override
+  WeeklyDigestPreferences build() {
+    _mutatedSinceBuild = false;
+    _disposed = false;
+    ref.onDispose(() => _disposed = true);
+    final repo = ref.watch(followDigestRepositoryProvider);
+    if (repo != null) {
+      unawaited(_hydrate(repo));
+    }
+    return const WeeklyDigestPreferences();
+  }
+
+  Future<void> _hydrate(FollowDigestRepository repo) async {
+    try {
+      final fetched = await repo.fetchDigestPreferences();
+      if (_disposed || _mutatedSinceBuild) return;
+      state = fetched;
+    } catch (_) {
+      // Keep default safe state when remote read fails.
+    }
+  }
+
+  void setOptIn(bool value) {
+    _mutatedSinceBuild = true;
+    final previous = state;
+    state = state.copyWith(optIn: value);
+
+    final repo = ref.read(followDigestRepositoryProvider);
+    if (repo == null) return;
+    final followed = ref.read(followedBrandsProvider);
+    unawaited(() async {
+      final res = await repo.saveDigestOptIn(
+        optIn: value,
+        followedBrandIds: followed,
+        intentId: _uuid.v4(),
+      );
+      if (!res.isSuccess && !_disposed) {
+        state = previous;
+      }
+    }());
+  }
 }
 
 final weeklyDigestPreferencesProvider =

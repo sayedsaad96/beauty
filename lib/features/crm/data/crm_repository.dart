@@ -1,6 +1,7 @@
 import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
+import 'package:beauty/features/crm/bulk_import/domain/crm_csv_validator.dart';
 import 'package:beauty/features/crm/domain/crm_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -41,6 +42,20 @@ abstract interface class CrmRepository {
     required int expectedVersion,
     required String intentId,
   });
+  Future<Result<String, CommandError>> importCsvBatch({
+    required String brandId,
+    required bool purposeNoticeAcked,
+    required List<CrmCsvRow> rows,
+    required String intentId,
+  });
+  Future<Result<String, CommandError>> confirmAccountLink({
+    required String linkRequestId,
+    required bool consentGranted,
+    required String intentId,
+  });
+  Future<List<Map<String, dynamic>>> fetchAccountLinkRequests(
+    String brandId,
+  ) async => const [];
 }
 
 final crmRepositoryProvider = Provider<CrmRepository>(
@@ -251,5 +266,72 @@ class SupabaseCrmRepository implements CrmRepository {
         );
     if (!res.isSuccess) return Result.failure(res.error!);
     return Result.success(res.value!.state);
+  }
+
+  @override
+  Future<Result<String, CommandError>> importCsvBatch({
+    required String brandId,
+    required bool purposeNoticeAcked,
+    required List<CrmCsvRow> rows,
+    required String intentId,
+  }) async {
+    final res = await _ref
+        .read(commandClientProvider)
+        .send(
+          'crm.importBatch',
+          {
+            'purpose_notice_acked': purposeNoticeAcked,
+            'rows': rows
+                .map(
+                  (r) => {
+                    'display_name': r.displayName,
+                    'phone_e164': r.phoneE164,
+                  },
+                )
+                .toList(growable: false),
+          },
+          aggregateId: brandId,
+          intentId: intentId,
+        );
+    if (!res.isSuccess) return Result.failure(res.error!);
+    return Result.success(res.value!.state);
+  }
+
+  @override
+  Future<Result<String, CommandError>> confirmAccountLink({
+    required String linkRequestId,
+    required bool consentGranted,
+    required String intentId,
+  }) async {
+    final res = await _ref
+        .read(commandClientProvider)
+        .send(
+          'crm.confirmAccountLink',
+          {'consent_granted': consentGranted},
+          aggregateId: linkRequestId,
+          intentId: intentId,
+        );
+    if (!res.isSuccess) return Result.failure(res.error!);
+    return Result.success(res.value!.state);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> fetchAccountLinkRequests(
+    String brandId,
+  ) async {
+    try {
+      final rows = await _client
+          .from('v_brand_crm_account_link_requests')
+          .select(
+            'id,brand_id,brand_customer_id,client_user_id,initiated_by,otp_verified_at,consent_granted,link_status,created_at',
+          )
+          .eq('brand_id', brandId)
+          .order('created_at', ascending: false);
+      return rows
+          .map((r) => Map<String, dynamic>.from(r))
+          .toList(growable: false);
+    } catch (_) {
+      return const [];
+    }
   }
 }

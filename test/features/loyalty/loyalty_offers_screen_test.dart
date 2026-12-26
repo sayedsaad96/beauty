@@ -1,6 +1,9 @@
 import 'package:beauty/app/app.dart';
+import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
+import 'package:beauty/features/loyalty/data/loyalty_repository.dart';
 import 'package:beauty/features/loyalty/domain/loyalty_offer.dart';
 import 'package:beauty/features/loyalty/presentation/loyalty_offers_screen.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -93,4 +96,66 @@ void main() {
     expect(find.text('مكافأة تقييم'), findsNothing);
     expect(find.text('عرض منتهي الميزانية'), findsNothing);
   });
+
+  testWidgets(
+    'AT-56 loads eligible offers from repository and redeems via command',
+    (tester) async {
+      final repo = _FakeLoyaltyRepo(offers);
+      final cache =
+          FeatureFlagsCache(
+              load: () async => const PublicSettings(
+                flags: {'loyalty_offers': true},
+                config: {},
+              ),
+            )
+            ..value = const PublicSettings(
+              flags: {'loyalty_offers': true},
+              config: {},
+            );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            featureFlagsProvider.overrideWith((ref) => cache),
+            loyaltyRepositoryProvider.overrideWithValue(repo),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const LoyaltyOffersScreen(bookingId: 'bk-9'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('خصم إعادة الحجز'), findsOneWidget);
+      expect(find.text('مكافأة تقييم'), findsNothing);
+      await tester.tap(find.text('استخدام العرض'));
+      await tester.pumpAndSettle();
+      expect(repo.redeemedOfferId, 'ok');
+      expect(repo.redeemedBookingId, 'bk-9');
+    },
+  );
+}
+
+class _FakeLoyaltyRepo implements LoyaltyRepository {
+  _FakeLoyaltyRepo(this._offers);
+  final List<LoyaltyOffer> _offers;
+  String? redeemedOfferId;
+  String? redeemedBookingId;
+
+  @override
+  Future<List<LoyaltyOffer>> fetchOffers() async => _offers;
+
+  @override
+  Future<Result<String, CommandError>> redeemOffer({
+    required String offerId,
+    required String bookingId,
+    required String intentId,
+  }) async {
+    redeemedOfferId = offerId;
+    redeemedBookingId = bookingId;
+    return const Result.success('REDEEMED');
+  }
 }

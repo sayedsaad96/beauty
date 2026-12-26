@@ -1,5 +1,6 @@
 import 'package:beauty/app/app.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
 import 'package:beauty/features/crm/bulk_import/domain/crm_csv_validator.dart';
@@ -116,6 +117,47 @@ display_name,phone
       await tester.tap(find.text('تأكيد الربط'));
       await tester.pumpAndSettle();
       expect(code, '123456');
+    },
+  );
+
+  testWidgets(
+    'AT-34 ClientAccountLinkSheet calls server link callback with consent after OTP',
+    (tester) async {
+      String? linkedRequestId;
+      bool? linkedConsent;
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: ClientAccountLinkSheet(
+                brandName: 'استوديو نور',
+                linkRequestId: 'link-req-1',
+                onConfirmServerLink: (reqId, consent) async {
+                  linkedRequestId = reqId;
+                  linkedConsent = consent;
+                  return const Result.success('LINKED');
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), '654321');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(CheckboxListTile));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تأكيد الربط'));
+      await tester.pumpAndSettle();
+
+      expect(linkedRequestId, 'link-req-1');
+      expect(linkedConsent, isTrue);
+      expect(find.text('تم تأكيد ربط الحساب بنجاح.'), findsOneWidget);
     },
   );
 }

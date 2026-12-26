@@ -1,5 +1,6 @@
 import 'package:beauty/core/flags/feature_flags.dart';
 import 'package:beauty/design_system/components/app_button.dart';
+import 'package:beauty/design_system/components/app_toast.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/components/form_fields.dart';
 import 'package:beauty/design_system/components/navigation.dart';
@@ -7,6 +8,7 @@ import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/crm/bulk_import/domain/crm_csv_validator.dart';
 import 'package:beauty/features/crm/bulk_import/presentation/crm_bulk_import_sheet.dart';
 import 'package:beauty/features/crm/data/crm_repository.dart';
 import 'package:beauty/features/crm/domain/crm_models.dart';
@@ -82,6 +84,33 @@ class _CrmScreenState extends ConsumerState<CrmScreen> {
         );
     if (!mounted) return;
     await _load();
+  }
+
+  Future<void> _importCsvRows(List<CrmCsvRow> rows) async {
+    if (rows.isEmpty) return;
+    final res = await ref
+        .read(crmRepositoryProvider)
+        .importCsvBatch(
+          brandId: widget.brandId,
+          purposeNoticeAcked: true,
+          rows: rows,
+          intentId: _uuid.v4(),
+        );
+    if (!mounted) return;
+    if (res.isSuccess) {
+      AppToast.show(
+        context,
+        'تم استيراد ${rows.length} سجل عميلة.',
+        tone: AppToastTone.success,
+      );
+      await _load();
+    } else {
+      AppToast.show(
+        context,
+        'تعذّر استيراد الملف (${res.error?.code ?? 'ERROR'}).',
+        tone: AppToastTone.danger,
+      );
+    }
   }
 
   Future<void> _eraseCustomer(CrmCustomerItem c) async {
@@ -174,7 +203,12 @@ class _CrmScreenState extends ConsumerState<CrmScreen> {
                     AppButton(
                       label: 'استيراد CSV للعميلات',
                       variant: AppButtonVariant.ghost,
-                      onPressed: () => CrmBulkImportSheet.show(context),
+                      onPressed: () => CrmBulkImportSheet.show(
+                        context,
+                        onConfirmImport: (rows) {
+                          _importCsvRows(rows);
+                        },
+                      ),
                     ),
                   ],
                 ],

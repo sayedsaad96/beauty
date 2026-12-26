@@ -1,6 +1,9 @@
 import 'package:beauty/app/app.dart';
+import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
+import 'package:beauty/features/commission/data/commission_repository.dart';
 import 'package:beauty/features/commission/domain/commission_eligibility.dart';
 import 'package:beauty/features/commission/presentation/commission_ledger_screen.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -129,4 +132,80 @@ void main() {
       expect(find.text('اعتراض على القيد'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'AT-19 loads fee ledger from repository and submits dispute reason',
+    (tester) async {
+      final repo = _FakeCommissionRepo(
+        mapFeeLedgerRows([
+          {
+            'id': 'led-1',
+            'booking_id': 'bk-1',
+            'fee_policy_version': 'v1',
+            'fee_amount_egp': 75.5,
+            'ledger_status': 'RECORDED',
+          },
+        ]),
+      );
+      final cache =
+          FeatureFlagsCache(
+              load: () async => const PublicSettings(
+                flags: {'MARKETPLACE_COMMISSION': true},
+                config: {},
+              ),
+            )
+            ..value = const PublicSettings(
+              flags: {'MARKETPLACE_COMMISSION': true},
+              config: {},
+            );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            featureFlagsProvider.overrideWith((ref) => cache),
+            commissionRepositoryProvider.overrideWithValue(repo),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CommissionLedgerScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('bk-1'), findsOneWidget);
+      await tester.tap(find.text('اعتراض على القيد'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'عميلة عائدة وليست جديدة');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('إرسال الاعتراض'));
+      await tester.pumpAndSettle();
+
+      expect(repo.disputedLedgerId, 'led-1');
+      expect(repo.disputeReason, 'عميلة عائدة وليست جديدة');
+    },
+  );
+}
+
+class _FakeCommissionRepo implements CommissionRepository {
+  _FakeCommissionRepo(this._entries);
+  final List<CommissionEntry> _entries;
+  String? disputedLedgerId;
+  String? disputeReason;
+
+  @override
+  Future<List<CommissionEntry>> fetchEntries() async => _entries;
+
+  @override
+  Future<Result<String, CommandError>> openDispute({
+    required String ledgerId,
+    required String reasonText,
+    required String intentId,
+  }) async {
+    disputedLedgerId = ledgerId;
+    disputeReason = reasonText;
+    return const Result.success('DISPUTED');
+  }
 }

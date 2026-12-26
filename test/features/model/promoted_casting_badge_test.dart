@@ -1,6 +1,9 @@
 import 'package:beauty/app/app.dart';
+import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
+import 'package:beauty/features/model/castings/data/promoted_casting_repository.dart';
 import 'package:beauty/features/model/castings/presentation/promoted_casting_badge.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,4 +119,36 @@ void main() {
       );
     },
   );
+
+  test(
+    'AT-48 promotedCastingRepositoryProvider forwards promote call',
+    () async {
+      final repo = _FakePromotedCastingRepo();
+      final container = ProviderContainer(
+        overrides: [promotedCastingRepositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(container.dispose);
+      final res = await container
+          .read(promotedCastingRepositoryProvider)!
+          .promoteCasting(castingId: 'cast-1', intentId: 'intent-1');
+      expect(res.isSuccess, isTrue);
+      expect(res.value, 'ACTIVE');
+      expect(repo.lastCastingId, 'cast-1');
+    },
+  );
+}
+
+class _FakePromotedCastingRepo implements PromotedCastingRepository {
+  String? lastCastingId;
+
+  @override
+  Future<Result<String, CommandError>> promoteCasting({
+    required String castingId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+    required String intentId,
+  }) async {
+    lastCastingId = castingId;
+    return const Result.success('ACTIVE');
+  }
 }

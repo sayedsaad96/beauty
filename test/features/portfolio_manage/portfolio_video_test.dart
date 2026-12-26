@@ -1,6 +1,9 @@
 import 'package:beauty/app/app.dart';
+import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
+import 'package:beauty/features/portfolio_manage/video/data/portfolio_video_repository.dart';
 import 'package:beauty/features/portfolio_manage/video/domain/portfolio_video_rules.dart';
 import 'package:beauty/features/portfolio_manage/video/presentation/portfolio_video_card.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -118,4 +121,111 @@ void main() {
       expect(played, isTrue);
     },
   );
+
+  testWidgets(
+    'AT-07 validates video via repository and handles FEATURE_DISABLED',
+    (tester) async {
+      final okRepo = _FakeVideoRepo(const Result.success('VALIDATED'));
+      String? validatedState;
+      final cache =
+          FeatureFlagsCache(
+              load: () async => const PublicSettings(
+                flags: {'PORTFOLIO_VIDEO': true},
+                config: {},
+              ),
+            )
+            ..value = const PublicSettings(
+              flags: {'PORTFOLIO_VIDEO': true},
+              config: {},
+            );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            featureFlagsProvider.overrideWith((ref) => cache),
+            portfolioVideoRepositoryProvider.overrideWithValue(okRepo),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: PortfolioVideoCard(
+                title: 'فيديو بورتفوليو',
+                durationSeconds: 15,
+                posterMediaId: '11111111-1111-4111-8111-111111111111',
+                sizeBytes: 2 * 1024 * 1024,
+                isOnCellular: true,
+                onValidated: (s) => validatedState = s,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('أنتِ على بيانات الهاتف'), findsOneWidget);
+      await tester.tap(find.text('التحقق من صلاحية الفيديو'));
+      await tester.pumpAndSettle();
+      expect(okRepo.calls, 1);
+      expect(validatedState, 'VALIDATED');
+      expect(
+        find.text('تم التحقق من الفيديو من الخادم (VALIDATED).'),
+        findsOneWidget,
+      );
+
+      final failRepo = _FakeVideoRepo(
+        const Result.failure(
+          CommandError(
+            code: 'FEATURE_DISABLED',
+            messageKey: 'PORTFOLIO_VIDEO_DISABLED',
+            retryable: false,
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            featureFlagsProvider.overrideWith((ref) => cache),
+            portfolioVideoRepositoryProvider.overrideWithValue(failRepo),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(
+              body: PortfolioVideoCard(
+                title: 'فيديو بورتفوليو',
+                durationSeconds: 15,
+                posterMediaId: '11111111-1111-4111-8111-111111111111',
+                sizeBytes: 2 * 1024 * 1024,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('التحقق من صلاحية الفيديو'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('FR-B14'), findsOneWidget);
+    },
+  );
+}
+
+class _FakeVideoRepo implements PortfolioVideoRepository {
+  _FakeVideoRepo(this._result);
+  final Result<String, CommandError> _result;
+  int calls = 0;
+
+  @override
+  Future<Result<String, CommandError>> validateVideo({
+    required int durationSeconds,
+    required int sizeBytes,
+    required String mimeType,
+    required String posterMediaId,
+    required String intentId,
+  }) async {
+    calls += 1;
+    return _result;
+  }
 }

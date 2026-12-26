@@ -1,10 +1,12 @@
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/plans/subscriptions_p1/data/subscription_p1_repository.dart';
 import 'package:beauty/features/plans/subscriptions_p1/domain/subscription_p1_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,8 +14,13 @@ import 'package:material_ui/material_ui.dart';
 /// Flag-gated paid digital subscriptions UI shell (`PAID_SUBSCRIPTIONS`, default OFF · OD-13).
 /// Exposes zero final prices, zero purchase buttons, and zero simulated receipts.
 class PaidSubscriptionShellScreen extends ConsumerWidget {
-  const PaidSubscriptionShellScreen({this.onBack, super.key});
+  const PaidSubscriptionShellScreen({
+    this.brandId = '',
+    this.onBack,
+    super.key,
+  });
 
+  final String brandId;
   final VoidCallback? onBack;
 
   String _lifecycleLabel(SubscriptionLifecycleState s) => switch (s) {
@@ -48,7 +55,15 @@ class PaidSubscriptionShellScreen extends ConsumerWidget {
       );
     }
 
-    final snapshot = ref.watch(subscriptionShellProvider);
+    final providedSnapshot = ref.watch(subscriptionShellProvider);
+    final isDefaultSnapshot =
+        providedSnapshot.lifecycleState == SubscriptionLifecycleState.none &&
+        !providedSnapshot.hasPaidVerified &&
+        !providedSnapshot.hasActivePromoGrant;
+    final liveSnapshot = (brandId.isNotEmpty && isDefaultSnapshot)
+        ? ref.watch(subscriptionShellAsyncProvider(brandId))
+        : null;
+    final snapshot = liveSnapshot?.value ?? providedSnapshot;
     final colors = BeautyTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
 
@@ -88,6 +103,17 @@ class PaidSubscriptionShellScreen extends ConsumerWidget {
                     'مصدر الاستحقاق الفعّال: ${snapshot.effectiveSource.name}',
                     style: textTheme.bodySmall,
                   ),
+                  if (brandId.isNotEmpty) ...[
+                    const SizedBox(height: BeautySpacing.space8),
+                    AppButton(
+                      label: 'تحديث حالة الاشتراك',
+                      variant: AppButtonVariant.outline,
+                      size: AppButtonSize.sm,
+                      onPressed: () => ref.invalidate(
+                        subscriptionShellAsyncProvider(brandId),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
