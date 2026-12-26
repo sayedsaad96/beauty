@@ -19,6 +19,7 @@ export function createCollabCommandCaller(
         "directory.search",
         "directory.profile",
         "casting.publish",
+        "casting.promote",
         "casting.submitForReview",
         "casting.close",
         "casting.cancel",
@@ -61,6 +62,8 @@ export function createCollabCommandCaller(
         ? await tx`select command.directory_profile(${body}::text::jsonb) as response`
         : name === "casting.publish"
         ? await tx`select command.casting_publish(${body}::text::jsonb) as response`
+        : name === "casting.promote"
+        ? await tx`select command.p1_promote_casting(${body}::text::jsonb) as response`
         : name === "casting.submitForReview"
         ? await tx`select command.casting_submit_for_review(${body}::text::jsonb) as response`
         : name === "casting.close"

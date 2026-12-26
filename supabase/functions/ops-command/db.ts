@@ -15,6 +15,7 @@ import { grantRoutes } from "./grants.ts";
 import { bundleStatements } from "./bundles.ts";
 import { settingStatements } from "./settings.ts";
 import { legalStatements } from "./legal.ts";
+import { p1AdminStatements } from "./p1.ts";
 
 interface StaffAuthPlan {
   state?: unknown;
@@ -35,7 +36,8 @@ export function createOpsCommandCaller(
   return async (name, context, request) => {
     const isAccountCommand = accountPermission(name) !== undefined;
     const statement = cmsStatements.get(name) ?? bundleStatements.get(name) ??
-      settingStatements.get(name) ?? legalStatements.get(name);
+      settingStatements.get(name) ?? legalStatements.get(name) ??
+      p1AdminStatements.get(name);
     const isFounderAdmin = founderAdminRoutes.has(name);
     const isGrant = grantRoutes.has(name);
     if (

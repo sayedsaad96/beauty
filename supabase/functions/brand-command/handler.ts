@@ -52,6 +52,18 @@ import publish from "../../../contracts/commands/brand.publish.request.json" wit
 import pause from "../../../contracts/commands/brand.pause.request.json" with {
   type: "json",
 };
+import commissionOpenDispute from "../../../contracts/commands/commission.openDispute.request.json" with {
+  type: "json",
+};
+import subscriptionVerifyReceipt from "../../../contracts/commands/subscription.verifyReceipt.request.json" with {
+  type: "json",
+};
+import crmImportBatch from "../../../contracts/commands/crm.importBatch.request.json" with {
+  type: "json",
+};
+import crmConfirmAccountLink from "../../../contracts/commands/crm.confirmAccountLink.request.json" with {
+  type: "json",
+};
 import {
   type CommandDependencies,
   type CommandRoute,
@@ -116,6 +128,22 @@ const routes = new Map<string, CommandRoute>([
   }],
   ...teamRoutes,
   ...crmRoutes,
+  ["crm.importBatch", {
+    principals: ["authenticated"],
+    validate: compileRequest(crmImportBatch),
+  }],
+  ["crm.confirmAccountLink", {
+    principals: ["authenticated"],
+    validate: compileRequest(crmConfirmAccountLink),
+  }],
+  ["commission.openDispute", {
+    principals: ["authenticated"],
+    validate: compileRequest(commissionOpenDispute),
+  }],
+  ["subscription.verifyReceipt", {
+    principals: ["authenticated"],
+    validate: compileRequest(subscriptionVerifyReceipt),
+  }],
   ["branch.upsert", {
     principals: ["authenticated"],
     validate: compileRequest(branchUpsert),

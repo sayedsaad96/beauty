@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/admin.requestDualAction.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "admin.requestDualAction"
+    },
+    "aggregate_id": {
+      "type": "null"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "action_type",
+        "estimated_cost_egp",
+        "cost_cap_egp",
+        "reason_text",
+        "action_payload"
+      ],
+      "properties": {
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "BULK_PROMO_GRANT",
+            "SSO_CONFIG_UPDATE"
+          ]
+        },
+        "estimated_cost_egp": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_cap_egp": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reason_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "action_payload": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

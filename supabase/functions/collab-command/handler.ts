@@ -29,6 +29,9 @@ import { compileRequest } from "../_shared/validate.ts";
 import publish from "../../../contracts/commands/casting.publish.request.json" with {
   type: "json",
 };
+import promoteCasting from "../../../contracts/commands/casting.promote.request.json" with {
+  type: "json",
+};
 import submit from "../../../contracts/commands/casting.submitForReview.request.json" with {
   type: "json",
 };
@@ -88,6 +91,7 @@ function denyGuestDirectory(): never {
 const routes = new Map<string, CommandRoute>([
   ...([
     ["casting.publish", publish],
+    ["casting.promote", promoteCasting],
     ["casting.submitForReview", submit],
     [
       "casting.close",

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beauty.invalid/contracts/commands/subscription.verifyReceipt.request.json",
+  "allOf": [
+    {
+      "$ref": "https://beauty.invalid/contracts/envelope.request.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "const": "subscription.verifyReceipt"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "expected_version": {
+      "type": "null"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "store_tx_ref",
+        "billing_channel",
+        "plan_code",
+        "receipt_state",
+        "net_amount_egp",
+        "tax_amount_egp"
+      ],
+      "properties": {
+        "store_tx_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "billing_channel": {
+          "type": "string",
+          "enum": [
+            "GOOGLE_PLAY",
+            "EXTERNAL_APPROVED"
+          ]
+        },
+        "plan_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "receipt_state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "RESTORE_PENDING",
+            "CANCELLED",
+            "REFUNDED"
+          ]
+        },
+        "net_amount_egp": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tax_amount_egp": {
+          "type": "number",
+          "minimum": 0
+        },
+        "verified_until": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

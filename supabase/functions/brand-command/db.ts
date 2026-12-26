@@ -35,6 +35,26 @@ const statements = new Map<string, Statement>([
       tx`select command.crm_customer_command(${body}::text::jsonb) as response`,
   ]),
   [
+    "crm.importBatch",
+    (tx, body) =>
+      tx`select command.p1_import_crm_batch(${body}::text::jsonb) as response`,
+  ],
+  [
+    "crm.confirmAccountLink",
+    (tx, body) =>
+      tx`select command.p1_confirm_crm_account_link(${body}::text::jsonb) as response`,
+  ],
+  [
+    "commission.openDispute",
+    (tx, body) =>
+      tx`select command.p1_open_commission_dispute(${body}::text::jsonb) as response`,
+  ],
+  [
+    "subscription.verifyReceipt",
+    (tx, body) =>
+      tx`select command.p1_verify_subscription_receipt(${body}::text::jsonb) as response`,
+  ],
+  [
     "brand.requestProfessionalAccess",
     (tx, body) =>
       tx`select command.brand_request_professional_access(${body}::text::jsonb) as response`,

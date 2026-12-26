@@ -13,6 +13,9 @@ import publish from "../../../contracts/commands/portfolio.publish.request.json"
 import hide from "../../../contracts/commands/portfolio.hide.request.json" with {
   type: "json",
 };
+import validateVideo from "../../../contracts/commands/portfolio.validateVideo.request.json" with {
+  type: "json",
+};
 import {
   type CommandDependencies,
   type CommandRoute,
@@ -42,6 +45,10 @@ const routes = new Map<string, CommandRoute>([
   ["portfolio.hide", {
     principals: ["authenticated"],
     validate: compileRequest(hide),
+  }],
+  ["portfolio.validateVideo", {
+    principals: ["authenticated"],
+    validate: compileRequest(validateVideo),
   }],
 ]);
 

@@ -36,6 +36,11 @@ const editStatements = new Map<string, EditStatement>([
     (tx, body) =>
       tx`select command.portfolio_hide(${body}::text::jsonb) as response`,
   ],
+  [
+    "portfolio.validateVideo",
+    (tx, body) =>
+      tx`select command.p1_validate_portfolio_video(${body}::text::jsonb) as response`,
+  ],
 ]);
 
 export function createMediaCommandCaller(

@@ -31,6 +31,7 @@ import { grantRoutes } from "./grants.ts";
 import { bundleRoutes } from "./bundles.ts";
 import { settingRoutes } from "./settings.ts";
 import { legalRoutes } from "./legal.ts";
+import { p1AdminPermission, p1AdminRoutes } from "./p1.ts";
 import retryOutbox from "../../../contracts/commands/admin.retryOutbox.request.json" with {
   type: "json",
 };
@@ -95,6 +96,7 @@ const routes = new Map<string, CommandRoute>([
   ...bundleRoutes,
   ...settingRoutes,
   ...legalRoutes,
+  ...p1AdminRoutes,
 ]);
 
 export function createOpsCommandHandler(
@@ -105,7 +107,8 @@ export function createOpsCommandHandler(
     createCommandHandler(routes, {
       ...dependencies,
       async callCommand(name, context, body) {
-        const permission = accountPermission(name) ??
+        const permission = p1AdminPermission(name) ??
+          accountPermission(name) ??
           (grantRoutes.has(name) || bundleRoutes.has(name)
             ? "GRANTS_MANAGE"
             : settingRoutes.has(name) || name === "admin.emergencyWithdraw"

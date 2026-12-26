@@ -10,6 +10,15 @@ import rebookService from "../../../contracts/commands/retention.rebookService.r
 import rebook from "../../../contracts/commands/retention.rebookCollaboration.request.json" with {
   type: "json",
 };
+import redeemLoyalty from "../../../contracts/commands/loyalty.redeemOffer.request.json" with {
+  type: "json",
+};
+import toggleFollow from "../../../contracts/commands/follow.toggleBrand.request.json" with {
+  type: "json",
+};
+import claimReferral from "../../../contracts/commands/referral.claim.request.json" with {
+  type: "json",
+};
 import {
   type CommandDependencies,
   type CommandRoute,
@@ -32,6 +41,15 @@ export function createRetentionCommandHandler(
   }], ["retention.rebookService", {
     principals: ["authenticated"],
     validate: compileRequest(rebookService),
+  }], ["loyalty.redeemOffer", {
+    principals: ["authenticated"],
+    validate: compileRequest(redeemLoyalty),
+  }], ["follow.toggleBrand", {
+    principals: ["authenticated"],
+    validate: compileRequest(toggleFollow),
+  }], ["referral.claim", {
+    principals: ["authenticated"],
+    validate: compileRequest(claimReferral),
   }]]);
   return createCommandHandler(routes, dependencies);
 }
