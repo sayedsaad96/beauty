@@ -372,13 +372,20 @@ function e2e() {
         "CI_E2E_DART_DEFINES_FILE must name an existing test configuration file",
       );
     }
-    run("flutter", [
+    const flutterArgs = [
       "test",
       "integration_test",
       "--flavor",
-      "dev",
+      process.env.CI_E2E_FLAVOR || "dev",
       `--dart-define-from-file=${defines}`,
-    ]);
+    ];
+    if (process.env.BEAUTY_E2E_LIVE === "true") {
+      flutterArgs.push("--dart-define=BEAUTY_E2E_LIVE=true");
+    }
+    if (process.env.CI_E2E_FLUTTER_MACHINE === "true") {
+      flutterArgs.push("--machine");
+    }
+    run("flutter", flutterArgs);
   } else {console.log(
       "Flutter integration suite: not yet present; no emulator evidence claimed.",
     );}

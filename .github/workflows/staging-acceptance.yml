@@ -1,0 +1,136 @@
+name: Beauty Staging Acceptance
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: Release gate summary to render
+        required: false
+        type: choice
+        default: G4
+        options:
+          - G4
+          - G5
+
+permissions:
+  contents: read
+
+env:
+  # Keep in sync with tool/versions.json.
+  FLUTTER_VERSION: '3.50.1'
+  DENO_VERSION: '2.9.8'
+  NODE_VERSION: '24.15.0'
+  JAVA_VERSION: '21.0.10'
+
+jobs:
+  staging-acceptance:
+    if: github.event_name == 'workflow_dispatch' || vars.BEAUTY_STAGING_ACCEPTANCE == 'true'
+    runs-on: ubuntu-24.04
+    environment: staging-acceptance
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2.0.3
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Prepare staging output directory
+        run: mkdir -p .dart_tool/staging-evidence
+      - name: Write isolated staging Dart defines
+        env:
+          CI_STAGING_DART_DEFINES_JSON: ${{ vars.CI_STAGING_DART_DEFINES_JSON }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          if (!process.env.CI_STAGING_DART_DEFINES_JSON) {
+            throw new Error('Configure CI_STAGING_DART_DEFINES_JSON for staging acceptance runs');
+          }
+          writeFileSync('.dart_tool/staging-evidence/dart-defines.json', process.env.CI_STAGING_DART_DEFINES_JSON);
+          JS
+      - run: npm ci
+        working-directory: admin
+      - run: npx --no-install playwright install --with-deps chromium
+        working-directory: admin
+      - name: Run Admin Playwright suite with JSON report
+        id: playwright
+        working-directory: admin
+        run: npx --no-install playwright test --reporter=json > ../.dart_tool/staging-evidence/playwright.json
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run live Flutter integration tests on Android emulator
+        id: flutter
+        if: always()
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          script: >-
+            flutter test integration_test --flavor staging
+            --dart-define-from-file=.dart_tool/staging-evidence/dart-defines.json
+            --dart-define=BEAUTY_E2E_LIVE=true
+            --machine > .dart_tool/staging-evidence/flutter.jsonl
+      - name: Export staging acceptance evidence JSON
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PGTAP_STATUS: ${{ vars.STAGING_PGTAP_STATUS }}
+          CONCURRENCY_JSON_PATH: ${{ vars.STAGING_CONCURRENCY_JSON_PATH }}
+          EDGE_JSON_PATH: ${{ vars.STAGING_EDGE_JSON_PATH }}
+          DEVICE_JSON_PATH: ${{ vars.STAGING_DEVICE_JSON_PATH }}
+        run: |
+          args=(
+            --build-id "${{ github.sha }}"
+            --run-date "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            --artifact-url "$RUN_URL"
+            --output .dart_tool/staging-evidence/staging-acceptance.json
+          )
+          if [ -f .dart_tool/staging-evidence/flutter.jsonl ]; then
+            args+=(--flutter-jsonl .dart_tool/staging-evidence/flutter.jsonl)
+          fi
+          if [ -f .dart_tool/staging-evidence/playwright.json ]; then
+            args+=(--playwright-json .dart_tool/staging-evidence/playwright.json)
+          fi
+          if [ -n "$CONCURRENCY_JSON_PATH" ] && [ -f "$CONCURRENCY_JSON_PATH" ]; then
+            args+=(--concurrency-json "$CONCURRENCY_JSON_PATH")
+          fi
+          if [ -n "$EDGE_JSON_PATH" ] && [ -f "$EDGE_JSON_PATH" ]; then
+            args+=(--edge-json "$EDGE_JSON_PATH")
+          fi
+          if [ -n "$DEVICE_JSON_PATH" ] && [ -f "$DEVICE_JSON_PATH" ]; then
+            args+=(--device-json "$DEVICE_JSON_PATH")
+          fi
+          if [ -n "$PGTAP_STATUS" ]; then
+            args+=(--pgtap-status "$PGTAP_STATUS")
+          fi
+          deno run --allow-read --allow-write tool/ci/export_acceptance_evidence.ts "${args[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: beauty-staging-acceptance
+          path: .dart_tool/staging-evidence/staging-acceptance.json
+          if-no-files-found: error
+      - name: Enforce gate coverage
+        env:
+          GATE: ${{ inputs.gate || 'G4' }}
+        run: |
+          deno run --allow-read=docs/implementation/traceability-matrix.md,tool/ci/at-required-cases.json,.dart_tool/staging-evidence \
+            tool/ci/at_coverage.ts --enforce "$GATE" --build-id "${{ github.sha }}" \
+            --artifacts .dart_tool/staging-evidence | tee -a "$GITHUB_STEP_SUMMARY"

@@ -3,6 +3,8 @@ param(
   [ValidateSet("staging", "prod")][string]$Flavor = "staging",
   [string]$VersionCode = $env:CI_BUILD_NUMBER,
   [string]$VersionName = "1.0.0",
+  [string]$ApplicationId = $env:BEAUTY_APPLICATION_ID,
+  [string]$LinkDomain = $env:BEAUTY_LINK_DOMAIN,
   [switch]$UploadPlay
 )
 
@@ -20,11 +22,20 @@ if ($UploadPlay -and $env:OD06_PLAY_APPROVED -ne "true") {
   throw "GATED (OD-06): Play internal track upload requires OD06_PLAY_APPROVED=true, final trade name, applicationId, and Play Console account."
 }
 
+if ($Flavor -eq "prod" -and -not $DryRun) {
+  if ([string]::IsNullOrWhiteSpace($ApplicationId) -or $ApplicationId -eq "com.example.beauty") {
+    throw "GATED (OD-06): prod release requires BEAUTY_APPLICATION_ID (non-placeholder)."
+  }
+  if ([string]::IsNullOrWhiteSpace($LinkDomain) -or $LinkDomain -eq "beauty.example") {
+    throw "GATED (OD-05): prod release requires BEAUTY_LINK_DOMAIN (non-placeholder)."
+  }
+}
+
 $envFile = "env/$Flavor.json"
 $artifact = if ($Flavor -eq "prod") {
-  "appbundle --release --flavor prod --build-number=$VersionCode --build-name=$VersionName --dart-define-from-file=$envFile"
+  "appbundle --release --flavor prod -t lib/main_prod.dart --build-number=$VersionCode --build-name=$VersionName --dart-define-from-file=$envFile"
 } else {
-  "apk --release --split-per-abi --flavor staging --build-number=$VersionCode --build-name=$VersionName --dart-define-from-file=$envFile"
+  "apk --release --split-per-abi --flavor staging -t lib/main_staging.dart --build-number=$VersionCode --build-name=$VersionName --dart-define-from-file=$envFile"
 }
 
 Write-Host "[M10-10 Release Android] Flavor=$Flavor Version=$VersionName+$VersionCode DryRun=$DryRun UploadPlay=$UploadPlay"
@@ -42,6 +53,13 @@ if (-not (Test-Path "android/key.properties")) {
 }
 if (-not (Test-Path $envFile)) {
   throw "Missing $envFile."
+}
+
+if (-not [string]::IsNullOrWhiteSpace($ApplicationId)) {
+  $env:ORG_GRADLE_PROJECT_beautyApplicationId = $ApplicationId
+}
+if (-not [string]::IsNullOrWhiteSpace($LinkDomain)) {
+  $env:ORG_GRADLE_PROJECT_linkDomain = $LinkDomain
 }
 
 Invoke-Expression "flutter build $artifact"
