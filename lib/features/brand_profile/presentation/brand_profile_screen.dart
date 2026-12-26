@@ -1,5 +1,7 @@
 import 'package:beauty/core/analytics/impression_tracker.dart';
 import 'package:beauty/core/format/money.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
+import 'package:beauty/core/links/link_resolver.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
@@ -22,6 +24,7 @@ class BrandProfileScreen extends ConsumerStatefulWidget {
     this.slug,
     this.linkDomain = 'beauty.example',
     this.fromShareLink = false,
+    this.attributionToken,
     this.onBack,
     this.onBookService,
     this.onOpenLook,
@@ -33,6 +36,7 @@ class BrandProfileScreen extends ConsumerStatefulWidget {
   final String? slug;
   final String linkDomain;
   final bool fromShareLink;
+  final String? attributionToken;
   final VoidCallback? onBack;
   final void Function(String brandId, String branchId, String branchServiceId)?
   onBookService;
@@ -83,8 +87,27 @@ class _BrandProfileScreenState extends ConsumerState<BrandProfileScreen> {
         _selectedBranchId = defaultBranch;
         _status = AsyncViewStatus.data;
       });
-      if (!widget.fromShareLink) {
-        await repo.recordDiscoveryTouch(data.id, intentId: _uuid.v4());
+      final store = ref.read(attributionTokenStoreProvider);
+      final incomingToken = widget.attributionToken;
+      if (incomingToken != null && incomingToken.isNotEmpty) {
+        await store.save(
+          brandId: data.id,
+          token: incomingToken,
+          sourceKind: widget.fromShareLink ? 'SHARE_LINK' : 'DISCOVERY',
+        );
+      } else if (!widget.fromShareLink &&
+          !(await store.hasShareAttributionForBrand(data.id))) {
+        final token = await repo.recordDiscoveryTouch(
+          data.id,
+          intentId: _uuid.v4(),
+        );
+        if (token != null && token.isNotEmpty) {
+          await store.save(
+            brandId: data.id,
+            token: token,
+            sourceKind: 'DISCOVERY',
+          );
+        }
       }
       ref
           .read(impressionTrackerProvider)
@@ -117,10 +140,13 @@ class _BrandProfileScreenState extends ConsumerState<BrandProfileScreen> {
   }
 
   Future<void> _shareBrand(BrandProfileData data) async {
-    if (data.sharePath == null || data.sharePath!.isEmpty) return;
-    await SharePlus.instance.share(
-      ShareParams(text: 'https://${widget.linkDomain}/b/${data.sharePath}'),
+    final url = buildShareUrl(
+      linkDomain: widget.linkDomain,
+      sharePath: data.sharePath,
+      defaultPrefix: '/b/',
     );
+    if (url == null) return;
+    await SharePlus.instance.share(ShareParams(text: url));
   }
 
   @override

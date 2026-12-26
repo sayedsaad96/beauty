@@ -1,8 +1,25 @@
+import java.util.Properties
+import org.gradle.api.GradleException
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasKeystoreProperties = keystorePropertiesFile.exists()
+if (hasKeystoreProperties) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
+val resolvedApplicationId =
+    ((project.findProperty("beautyApplicationId") as String?)?.trim()?.takeIf { it.isNotEmpty() })
+        ?: "com.example.beauty"
+val resolvedLinkDomain =
+    ((project.findProperty("linkDomain") as String?)?.trim()?.takeIf { it.isNotEmpty() })
+        ?: "beauty.example"
 
 android {
     namespace = "com.example.beauty"
@@ -15,20 +32,23 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.beauty"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = resolvedApplicationId
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["linkDomain"] =
-            (project.findProperty("linkDomain") as String?) ?: "beauty.example"
+        manifestPlaceholders["linkDomain"] = resolvedLinkDomain
+    }
+
+    signingConfigs {
+        if (hasKeystoreProperties) {
+            create("release") {
+                storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     flavorDimensions += "environment"
@@ -47,10 +67,40 @@ android {
     }
 
     buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+        getByName("release") {
+            // Production builds fail closed below if android/key.properties is missing.
+            signingConfig = if (hasKeystoreProperties) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+        }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val buildingProdRelease = allTasks.any { task ->
+        val name = task.name.lowercase()
+        name.contains("prod") && name.contains("release") &&
+            (name.startsWith("assemble") || name.startsWith("bundle") || name.startsWith("package"))
+    }
+    if (buildingProdRelease) {
+        val missingKeyFields = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+            .filter { key -> keystoreProperties.getProperty(key).isNullOrBlank() }
+        if (!hasKeystoreProperties || missingKeyFields.isNotEmpty()) {
+            throw GradleException(
+                "Prod release requires android/key.properties with storeFile, storePassword, keyAlias, and keyPassword (OD-06).",
+            )
+        }
+        if (resolvedApplicationId == "com.example.beauty") {
+            throw GradleException(
+                "Prod release cannot use placeholder applicationId com.example.beauty. Pass -PbeautyApplicationId=<final_id> (OD-06).",
+            )
+        }
+        if (resolvedLinkDomain == "beauty.example") {
+            throw GradleException(
+                "Prod release cannot use placeholder linkDomain beauty.example. Pass -PlinkDomain=<final_domain> (OD-05).",
+            )
         }
     }
 }

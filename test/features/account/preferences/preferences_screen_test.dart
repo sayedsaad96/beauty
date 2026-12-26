@@ -12,12 +12,13 @@ class _FakePreferencesRepo implements PreferencesRepository {
   EngagementPreferencesData? lastSaved;
 
   @override
-  Future<EngagementPreferencesData> fetchPreferences() async =>
-      const EngagementPreferencesData(
-        version: 2,
-        collaborationOperational: true,
-        marketingOptIn: false,
-      );
+  Future<EngagementPreferencesData> fetchPreferences({
+    String locale = 'ar',
+  }) async => const EngagementPreferencesData(
+    version: 2,
+    collaborationOperational: true,
+    marketingOptIn: false,
+  );
 
   @override
   Future<Result<int, CommandError>> updatePreferences({

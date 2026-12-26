@@ -13,7 +13,8 @@ enum BookingAdminAction {
   whatsappReminder,
 }
 
-/// Pure table-driven visibility helper matching state-machines §A × permissions.
+/// Pure table-driven visibility helper matching state-machines §A × permissions
+/// and server transition guards (m3_06, m3_07).
 Set<BookingAdminAction> allowedBusinessBookingActions({
   required String bookingStatus,
   required String depositStatus,
@@ -21,6 +22,8 @@ Set<BookingAdminAction> allowedBusinessBookingActions({
   required bool canVerifyDeposits,
   required bool canViewContact,
   required bool hasCustomerPhone,
+  bool isRefundableCancellation = false,
+  bool hasResolvedRefundDispute = false,
 }) {
   final actions = <BookingAdminAction>{};
   if (canManageBookings) {
@@ -29,7 +32,6 @@ Set<BookingAdminAction> allowedBusinessBookingActions({
       actions.add(BookingAdminAction.reject);
       actions.add(BookingAdminAction.cancel);
     } else if (bookingStatus == 'AWAITING_DEPOSIT') {
-      actions.add(BookingAdminAction.confirm);
       actions.add(BookingAdminAction.reschedule);
       actions.add(BookingAdminAction.cancel);
     } else if (bookingStatus == 'CONFIRMED') {
@@ -43,13 +45,17 @@ Set<BookingAdminAction> allowedBusinessBookingActions({
     }
   }
   if (canVerifyDeposits) {
-    if (depositStatus == 'REQUIRED' ||
-        depositStatus == 'INSTRUCTIONS_SHOWN' ||
-        depositStatus == 'MARKED_SENT') {
+    if (bookingStatus == 'AWAITING_DEPOSIT' &&
+        (depositStatus == 'REQUIRED' ||
+            depositStatus == 'INSTRUCTIONS_SHOWN' ||
+            depositStatus == 'MARKED_SENT')) {
       actions.add(BookingAdminAction.verifyDeposit);
+    }
+    if (depositStatus == 'MARKED_SENT') {
       actions.add(BookingAdminAction.markDepositFailed);
-    } else if (depositStatus == 'VERIFIED_MANUALLY' ||
-        depositStatus == 'FAILED_OR_DISPUTED') {
+    } else if ((depositStatus == 'VERIFIED_MANUALLY' ||
+            depositStatus == 'FAILED_OR_DISPUTED') &&
+        (isRefundableCancellation || hasResolvedRefundDispute)) {
       actions.add(BookingAdminAction.markRefundPending);
     } else if (depositStatus == 'REFUND_PENDING') {
       actions.add(BookingAdminAction.markRefunded);
@@ -100,6 +106,12 @@ class BusinessBookingDetail {
     required this.scheduledEndAt,
     required this.totalSnapshot,
     required this.version,
+    this.depositAmountSnapshot = 0,
+    this.depositInstructions,
+    this.depositHoldExpiresAt,
+    this.paymentReference,
+    this.refundEligibleOnCancel = false,
+    this.resolvedRefundDisputeId,
     this.customerPhone,
     this.addressText,
     required this.canManageBookings,
@@ -113,6 +125,12 @@ class BusinessBookingDetail {
   final String branchId;
   final String bookingStatus;
   final String depositStatus;
+  final num depositAmountSnapshot;
+  final String? depositInstructions;
+  final DateTime? depositHoldExpiresAt;
+  final String? paymentReference;
+  final bool refundEligibleOnCancel;
+  final String? resolvedRefundDisputeId;
   final String bookingOrigin;
   final String customerRelationship;
   final String locationMode;
@@ -140,5 +158,8 @@ class BusinessBookingDetail {
     canVerifyDeposits: canVerifyDeposits,
     canViewContact: canViewContact,
     hasCustomerPhone: customerPhone != null && customerPhone!.isNotEmpty,
+    isRefundableCancellation: refundEligibleOnCancel,
+    hasResolvedRefundDispute:
+        resolvedRefundDisputeId != null && resolvedRefundDisputeId!.isNotEmpty,
   );
 }

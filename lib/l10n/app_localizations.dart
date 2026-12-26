@@ -4986,6 +4986,24 @@ abstract class AppLocalizations {
   /// **'سيتم تأكيد الحجز بعد موافقة البراند.'**
   String get bookingApprovalNote;
 
+  /// No description provided for @bookingDepositInstructionsAfterApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر تعليمات تحويل العربون بعد موافقة العلامة على طلب الحجز.'**
+  String get bookingDepositInstructionsAfterApproval;
+
+  /// No description provided for @bookingSuccessReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الحجز: {bookingId}'**
+  String bookingSuccessReference(String bookingId);
+
+  /// No description provided for @bookingDraftSaveFailedNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الاختيارات مؤقتاً على الجهاز؛ يمكنكِ المتابعة بعد تسجيل الدخول.'**
+  String get bookingDraftSaveFailedNotice;
+
   /// No description provided for @bookingNotesLabel.
   ///
   /// In ar, this message translates to:
@@ -5075,6 +5093,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أرسلت العربون'**
   String get clientBookingMarkDepositSentCta;
+
+  /// No description provided for @clientBookingAckRefundCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد استلام الاسترداد'**
+  String get clientBookingAckRefundCta;
 
   /// No description provided for @clientBookingDepositReferenceLabel.
   ///
@@ -5447,6 +5471,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل تعذّر العربون'**
   String get bookingAdminDepositFailedCta;
+
+  /// No description provided for @bookingAdminMarkRefundPendingCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء استرداد العربون'**
+  String get bookingAdminMarkRefundPendingCta;
+
+  /// No description provided for @bookingAdminMarkRefundedCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد إرسال الاسترداد'**
+  String get bookingAdminMarkRefundedCta;
 
   /// No description provided for @bookingAdminCompleteCta.
   ///
@@ -7308,6 +7344,12 @@ abstract class AppLocalizations {
   /// **'السماح بتحليلات الاستخدام المجهّلة'**
   String get preferencesAnalyticsToggle;
 
+  /// No description provided for @preferencesPrivacyDocUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل سياسة الخصوصية المنشورة حالياً. لا يمكن تفعيل موافقة جديدة قبل توفر النص.'**
+  String get preferencesPrivacyDocUnavailable;
+
   /// No description provided for @preferencesSavedToast.
   ///
   /// In ar, this message translates to:
@@ -7577,6 +7619,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد طلبات استرداد سابقة.'**
   String get recoveryNoRequests;
+
+  /// No description provided for @clientBookingDepositHoldExpiredNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلة تحويل العربون لهذا الحجز. لا ترسلي أي تحويل جديد، ويمكنكِ إعادة الحجز أو متابعة حالة الطلب.'**
+  String get clientBookingDepositHoldExpiredNotice;
+
+  /// No description provided for @clientBookingReschedulePickDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختاري يوماً'**
+  String get clientBookingReschedulePickDate;
+
+  /// No description provided for @clientBookingRescheduleNoSlots.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد متاحة في هذا اليوم. اختاري يوماً آخر.'**
+  String get clientBookingRescheduleNoSlots;
+
+  /// No description provided for @bookingAdminLateDepositHoldExpiredNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلة الاحتفاظ بالموعد قبل تسجيل الاستلام؛ لم يُؤكَّد الحجز وتم تحديث حالته. يرجى إبلاغ العميلة بخيار إعادة الحجز أو بدء الاسترداد حسب السياسة.'**
+  String get bookingAdminLateDepositHoldExpiredNotice;
 }
 
 class _AppLocalizationsDelegate

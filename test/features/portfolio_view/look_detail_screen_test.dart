@@ -1,5 +1,6 @@
 import 'package:beauty/app/app.dart';
 import 'package:beauty/core/command/command_error.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
 import 'package:beauty/features/portfolio_view/data/look_detail_repository.dart';
@@ -10,21 +11,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+class _InMemoryAttributionKv implements AttributionKeyValue {
+  final Map<String, String> values = {};
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+}
+
 class _FakeLookRepo implements LookDetailRepository {
-  _FakeLookRepo(this.data);
+  _FakeLookRepo(this.data, {this.discoveryToken});
 
   final LookDetailData? data;
+  final String? discoveryToken;
   int discoveryTouches = 0;
 
   @override
   Future<LookDetailData?> fetchLook(String lookId) async => data;
 
   @override
-  Future<void> recordDiscoveryTouch(
+  Future<String?> recordDiscoveryTouch(
     String brandId, {
     required String intentId,
   }) async {
     discoveryTouches++;
+    return discoveryToken;
   }
 
   @override
@@ -35,8 +51,16 @@ class _FakeLookRepo implements LookDetailRepository {
   }) async => Result.success(saved);
 }
 
-Widget _wrap(_FakeLookRepo repo, {bool fromShareLink = false}) => ProviderScope(
-  overrides: [lookDetailRepositoryProvider.overrideWithValue(repo)],
+Widget _wrap(
+  _FakeLookRepo repo, {
+  bool fromShareLink = false,
+  String? attributionToken,
+  AttributionTokenStore? store,
+}) => ProviderScope(
+  overrides: [
+    lookDetailRepositoryProvider.overrideWithValue(repo),
+    if (store != null) attributionTokenStoreProvider.overrideWithValue(store),
+  ],
   child: MaterialApp(
     theme: AppTheme.light(),
     locale: const Locale('ar'),
@@ -45,6 +69,7 @@ Widget _wrap(_FakeLookRepo repo, {bool fromShareLink = false}) => ProviderScope(
     home: LookDetailScreen(
       lookId: 'look-1',
       fromShareLink: fromShareLink,
+      attributionToken: attributionToken,
       onBookLook: (_, _, _) {},
       onOpenBrand: (_) {},
     ),
@@ -55,6 +80,7 @@ void main() {
   testWidgets(
     'AT-04 linked and bookable look shows booking CTA and records discovery touch',
     (tester) async {
+      final store = AttributionTokenStore(storage: _InMemoryAttributionKv());
       final repo = _FakeLookRepo(
         const LookDetailData(
           id: 'look-1',
@@ -78,18 +104,21 @@ void main() {
           ],
           otherWorks: [],
         ),
+        discoveryToken: 'look-disc-tok',
       );
-      await tester.pumpWidget(_wrap(repo));
+      await tester.pumpWidget(_wrap(repo, store: store));
       await tester.pumpAndSettle();
 
       expect(find.text('احجزي موعدك'), findsOneWidget);
       expect(repo.discoveryTouches, 1);
+      expect(await store.readForBrand('b-1'), 'look-disc-tok');
     },
   );
 
   testWidgets('AT-04 unlinked look shows عرض الخدمات and never احجزي', (
     tester,
   ) async {
+    final store = AttributionTokenStore(storage: _InMemoryAttributionKv());
     final repo = _FakeLookRepo(
       const LookDetailData(
         id: 'look-1',
@@ -103,12 +132,20 @@ void main() {
         otherWorks: [],
       ),
     );
-    await tester.pumpWidget(_wrap(repo, fromShareLink: true));
+    await tester.pumpWidget(
+      _wrap(
+        repo,
+        fromShareLink: true,
+        attributionToken: 'look-share-tok',
+        store: store,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('عرض الخدمات'), findsOneWidget);
     expect(find.textContaining('احجزي'), findsNothing);
     expect(repo.discoveryTouches, 0);
+    expect(await store.readForBrand('b-1'), 'look-share-tok');
   });
 
   testWidgets(

@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
+import 'package:beauty/features/legal/data/legal_documents_repository.dart';
+import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:beauty/features/portfolio_manage/data/portfolio_manage_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -18,7 +20,7 @@ class ModelOnboardingResult {
 }
 
 abstract interface class ModelOnboardingRepository {
-  Future<String?> fetchActiveCollabTermsDocumentId();
+  Future<String?> fetchActiveCollabTermsDocumentId({String locale = 'ar'});
 
   Future<Result<String, CommandError>> uploadProfilePhoto({
     required Uint8List sourceBytes,
@@ -49,15 +51,13 @@ final class SupabaseModelOnboardingRepository
   final Ref _ref;
 
   @override
-  Future<String?> fetchActiveCollabTermsDocumentId() async {
-    final rows = await _client
-        .from('legal_documents')
-        .select('id')
-        .eq('doc_type', 'COLLABORATION_TERMS')
-        .order('version', ascending: false)
-        .limit(1);
-    if (rows.isEmpty) return null;
-    return rows.first['id'] as String?;
+  Future<String?> fetchActiveCollabTermsDocumentId({
+    String locale = 'ar',
+  }) async {
+    final doc = await _ref
+        .read(legalDocumentsRepositoryProvider)
+        .fetchLatestDocument(LegalDocType.collaborationTerms, locale: locale);
+    return doc?.id;
   }
 
   @override

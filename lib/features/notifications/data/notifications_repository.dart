@@ -8,6 +8,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 abstract interface class NotificationsRepository {
   Future<List<NotificationItem>> fetchNotifications({String? category});
 
+  Future<NotificationItem?> fetchNotificationById(
+    String notificationId,
+  ) async => null;
+
   Stream<List<NotificationItem>> watchNotifications();
 
   Future<void> markRead(String notificationId);
@@ -48,6 +52,17 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
     return rows
         .map((r) => NotificationItem.fromJson(r))
         .toList(growable: false);
+  }
+
+  @override
+  Future<NotificationItem?> fetchNotificationById(String notificationId) async {
+    final row = await _client
+        .from('notifications')
+        .select('*')
+        .eq('id', notificationId)
+        .maybeSingle();
+    if (row == null) return null;
+    return NotificationItem.fromJson(row);
   }
 
   @override

@@ -15,6 +15,11 @@ class _FakeNotificationsRepo implements NotificationsRepository {
   String? markedReadId;
 
   @override
+  Future<NotificationItem?> fetchNotificationById(
+    String notificationId,
+  ) async => null;
+
+  @override
   Future<List<NotificationItem>> fetchNotifications({String? category}) async =>
       [
         NotificationItem(

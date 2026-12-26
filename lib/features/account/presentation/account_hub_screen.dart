@@ -1,3 +1,4 @@
+import 'package:beauty/core/links/attribution_token_store.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/app_toast.dart';
 import 'package:beauty/design_system/components/cards.dart';
@@ -10,6 +11,7 @@ import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/features/auth/data/auth_repository.dart';
+import 'package:beauty/features/booking/data/booking_draft_store.dart';
 import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:beauty/features/legal/presentation/legal_document_sheet.dart';
 import 'package:beauty/features/notifications/data/push_token_manager.dart';
@@ -56,6 +58,16 @@ class AccountHubScreen extends ConsumerWidget {
       await ref.read(pushTokenManagerProvider).unregisterCurrentDevice();
     } catch (_) {
       // Sign-out always proceeds even if device unregister fails offline.
+    }
+    try {
+      await ref.read(bookingDraftStoreProvider).clear();
+    } catch (_) {
+      // Sign-out always proceeds even if draft clearing fails.
+    }
+    try {
+      await ref.read(attributionTokenStoreProvider).clearAll();
+    } catch (_) {
+      // Sign-out always proceeds even if attribution clearing fails.
     }
     await ref.read(authRepositoryProvider).signOut();
     await ref.read(activeExperienceProvider.notifier).clearLocal();

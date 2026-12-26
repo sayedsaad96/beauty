@@ -1,6 +1,8 @@
 import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
+import 'package:beauty/features/legal/data/legal_documents_repository.dart';
+import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -15,6 +17,7 @@ class EngagementPreferencesData {
     this.weeklyMarketingCap,
     this.analyticsEnabled = false,
     this.privacyDocId,
+    this.privacyDocLoadFailed = false,
   });
 
   final int version;
@@ -26,13 +29,14 @@ class EngagementPreferencesData {
   final int? weeklyMarketingCap;
   final bool analyticsEnabled;
   final String? privacyDocId;
+  final bool privacyDocLoadFailed;
 
   bool get quietHoursEnabled =>
       quietHoursStart != null && quietHoursEnd != null;
 }
 
 abstract interface class PreferencesRepository {
-  Future<EngagementPreferencesData> fetchPreferences();
+  Future<EngagementPreferencesData> fetchPreferences({String locale = 'ar'});
 
   Future<Result<int, CommandError>> updatePreferences({
     required EngagementPreferencesData data,
@@ -52,7 +56,9 @@ final class SupabasePreferencesRepository implements PreferencesRepository {
   final Ref _ref;
 
   @override
-  Future<EngagementPreferencesData> fetchPreferences() async {
+  Future<EngagementPreferencesData> fetchPreferences({
+    String locale = 'ar',
+  }) async {
     final userId = _client.auth.currentUser?.id ?? '';
     final row = await _client
         .from('engagement_preferences')
@@ -60,29 +66,24 @@ final class SupabasePreferencesRepository implements PreferencesRepository {
         .eq('user_id', userId)
         .single();
     String? privacyDocId;
-    var analyticsEnabled = false;
+    var privacyDocLoadFailed = false;
     try {
-      final docRows = await _client
-          .from('legal_documents')
-          .select('id')
-          .eq('doc_type', 'PRIVACY')
-          .order('version', ascending: false)
-          .limit(1);
-      if (docRows.isNotEmpty) {
-        privacyDocId = docRows.first['id'] as String?;
-      }
-      final consentRows = await _client
-          .from('user_consents')
-          .select('granted,revoked_at')
-          .eq('user_id', userId)
-          .eq('consent_type', 'ANALYTICS')
-          .isFilter('revoked_at', null)
-          .limit(1);
-      analyticsEnabled =
-          consentRows.isNotEmpty && consentRows.first['granted'] == true;
+      final doc = await _ref
+          .read(legalDocumentsRepositoryProvider)
+          .fetchLatestDocument(LegalDocType.privacy, locale: locale);
+      privacyDocId = doc?.id;
     } catch (_) {
-      analyticsEnabled = false;
+      privacyDocLoadFailed = true;
     }
+    final consentRows = await _client
+        .from('user_consents')
+        .select('granted,revoked_at')
+        .eq('user_id', userId)
+        .eq('consent_type', 'ANALYTICS')
+        .isFilter('revoked_at', null)
+        .limit(1);
+    final analyticsEnabled =
+        consentRows.isNotEmpty && consentRows.first['granted'] == true;
 
     String? trimHhMm(Object? raw) {
       final s = raw as String?;
@@ -100,6 +101,7 @@ final class SupabasePreferencesRepository implements PreferencesRepository {
       weeklyMarketingCap: (row['weekly_marketing_cap'] as num?)?.toInt(),
       analyticsEnabled: analyticsEnabled,
       privacyDocId: privacyDocId,
+      privacyDocLoadFailed: privacyDocLoadFailed,
     );
   }
 

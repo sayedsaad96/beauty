@@ -8,7 +8,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 abstract interface class LookDetailRepository {
   Future<LookDetailData?> fetchLook(String lookId);
 
-  Future<void> recordDiscoveryTouch(String brandId, {required String intentId});
+  Future<String?> recordDiscoveryTouch(
+    String brandId, {
+    required String intentId,
+  });
 
   Future<Result<bool, CommandError>> setSaved({
     required String lookId,
@@ -143,17 +146,20 @@ class SupabaseLookDetailRepository implements LookDetailRepository {
   }
 
   @override
-  Future<void> recordDiscoveryTouch(
+  Future<String?> recordDiscoveryTouch(
     String brandId, {
     required String intentId,
   }) async {
     try {
-      await _ref.read(commandClientProvider).send('attribution.touch', {
-        'kind': 'DISCOVERY',
-        'brand_id': brandId,
-      }, intentId: intentId);
+      final res = await _ref.read(commandClientProvider).send(
+        'attribution.touch',
+        {'kind': 'DISCOVERY', 'brand_id': brandId},
+        intentId: intentId,
+      );
+      return res.isSuccess ? res.value?.nextAction : null;
     } catch (_) {
       // Non-blocking attribution touch.
+      return null;
     }
   }
 

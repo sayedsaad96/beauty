@@ -987,6 +987,16 @@
   "bookingTotalLabel": "الإجمالي",
   "bookingDepositLabel": "العربون المطلوب",
   "bookingApprovalNote": "سيتم تأكيد الحجز بعد موافقة البراند.",
+  "bookingDepositInstructionsAfterApproval": "تظهر تعليمات تحويل العربون بعد موافقة العلامة على طلب الحجز.",
+  "bookingSuccessReference": "رقم الحجز: {bookingId}",
+  "@bookingSuccessReference": {
+    "placeholders": {
+      "bookingId": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingDraftSaveFailedNotice": "تعذّر حفظ الاختيارات مؤقتاً على الجهاز؛ يمكنكِ المتابعة بعد تسجيل الدخول.",
   "bookingNotesLabel": "ملاحظات إضافية",
   "bookingAcceptNewPriceCta": "قبول السعر الجديد",
   "bookingSubmitCta": "تأكيد طلب الحجز",
@@ -1003,6 +1013,7 @@
   "clientBookingDetailTitle": "تفاصيل الحجز",
   "clientBookingDepositTitle": "حالة العربون",
   "clientBookingMarkDepositSentCta": "أرسلت العربون",
+  "clientBookingAckRefundCta": "تأكيد استلام الاسترداد",
   "clientBookingDepositReferenceLabel": "رقم مرجع التحويل (اختياري)",
   "clientBookingDepositMarkedToast": "تم تسجيل إبلاغك بإرسال العربون.",
   "clientBookingRescheduleCta": "إعادة جدولة",
@@ -1086,6 +1097,8 @@
   "bookingAdminRejectCta": "رفض الطلب",
   "bookingAdminVerifyDepositCta": "تأكيد استلام العربون يدوياً",
   "bookingAdminDepositFailedCta": "تسجيل تعذّر العربون",
+  "bookingAdminMarkRefundPendingCta": "بدء استرداد العربون",
+  "bookingAdminMarkRefundedCta": "تأكيد إرسال الاسترداد",
   "bookingAdminCompleteCta": "إتمام الخدمة",
   "bookingAdminNoShowCta": "تسجيل عدم حضور",
 
@@ -1456,6 +1469,7 @@
   "preferencesQuietHoursEnabled": "تفعيل ساعات الهدوء (22:00 – 08:00)",
   "preferencesWeeklyCapLabel": "الحد الأسبوعي للرسائل التسويقية (محفوظ للإصدار القادم)",
   "preferencesAnalyticsToggle": "السماح بتحليلات الاستخدام المجهّلة",
+  "preferencesPrivacyDocUnavailable": "تعذّر تحميل سياسة الخصوصية المنشورة حالياً. لا يمكن تفعيل موافقة جديدة قبل توفر النص.",
   "preferencesSavedToast": "تم حفظ تفضيلاتكِ بنجاح.",
 
   "safetyCenterTitle": "مركز السلامة",
@@ -1513,5 +1527,9 @@
   "recoverySubmittedToast": "تم إرسال طلب استرداد الملكية بنجاح.",
   "recoveryValidationError": "تأكدي من صحة slug وكتابة مرجعَين على الأقل (3 أحرف لكل مرجع).",
   "recoveryRequestsHeading": "طلباتي السابقة",
-  "recoveryNoRequests": "لا توجد طلبات استرداد سابقة."
+  "recoveryNoRequests": "لا توجد طلبات استرداد سابقة.",
+  "clientBookingDepositHoldExpiredNotice": "انتهت مهلة تحويل العربون لهذا الحجز. لا ترسلي أي تحويل جديد، ويمكنكِ إعادة الحجز أو متابعة حالة الطلب.",
+  "clientBookingReschedulePickDate": "اختاري يوماً",
+  "clientBookingRescheduleNoSlots": "لا توجد مواعيد متاحة في هذا اليوم. اختاري يوماً آخر.",
+  "bookingAdminLateDepositHoldExpiredNotice": "انتهت مهلة الاحتفاظ بالموعد قبل تسجيل الاستلام؛ لم يُؤكَّد الحجز وتم تحديث حالته. يرجى إبلاغ العميلة بخيار إعادة الحجز أو بدء الاسترداد حسب السياسة."
 }

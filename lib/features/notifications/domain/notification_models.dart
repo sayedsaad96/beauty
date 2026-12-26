@@ -44,15 +44,23 @@ class NotificationItem {
       );
 }
 
+String? resolveNotificationTargetRoute({
+  required String targetType,
+  required String targetId,
+}) => switch (targetType) {
+  'booking' => '/bookings/$targetId',
+  'collaboration_agreement' => '/collabs/$targetId',
+  'casting_application' => '/model/applications',
+  'verification_check' => '/model/verification',
+  'collaboration_session' => '/collabs/$targetId',
+  _ => null,
+};
+
 String? resolveNotificationRoute(NotificationItem item) =>
-    switch (item.targetType) {
-      'booking' => '/bookings/${item.targetId}',
-      'collaboration_agreement' => '/collabs/${item.targetId}',
-      'casting_application' => '/model/applications',
-      'verification_check' => '/model/verification',
-      'collaboration_session' => '/collabs/${item.targetId}',
-      _ => null,
-    };
+    resolveNotificationTargetRoute(
+      targetType: item.targetType,
+      targetId: item.targetId,
+    );
 
 String notificationTitleAr(String templateKey) => switch (templateKey) {
   'booking_requested' => 'طلب حجز جديد',

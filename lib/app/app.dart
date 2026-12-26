@@ -4,7 +4,11 @@ import 'package:beauty/app/router/routes.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/core/env/env_provider.dart';
 import 'package:beauty/core/flags/feature_flags.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
+import 'package:beauty/core/links/deep_link_handler.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
+import 'package:beauty/features/auth/data/auth_repository.dart';
+import 'package:beauty/features/notifications/data/push_token_manager.dart';
 import 'package:beauty/features/role_switch/presentation/capabilities_provider.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
@@ -27,6 +31,7 @@ class App extends StatelessWidget {
     this.devRoutes = const {},
     this.initialLocation = AppRoutes.clientHome,
     this.onSystemExit,
+    this.enablePlatformIntegration = false,
     super.key,
   });
 
@@ -34,6 +39,7 @@ class App extends StatelessWidget {
   final Map<String, WidgetBuilder> devRoutes;
   final String initialLocation;
   final VoidCallback? onSystemExit;
+  final bool enablePlatformIntegration;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +53,7 @@ class App extends StatelessWidget {
         devRoutes: routes,
         initialLocation: initialLocation,
         onSystemExit: onSystemExit,
+        enablePlatformIntegration: enablePlatformIntegration,
       ),
     );
   }
@@ -58,12 +65,14 @@ class _RoutedApp extends ConsumerStatefulWidget {
     required this.devRoutes,
     required this.initialLocation,
     this.onSystemExit,
+    this.enablePlatformIntegration = false,
   });
 
   final Env env;
   final Map<String, WidgetBuilder> devRoutes;
   final String initialLocation;
   final VoidCallback? onSystemExit;
+  final bool enablePlatformIntegration;
 
   @override
   ConsumerState<_RoutedApp> createState() => _RoutedAppState();
@@ -71,11 +80,34 @@ class _RoutedApp extends ConsumerStatefulWidget {
 
 class _RoutedAppState extends ConsumerState<_RoutedApp>
     with WidgetsBindingObserver {
+  DeepLinkHandler? _deepLinkHandler;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     unawaited(ref.read(featureFlagsProvider).refresh());
+    if (widget.enablePlatformIntegration) {
+      _deepLinkHandler = DeepLinkHandler(
+        linkDomain: widget.env.linkDomain,
+        client: ref.read(shareLinkClientProvider),
+        attributionStore: ref.read(attributionTokenStoreProvider),
+        onNavigate: (loc) => _router.go(loc),
+      );
+      unawaited(_deepLinkHandler!.attachAppLinks(ref.read(appLinksProvider)));
+      final pushMgr = ref.read(pushTokenManagerProvider);
+      unawaited(
+        pushMgr.attachNotificationOpenHandler(
+          currentUserId: () =>
+              ref.read(authRepositoryProvider).currentSession()?.userId,
+          onNavigate: (loc) => _router.go(loc),
+        ),
+      );
+      final session = ref.read(authRepositoryProvider).currentSession();
+      if (session != null) {
+        unawaited(pushMgr.syncForSignedInUser(userId: session.userId));
+      }
+    }
   }
 
   @override
@@ -96,6 +128,7 @@ class _RoutedAppState extends ConsumerState<_RoutedApp>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_deepLinkHandler?.dispose());
     _router.dispose();
     super.dispose();
   }
@@ -103,6 +136,24 @@ class _RoutedAppState extends ConsumerState<_RoutedApp>
   @override
   Widget build(BuildContext context) {
     ref.listen(userCapabilitiesProvider, (_, _) => _router.refresh());
+    if (widget.enablePlatformIntegration) {
+      ref.listen(currentAuthSessionProvider, (prev, next) {
+        if (next != null && next.userId != prev?.userId) {
+          unawaited(
+            ref
+                .read(pushTokenManagerProvider)
+                .syncForSignedInUser(userId: next.userId),
+          );
+        } else if (next == null && prev != null) {
+          unawaited(
+            ref
+                .read(pushTokenManagerProvider)
+                .unregisterCurrentDevice()
+                .catchError((Object _) {}),
+          );
+        }
+      });
+    }
     return MaterialApp.router(
       theme: AppTheme.light(),
       routerConfig: _router,

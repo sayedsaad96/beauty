@@ -77,12 +77,14 @@ Future<Map<String, dynamic>> _invokeCommand(
       'resource' ||
       'policy' ||
       'timeBlock' ||
-      'crm' => 'brand-command',
+      'crm' ||
+      'commission' ||
+      'subscription' => 'brand-command',
       'media' || 'portfolio' => 'media-command',
       'share' || 'attribution' => 'link-command',
       'founder' => 'founder-command',
       'booking' => 'booking-command',
-      'retention' => 'retention-command',
+      'retention' || 'loyalty' || 'follow' || 'referral' => 'retention-command',
       'safety' || 'homeVisit' => 'safety-command',
       'rights' => 'rights-command',
       'verification' => 'verification-command',

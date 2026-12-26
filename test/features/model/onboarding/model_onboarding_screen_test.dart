@@ -14,8 +14,9 @@ class _FakeModelOnboardingRepo implements ModelOnboardingRepository {
   var registered = false;
 
   @override
-  Future<String?> fetchActiveCollabTermsDocumentId() async =>
-      '00000000-0000-4000-8000-000000000099';
+  Future<String?> fetchActiveCollabTermsDocumentId({
+    String locale = 'ar',
+  }) async => '00000000-0000-4000-8000-000000000099';
 
   @override
   Future<Result<String, CommandError>> uploadProfilePhoto({

@@ -1,5 +1,6 @@
 import 'package:beauty/app/app.dart';
 import 'package:beauty/core/command/command_error.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
 import 'package:beauty/features/brand_profile/data/brand_profile_repository.dart';
@@ -10,10 +11,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+class _InMemoryAttributionKv implements AttributionKeyValue {
+  final Map<String, String> values = {};
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+}
+
 class _FakeBrandProfileRepo implements BrandProfileRepository {
-  _FakeBrandProfileRepo(this.data);
+  _FakeBrandProfileRepo(this.data, {this.discoveryToken});
 
   final BrandProfileData? data;
+  final String? discoveryToken;
+  int discoveryTouches = 0;
 
   @override
   Future<BrandProfileData?> fetchById(String brandId) async => data;
@@ -22,10 +38,13 @@ class _FakeBrandProfileRepo implements BrandProfileRepository {
   Future<BrandProfileData?> fetchBySlug(String slug) async => data;
 
   @override
-  Future<void> recordDiscoveryTouch(
+  Future<String?> recordDiscoveryTouch(
     String brandId, {
     required String intentId,
-  }) async {}
+  }) async {
+    discoveryTouches++;
+    return discoveryToken;
+  }
 
   @override
   Future<Result<bool, CommandError>> setSaved({
@@ -35,21 +54,31 @@ class _FakeBrandProfileRepo implements BrandProfileRepository {
   }) async => Result.success(saved);
 }
 
-Widget _wrap(_FakeBrandProfileRepo repo, {ExternalUrlLauncher? launcher}) =>
-    ProviderScope(
-      overrides: [
-        brandProfileRepositoryProvider.overrideWithValue(repo),
-        if (launcher != null)
-          externalUrlLauncherProvider.overrideWithValue(launcher),
-      ],
-      child: MaterialApp(
-        theme: AppTheme.light(),
-        locale: const Locale('ar'),
-        localizationsDelegates: appLocalizationDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const BrandProfileScreen(brandId: 'b-1', fromShareLink: true),
-      ),
-    );
+Widget _wrap(
+  _FakeBrandProfileRepo repo, {
+  ExternalUrlLauncher? launcher,
+  AttributionTokenStore? store,
+  bool fromShareLink = true,
+  String? attributionToken,
+}) => ProviderScope(
+  overrides: [
+    brandProfileRepositoryProvider.overrideWithValue(repo),
+    if (store != null) attributionTokenStoreProvider.overrideWithValue(store),
+    if (launcher != null)
+      externalUrlLauncherProvider.overrideWithValue(launcher),
+  ],
+  child: MaterialApp(
+    theme: AppTheme.light(),
+    locale: const Locale('ar'),
+    localizationsDelegates: appLocalizationDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: BrandProfileScreen(
+      brandId: 'b-1',
+      fromShareLink: fromShareLink,
+      attributionToken: attributionToken,
+    ),
+  ),
+);
 
 void main() {
   testWidgets('paused or unpublished brand shows غير متاح حاليًا', (
@@ -157,6 +186,61 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('خدمة ممتازة'), findsOneWidget);
       expect(find.text('شكراً لكِ!'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'AT-03 saves discovery touch token and preserves incoming share-link token without overwriting',
+    (tester) async {
+      const brand = BrandProfileData(
+        id: 'b-1',
+        slug: 'bella',
+        brandType: 'MAKEUP_ARTIST',
+        name: 'بيلا',
+        branches: [],
+        services: [],
+        works: [],
+        reviews: [],
+      );
+      final store = AttributionTokenStore(storage: _InMemoryAttributionKv());
+      final discoveryRepo = _FakeBrandProfileRepo(
+        brand,
+        discoveryToken: 'disc-tok-1',
+      );
+      await tester.pumpWidget(
+        _wrap(discoveryRepo, store: store, fromShareLink: false),
+      );
+      await tester.pumpAndSettle();
+      expect(discoveryRepo.discoveryTouches, 1);
+      expect(await store.readForBrand('b-1'), 'disc-tok-1');
+
+      final shareRepo = _FakeBrandProfileRepo(
+        brand,
+        discoveryToken: 'should-not-overwrite',
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          key: const ValueKey('share-link'),
+          overrides: [
+            brandProfileRepositoryProvider.overrideWithValue(shareRepo),
+            attributionTokenStoreProvider.overrideWithValue(store),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('ar'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const BrandProfileScreen(
+              brandId: 'b-1',
+              fromShareLink: true,
+              attributionToken: 'share-tok-9',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(shareRepo.discoveryTouches, 0);
+      expect(await store.readForBrand('b-1'), 'share-tok-9');
     },
   );
 }

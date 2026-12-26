@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:beauty/core/command/command_client.dart';
 import 'package:beauty/core/command/command_error.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
+import 'package:beauty/features/booking/data/booking_draft_store.dart';
 import 'package:beauty/features/legal/data/legal_documents_repository.dart';
 import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +46,8 @@ final authRepositoryProvider = Provider<AuthRepository>(
     client: ref.watch(supabaseClientProvider),
     commandClient: ref.watch(commandClientProvider),
     legalDocumentsRepository: ref.watch(legalDocumentsRepositoryProvider),
+    bookingDraftStore: ref.watch(bookingDraftStoreProvider),
+    attributionTokenStore: ref.watch(attributionTokenStoreProvider),
   ),
 );
 
@@ -58,17 +62,45 @@ final class SupabaseAuthRepository implements AuthRepository {
     required SupabaseClient client,
     required CommandClient commandClient,
     required LegalDocumentsRepository legalDocumentsRepository,
-  }) : this._(client, commandClient, legalDocumentsRepository);
+    BookingDraftStore? bookingDraftStore,
+    AttributionTokenStore? attributionTokenStore,
+  }) : this._(
+         client,
+         commandClient,
+         legalDocumentsRepository,
+         bookingDraftStore,
+         attributionTokenStore,
+       );
 
   const SupabaseAuthRepository._(
     this._client,
     this._commandClient,
     this._legalDocumentsRepository,
+    this._bookingDraftStore,
+    this._attributionTokenStore,
   );
 
   final SupabaseClient _client;
   final CommandClient _commandClient;
   final LegalDocumentsRepository _legalDocumentsRepository;
+  final BookingDraftStore? _bookingDraftStore;
+  final AttributionTokenStore? _attributionTokenStore;
+
+  Future<void> _clearBookingDraftQuietly() async {
+    try {
+      await _bookingDraftStore?.clear();
+    } catch (_) {
+      // Never block sign-out or account switch if local storage fails.
+    }
+  }
+
+  Future<void> _clearAttributionTokensQuietly() async {
+    try {
+      await _attributionTokenStore?.clearAll();
+    } catch (_) {
+      // Never block sign-out if local storage fails.
+    }
+  }
 
   @override
   AuthSessionSummary? currentSession() {
@@ -101,6 +133,7 @@ final class SupabaseAuthRepository implements AuthRepository {
     required String phoneE164,
     required String code,
   }) async {
+    final previousUserId = _client.auth.currentSession?.user.id;
     try {
       final response = await _client.auth.verifyOTP(
         phone: phoneE164,
@@ -110,6 +143,9 @@ final class SupabaseAuthRepository implements AuthRepository {
       final user = response.user ?? response.session?.user;
       if (user == null) {
         return const Result.failure(AuthOtpError.wrongCode);
+      }
+      if (previousUserId != null && previousUserId != user.id) {
+        await _clearBookingDraftQuietly();
       }
       return Result.success(
         AuthSessionSummary(userId: user.id, phoneE164: user.phone ?? phoneE164),
@@ -209,7 +245,11 @@ final class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => _client.auth.signOut();
+  Future<void> signOut() async {
+    await _clearBookingDraftQuietly();
+    await _clearAttributionTokensQuietly();
+    await _client.auth.signOut();
+  }
 }
 
 AuthOtpError mapAuthException(AuthException error, {required bool isVerify}) {

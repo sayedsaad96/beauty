@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:beauty/app/router/guards.dart';
 import 'package:beauty/app/router/shells/business_shell.dart';
 import 'package:beauty/app/router/shells/client_shell.dart';
 import 'package:beauty/app/router/shells/model_shell.dart';
 import 'package:beauty/app/router/shells/tab_placeholder_screen.dart';
 import 'package:beauty/core/env/env.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
+import 'package:beauty/core/links/deep_link_handler.dart';
 import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/features/account/preferences/presentation/preferences_screen.dart';
 import 'package:beauty/features/account/recovery/presentation/ownership_recovery_screen.dart';
@@ -16,6 +20,7 @@ import 'package:beauty/features/account/presentation/legal_documents_hub_screen.
 import 'package:beauty/features/account/presentation/phone_change_screen.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
 import 'package:beauty/features/auth/presentation/phone_auth_screen.dart';
+import 'package:beauty/features/booking/data/booking_draft_store.dart';
 import 'package:beauty/features/booking/home_visit_safety/presentation/home_visit_safety_card.dart';
 import 'package:beauty/features/booking/presentation/booking_wizard_screen.dart';
 import 'package:beauty/features/booking/rebook/presentation/rebook_banner.dart';
@@ -317,6 +322,14 @@ GoRouter createAppRouter({
           return PhoneAuthScreen(
             returnTo: returnTo,
             onBack: () {
+              if (returnTo != null && returnTo.startsWith('/book/')) {
+                unawaited(
+                  ref
+                      .read(bookingDraftStoreProvider)
+                      .clear()
+                      .catchError((_) {}),
+                );
+              }
               if (context.canPop()) {
                 context.pop();
               } else {
@@ -742,42 +755,112 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
-        path: '/brands/id/:id',
-        builder: (context, state) => BrandProfileScreen(
-          brandId: state.pathParameters['id'],
-          linkDomain: env.linkDomain,
-          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
-          onBack: () => context.canPop()
-              ? context.pop()
-              : context.go(AppRoutes.clientHome),
-          onOpenLook: (lookId) => context.push('/looks/$lookId'),
-          onBookService: (brandId, branchId, serviceId) => context.push(
-            '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
-          ),
-          onReportReview: (reviewId) => showDialog<bool>(
-            context: context,
-            builder: (_) => ReportReviewDialog(reviewId: reviewId),
-          ),
+        path: '/links/open',
+        builder: (context, state) => _ShareLinkResumeScreen(
+          env: env,
+          kind: state.uri.queryParameters['kind'] ?? '',
+          token: state.uri.queryParameters['token'] ?? '',
+          onResolved: (location) => context.go(location),
         ),
       ),
       GoRoute(
+        path: '/brands/id/:id',
+        builder: (context, state) {
+          final brandIdParam = state.pathParameters['id'] ?? '';
+          final fromShare = state.uri.queryParameters['fromShare'] == '1';
+          final routeToken = state.uri.queryParameters['attributionToken'];
+          return BrandProfileScreen(
+            brandId: brandIdParam,
+            linkDomain: env.linkDomain,
+            fromShareLink: fromShare,
+            attributionToken: routeToken,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.clientHome),
+            onOpenLook: (lookId) {
+              final token =
+                  routeToken ??
+                  ref
+                      .read(attributionTokenStoreProvider)
+                      .peekForBrand(brandIdParam);
+              context.push(
+                Uri(
+                  path: '/looks/$lookId',
+                  queryParameters: {
+                    if (fromShare || (token != null && token.isNotEmpty))
+                      'fromShare': '1',
+                    'attributionToken': ?token,
+                  },
+                ).toString(),
+              );
+            },
+            onBookService: (brandId, branchId, serviceId) {
+              final token =
+                  routeToken ??
+                  ref.read(attributionTokenStoreProvider).peekForBrand(brandId);
+              context.push(
+                Uri(
+                  path: '/book/$brandId',
+                  queryParameters: {
+                    'branchId': branchId,
+                    'serviceId': serviceId,
+                    'attributionToken': ?token,
+                  },
+                ).toString(),
+              );
+            },
+            onReportReview: (reviewId) => showDialog<bool>(
+              context: context,
+              builder: (_) => ReportReviewDialog(reviewId: reviewId),
+            ),
+          );
+        },
+      ),
+      GoRoute(
         path: '/brands/:slug',
-        builder: (context, state) => BrandProfileScreen(
-          slug: state.pathParameters['slug'],
-          linkDomain: env.linkDomain,
-          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
-          onBack: () => context.canPop()
-              ? context.pop()
-              : context.go(AppRoutes.clientHome),
-          onOpenLook: (lookId) => context.push('/looks/$lookId'),
-          onBookService: (brandId, branchId, serviceId) => context.push(
-            '/book/$brandId?branchId=$branchId&serviceId=$serviceId',
-          ),
-          onReportReview: (reviewId) => showDialog<bool>(
-            context: context,
-            builder: (_) => ReportReviewDialog(reviewId: reviewId),
-          ),
-        ),
+        builder: (context, state) {
+          final fromShare = state.uri.queryParameters['fromShare'] == '1';
+          final routeToken = state.uri.queryParameters['attributionToken'];
+          return BrandProfileScreen(
+            slug: state.pathParameters['slug'],
+            linkDomain: env.linkDomain,
+            fromShareLink: fromShare,
+            attributionToken: routeToken,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.clientHome),
+            onOpenLook: (lookId) => context.push(
+              Uri(
+                path: '/looks/$lookId',
+                queryParameters: {
+                  if (fromShare ||
+                      (routeToken != null && routeToken.isNotEmpty))
+                    'fromShare': '1',
+                  'attributionToken': ?routeToken,
+                },
+              ).toString(),
+            ),
+            onBookService: (brandId, branchId, serviceId) {
+              final token =
+                  routeToken ??
+                  ref.read(attributionTokenStoreProvider).peekForBrand(brandId);
+              context.push(
+                Uri(
+                  path: '/book/$brandId',
+                  queryParameters: {
+                    'branchId': branchId,
+                    'serviceId': serviceId,
+                    'attributionToken': ?token,
+                  },
+                ).toString(),
+              );
+            },
+            onReportReview: (reviewId) => showDialog<bool>(
+              context: context,
+              builder: (_) => ReportReviewDialog(reviewId: reviewId),
+            ),
+          );
+        },
       ),
       GoRoute(
         path: '/book/:brandId',
@@ -792,6 +875,7 @@ GoRouter createAppRouter({
               ? const RebookBanner()
               : null,
           attributionToken: state.uri.queryParameters['attributionToken'],
+          resumeToken: state.uri.queryParameters['resumeToken'],
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.clientHome),
@@ -828,24 +912,67 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/looks/:id',
-        builder: (context, state) => LookDetailScreen(
-          lookId: state.pathParameters['id'] ?? '',
-          linkDomain: env.linkDomain,
-          fromShareLink: state.uri.queryParameters['fromShare'] == '1',
-          onBack: () => context.canPop()
-              ? context.pop()
-              : context.go(AppRoutes.clientHome),
-          onOpenBrand: (brandId) => context.push('/brands/id/$brandId'),
-          onBookLook: (brandId, branchId, serviceId) => context.push(
-            '/book/$brandId?branchId=$branchId&serviceId=$serviceId&sourcePortfolioId=${state.pathParameters['id'] ?? ''}',
-          ),
-          onOpenOtherLook: (lookId) => context.push('/looks/$lookId'),
-          onReportLook: (lookId) => ReportSheet.show(
-            context,
-            targetType: 'PORTFOLIO_ITEM',
-            targetId: lookId,
-          ),
-        ),
+        builder: (context, state) {
+          final fromShare = state.uri.queryParameters['fromShare'] == '1';
+          final routeToken = state.uri.queryParameters['attributionToken'];
+          final lookId = state.pathParameters['id'] ?? '';
+          return LookDetailScreen(
+            lookId: lookId,
+            linkDomain: env.linkDomain,
+            fromShareLink: fromShare,
+            attributionToken: routeToken,
+            onBack: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.clientHome),
+            onOpenBrand: (brandId) {
+              final token =
+                  routeToken ??
+                  ref.read(attributionTokenStoreProvider).peekForBrand(brandId);
+              context.push(
+                Uri(
+                  path: '/brands/id/$brandId',
+                  queryParameters: {
+                    if (fromShare || (token != null && token.isNotEmpty))
+                      'fromShare': '1',
+                    'attributionToken': ?token,
+                  },
+                ).toString(),
+              );
+            },
+            onBookLook: (brandId, branchId, serviceId) {
+              final token =
+                  routeToken ??
+                  ref.read(attributionTokenStoreProvider).peekForBrand(brandId);
+              context.push(
+                Uri(
+                  path: '/book/$brandId',
+                  queryParameters: {
+                    'branchId': branchId,
+                    'serviceId': serviceId,
+                    'sourcePortfolioId': lookId,
+                    'attributionToken': ?token,
+                  },
+                ).toString(),
+              );
+            },
+            onOpenOtherLook: (otherLookId) => context.push(
+              Uri(
+                path: '/looks/$otherLookId',
+                queryParameters: {
+                  if (fromShare ||
+                      (routeToken != null && routeToken.isNotEmpty))
+                    'fromShare': '1',
+                  'attributionToken': ?routeToken,
+                },
+              ).toString(),
+            ),
+            onReportLook: (id) => ReportSheet.show(
+              context,
+              targetType: 'PORTFOLIO_ITEM',
+              targetId: id,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.businessResources,
@@ -881,6 +1008,7 @@ GoRouter createAppRouter({
       GoRoute(
         path: '/business/subscriptions-p1',
         builder: (context, state) => PaidSubscriptionShellScreen(
+          brandId: state.uri.queryParameters['brandId'] ?? '',
           onBack: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.muaMore),
         ),
@@ -1554,4 +1682,57 @@ GoRouter createAppRouter({
       ),
     ],
   );
+}
+
+class _ShareLinkResumeScreen extends ConsumerStatefulWidget {
+  const _ShareLinkResumeScreen({
+    required this.env,
+    required this.kind,
+    required this.token,
+    required this.onResolved,
+  });
+
+  final Env env;
+  final String kind;
+  final String token;
+  final ValueChanged<String> onResolved;
+
+  @override
+  ConsumerState<_ShareLinkResumeScreen> createState() =>
+      _ShareLinkResumeScreenState();
+}
+
+class _ShareLinkResumeScreenState
+    extends ConsumerState<_ShareLinkResumeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_resolve());
+  }
+
+  Future<void> _resolve() async {
+    const allowedKinds = {'b', 'l', 'm', 'c'};
+    if (!allowedKinds.contains(widget.kind) || widget.token.trim().isEmpty) {
+      if (mounted) widget.onResolved('/restricted?reason=notFound');
+      return;
+    }
+    final handler = DeepLinkHandler(
+      linkDomain: widget.env.linkDomain,
+      client: ref.read(shareLinkClientProvider),
+      attributionStore: ref.read(attributionTokenStoreProvider),
+    );
+    final dest = await handler.handleUri(
+      Uri.https(
+        widget.env.linkDomain,
+        '/${widget.kind}/${widget.token.trim()}',
+      ),
+    );
+    if (!mounted) return;
+    widget.onResolved(dest?.location ?? '/restricted?reason=notFound');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+  }
 }

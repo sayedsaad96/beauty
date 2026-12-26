@@ -80,9 +80,8 @@ final class SupabaseVerificationRepository implements VerificationRepository {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) return null;
     final rows = await _client
-        .from('verification_checks')
+        .from('v_my_verification_status')
         .select('result,expires_at')
-        .eq('subject_user_id', userId)
         .order('created_at', ascending: false)
         .limit(1);
     if (rows.isEmpty) return null;

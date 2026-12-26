@@ -71,6 +71,7 @@ class ClientBookingSummary {
     required this.totalSnapshot,
     required this.currency,
     this.depositStatus = 'NOT_REQUIRED',
+    this.depositAmountSnapshot = 0,
   });
 
   final String id;
@@ -83,6 +84,7 @@ class ClientBookingSummary {
   final num totalSnapshot;
   final String currency;
   final String depositStatus;
+  final num depositAmountSnapshot;
 
   bool get isPast =>
       bookingStatus == 'COMPLETED' ||
@@ -100,6 +102,9 @@ class ClientBookingLineItem {
     required this.quantity,
     required this.unitPriceSnapshot,
     required this.durationSnapshot,
+    this.branchServiceId,
+    this.executionMode = 'SEQUENTIAL',
+    this.scheduleGroup = 0,
   });
 
   final String id;
@@ -107,6 +112,9 @@ class ClientBookingLineItem {
   final int quantity;
   final num unitPriceSnapshot;
   final int durationSnapshot;
+  final String? branchServiceId;
+  final String executionMode;
+  final int scheduleGroup;
 }
 
 class ClientBookingDetail {
@@ -127,9 +135,14 @@ class ClientBookingDetail {
     required this.version,
     required this.items,
     this.depositInstructions,
+    this.depositAmountSnapshot = 0,
+    this.depositHoldExpiresAt,
+    this.paymentReference,
     this.reviewEligibleAt,
     this.clientCompletionAckAt,
     this.hasExistingReview = false,
+    this.branchTimezone = 'Africa/Cairo',
+    this.clientAreaId,
   });
 
   final String id;
@@ -148,9 +161,14 @@ class ClientBookingDetail {
   final int version;
   final List<ClientBookingLineItem> items;
   final String? depositInstructions;
+  final num depositAmountSnapshot;
+  final DateTime? depositHoldExpiresAt;
+  final String? paymentReference;
   final DateTime? reviewEligibleAt;
   final DateTime? clientCompletionAckAt;
   final bool hasExistingReview;
+  final String branchTimezone;
+  final String? clientAreaId;
 
   bool get isHomeVisit => locationMode == 'CLIENT_HOME';
   bool get canAckCompletion =>
@@ -162,6 +180,24 @@ class ClientBookingDetail {
       bookingStatus == 'CONFIRMED';
   bool get canReschedule =>
       bookingStatus == 'CONFIRMED' || bookingStatus == 'AWAITING_DEPOSIT';
-  bool get canMarkDepositSent =>
-      depositStatus == 'REQUIRED' || depositStatus == 'INSTRUCTIONS_SHOWN';
+
+  bool isDepositHoldExpired([DateTime? now]) {
+    final expiresAt = depositHoldExpiresAt;
+    if (expiresAt == null) return false;
+    final current = (now ?? DateTime.now()).toUtc();
+    return !expiresAt.toUtc().isAfter(current);
+  }
+
+  bool canMarkDepositSentAt([DateTime? now]) =>
+      bookingStatus == 'AWAITING_DEPOSIT' &&
+      (depositStatus == 'REQUIRED' || depositStatus == 'INSTRUCTIONS_SHOWN') &&
+      !isDepositHoldExpired(now);
+
+  bool showDepositInstructionsAt([DateTime? now]) =>
+      depositInstructions != null &&
+      depositInstructions!.trim().isNotEmpty &&
+      canMarkDepositSentAt(now);
+
+  bool get canMarkDepositSent => canMarkDepositSentAt();
+  bool get canAcknowledgeRefund => depositStatus == 'REFUND_PENDING';
 }

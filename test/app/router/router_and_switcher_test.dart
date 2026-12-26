@@ -4,12 +4,15 @@ import 'package:beauty/app/router/routes.dart';
 import 'package:beauty/core/command/command_error.dart';
 import 'package:beauty/core/env/env.dart';
 import 'package:beauty/core/env/env_provider.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/time/cairo_time.dart';
 import 'package:beauty/design_system/theme/app_theme.dart';
 import 'package:beauty/features/account/presentation/account_hub_screen.dart';
 import 'package:beauty/features/auth/data/auth_repository.dart';
 import 'package:beauty/features/auth/domain/auth_models.dart';
+import 'package:beauty/features/booking/data/booking_draft_store.dart';
+import 'package:beauty/features/booking/domain/booking_models.dart';
 import 'package:beauty/features/legal/domain/legal_document.dart';
 import 'package:beauty/features/role_switch/data/capabilities_repository.dart';
 import 'package:beauty/features/role_switch/domain/capabilities.dart';
@@ -34,6 +37,36 @@ class _FakeCapabilitiesRepo implements CapabilitiesRepository {
 
   @override
   Future<UserCapabilities> fetchCapabilities() async => capabilities;
+}
+
+class _MemoryAttributionKv implements AttributionKeyValue {
+  final Map<String, String> values = {};
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+}
+
+class _MemoryBookingDraftStore implements BookingDraftStore {
+  int clearCalls = 0;
+
+  @override
+  Future<void> clear() async => clearCalls++;
+
+  @override
+  Future<BookingDraft?> readForResume({
+    required String? resumeToken,
+    required String? currentUserId,
+    DateTime? now,
+  }) async => null;
+
+  @override
+  Future<void> save(BookingDraft draft) async {}
 }
 
 class _MemoryExperienceStore implements LocalExperienceStore {
@@ -597,6 +630,7 @@ void main() {
           );
           final store = _MemoryExperienceStore()
             ..stored = const ActiveExperienceSelection(AppExperience.client);
+          final draftStore = _MemoryBookingDraftStore();
           var signedOut = false;
 
           await tester.pumpWidget(
@@ -606,6 +640,10 @@ void main() {
                   _FakeCapabilitiesRepo(clientOnly),
                 ),
                 localExperienceStoreProvider.overrideWithValue(store),
+                bookingDraftStoreProvider.overrideWithValue(draftStore),
+                attributionTokenStoreProvider.overrideWithValue(
+                  AttributionTokenStore(storage: _MemoryAttributionKv()),
+                ),
                 authRepositoryProvider.overrideWithValue(authRepo),
                 currentAuthSessionProvider.overrideWithValue(authRepo.session),
               ],
@@ -640,6 +678,7 @@ void main() {
 
           await tester.tap(find.text('تسجيل الخروج').last);
           await tester.pumpAndSettle();
+          expect(draftStore.clearCalls, 1);
           expect(authRepo.signOutCalls, 1);
           expect(store.stored, isNull);
           expect(signedOut, isTrue);

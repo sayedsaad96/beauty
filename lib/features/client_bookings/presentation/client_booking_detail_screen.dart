@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:beauty/core/format/money.dart';
+import 'package:beauty/core/time/cairo_time.dart';
+import 'package:beauty/core/time/date_formatters.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/app_toast.dart';
 import 'package:beauty/design_system/components/cards.dart';
@@ -8,6 +12,7 @@ import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/radii.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/booking/domain/booking_models.dart';
 import 'package:beauty/features/client_bookings/data/client_bookings_repository.dart';
 import 'package:beauty/features/client_bookings/domain/client_booking_models.dart';
 import 'package:beauty/l10n/app_localizations.dart';
@@ -22,6 +27,7 @@ class ClientBookingDetailScreen extends ConsumerStatefulWidget {
     this.onRebook,
     this.onWriteReview,
     this.homeVisitSafetyPanelBuilder,
+    this.clock,
     super.key,
   });
 
@@ -30,6 +36,7 @@ class ClientBookingDetailScreen extends ConsumerStatefulWidget {
   final ValueChanged<ClientBookingDetail>? onRebook;
   final ValueChanged<ClientBookingDetail>? onWriteReview;
   final WidgetBuilder? homeVisitSafetyPanelBuilder;
+  final DateTime Function()? clock;
 
   @override
   ConsumerState<ClientBookingDetailScreen> createState() =>
@@ -42,6 +49,9 @@ class _ClientBookingDetailScreenState
   AsyncViewStatus _status = AsyncViewStatus.loading;
   ClientBookingDetail? _detail;
   String? _actionError;
+  Timer? _holdExpiryTimer;
+
+  DateTime get _now => (widget.clock ?? DateTime.now)();
 
   @override
   void initState() {
@@ -49,7 +59,25 @@ class _ClientBookingDetailScreenState
     _load();
   }
 
+  @override
+  void dispose() {
+    _holdExpiryTimer?.cancel();
+    super.dispose();
+  }
+
+  void _scheduleHoldExpiryTimer(ClientBookingDetail detail) {
+    _holdExpiryTimer?.cancel();
+    final expiresAt = detail.depositHoldExpiresAt;
+    if (detail.bookingStatus != 'AWAITING_DEPOSIT' || expiresAt == null) return;
+    final remaining = expiresAt.toUtc().difference(_now.toUtc());
+    if (remaining <= Duration.zero) return;
+    _holdExpiryTimer = Timer(remaining, () {
+      if (mounted) setState(() {});
+    });
+  }
+
   Future<void> _load() async {
+    _holdExpiryTimer?.cancel();
     setState(() {
       _status = AsyncViewStatus.loading;
       _actionError = null;
@@ -67,6 +95,7 @@ class _ClientBookingDetailScreenState
         _detail = detail;
         _status = AsyncViewStatus.data;
       });
+      _scheduleHoldExpiryTimer(detail);
     } catch (_) {
       if (!mounted) return;
       setState(() => _status = AsyncViewStatus.error);
@@ -102,11 +131,33 @@ class _ClientBookingDetailScreenState
     await _load();
   }
 
+  Future<void> _acknowledgeRefund(ClientBookingDetail detail) async {
+    final res = await ref
+        .read(clientBookingsRepositoryProvider)
+        .acknowledgeRefund(
+          bookingId: detail.id,
+          expectedVersion: detail.version,
+          intentId: _uuid.v4(),
+        );
+    if (!mounted) return;
+    if (!res.isSuccess) {
+      setState(() => _actionError = res.error!.code);
+      return;
+    }
+    await _load();
+  }
+
   Future<void> _openReschedule(ClientBookingDetail detail) async {
     final l10n = AppLocalizations.of(context)!;
     final picked = await showDialog<String>(
       context: context,
-      builder: (_) => _RescheduleDialog(initial: detail.scheduledStartAt),
+      builder: (_) => _RescheduleDialog(
+        detail: detail,
+        loadSlots: (dateIso) => ref
+            .read(clientBookingsRepositoryProvider)
+            .fetchRescheduleSlots(detail: detail, dateIso: dateIso),
+        now: _now,
+      ),
     );
     if (picked == null || !mounted) return;
     final res = await ref
@@ -256,16 +307,36 @@ class _ClientBookingDetailScreenState
                     ),
                     const SizedBox(height: BeautySpacing.space4),
                     Text(depositStatusExplainerAr(detail.depositStatus)),
-                    if (detail.depositInstructions != null &&
-                        detail.depositInstructions!.trim().isNotEmpty) ...[
+                    if (detail.depositAmountSnapshot > 0) ...[
+                      const SizedBox(height: BeautySpacing.space4),
+                      Text(
+                        '${l10n.bookingDepositLabel}: ${formatEgp((detail.depositAmountSnapshot * 100).round())}',
+                      ),
+                    ],
+                    if (detail.bookingStatus == 'AWAITING_DEPOSIT' &&
+                        detail.isDepositHoldExpired(_now)) ...[
+                      const SizedBox(height: BeautySpacing.space8),
+                      Text(
+                        l10n.clientBookingDepositHoldExpiredNotice,
+                        style: TextStyle(color: colors.warning),
+                      ),
+                    ],
+                    if (detail.showDepositInstructionsAt(_now)) ...[
                       const SizedBox(height: BeautySpacing.space8),
                       Text(detail.depositInstructions!),
                     ],
-                    if (detail.canMarkDepositSent) ...[
+                    if (detail.canMarkDepositSentAt(_now)) ...[
                       const SizedBox(height: BeautySpacing.space12),
                       AppButton(
                         label: l10n.clientBookingMarkDepositSentCta,
                         onPressed: () => _markDepositSent(detail),
+                      ),
+                    ],
+                    if (detail.canAcknowledgeRefund) ...[
+                      const SizedBox(height: BeautySpacing.space12),
+                      AppButton(
+                        label: l10n.clientBookingAckRefundCta,
+                        onPressed: () => _acknowledgeRefund(detail),
                       ),
                     ],
                   ],
@@ -384,46 +455,139 @@ class _DepositReferenceDialogState extends State<_DepositReferenceDialog> {
 }
 
 class _RescheduleDialog extends StatefulWidget {
-  const _RescheduleDialog({required this.initial});
+  const _RescheduleDialog({
+    required this.detail,
+    required this.loadSlots,
+    required this.now,
+  });
 
-  final DateTime initial;
+  final ClientBookingDetail detail;
+  final Future<List<BookingPreviewSlot>> Function(String dateIso) loadSlots;
+  final DateTime now;
 
   @override
   State<_RescheduleDialog> createState() => _RescheduleDialogState();
 }
 
 class _RescheduleDialogState extends State<_RescheduleDialog> {
-  late final TextEditingController _isoCtrl;
+  late DateTime _selectedDateUtc;
+  List<BookingPreviewSlot> _slots = const [];
+  BookingPreviewSlot? _selectedSlot;
+  bool _loading = false;
+
+  String get _timeZone => widget.detail.branchTimezone;
 
   @override
   void initState() {
     super.initState();
-    _isoCtrl = TextEditingController(
-      text: widget.initial
-          .add(const Duration(days: 1))
-          .toUtc()
-          .toIso8601String(),
+    final baseLocal = toBranchTime(
+      widget.detail.scheduledStartAt.toUtc(),
+      timeZone: _timeZone,
     );
+    final nextLocal = DateTime(
+      baseLocal.year,
+      baseLocal.month,
+      baseLocal.day + 1,
+    );
+    _selectedDateUtc = branchLocalToUtc(
+      year: nextLocal.year,
+      month: nextLocal.month,
+      day: nextLocal.day,
+      hour: 12,
+      minute: 0,
+      timeZone: _timeZone,
+    );
+    _fetchSlots();
   }
 
-  @override
-  void dispose() {
-    _isoCtrl.dispose();
-    super.dispose();
+  Future<void> _fetchSlots() async {
+    setState(() {
+      _loading = true;
+      _selectedSlot = null;
+    });
+    final dateIso = formatBranchIsoDate(_selectedDateUtc, timeZone: _timeZone);
+    final slots = await widget.loadSlots(dateIso);
+    if (!mounted) return;
+    setState(() {
+      _slots = slots;
+      _loading = false;
+    });
+  }
+
+  Future<void> _pickDate() async {
+    final nowLocal = toBranchTime(widget.now.toUtc(), timeZone: _timeZone);
+    final currentLocal = toBranchTime(_selectedDateUtc, timeZone: _timeZone);
+    final firstDate = DateTime(nowLocal.year, nowLocal.month, nowLocal.day);
+    final initialDate = currentLocal.isBefore(firstDate)
+        ? firstDate
+        : DateTime(currentLocal.year, currentLocal.month, currentLocal.day);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: firstDate.add(const Duration(days: 120)),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedDateUtc = branchLocalToUtc(
+        year: picked.year,
+        month: picked.month,
+        day: picked.day,
+        hour: 12,
+        minute: 0,
+        timeZone: _timeZone,
+      );
+    });
+    await _fetchSlots();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final dateLabel = formatBranchIsoDate(
+      _selectedDateUtc,
+      timeZone: _timeZone,
+    );
     return AlertDialog(
       title: Text(l10n.clientBookingRescheduleCta),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l10n.clientBookingRescheduleKeepOriginalNote),
-          const SizedBox(height: BeautySpacing.space12),
-          AppTextField(label: 'UTC', controller: _isoCtrl),
-        ],
+      content: SizedBox(
+        width: double.maxFinite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.clientBookingRescheduleKeepOriginalNote),
+              const SizedBox(height: BeautySpacing.space12),
+              OutlinedButton(
+                onPressed: _pickDate,
+                child: Text(
+                  '${l10n.clientBookingReschedulePickDate}: $dateLabel',
+                ),
+              ),
+              const SizedBox(height: BeautySpacing.space12),
+              if (_loading)
+                const Center(child: CircularProgressIndicator())
+              else if (_slots.isEmpty)
+                Text(l10n.clientBookingRescheduleNoSlots)
+              else
+                for (final slot in _slots) ...[
+                  ChoiceChip(
+                    label: Text(
+                      formatBranchSlotRange(
+                        startUtc: DateTime.parse(slot.startAtUtc).toUtc(),
+                        endUtc: DateTime.parse(slot.endAtUtc).toUtc(),
+                        timeZone: _timeZone,
+                      ),
+                    ),
+                    selected: _selectedSlot?.startAtUtc == slot.startAtUtc,
+                    onSelected: (_) => setState(() => _selectedSlot = slot),
+                  ),
+                  const SizedBox(height: BeautySpacing.space8),
+                ],
+            ],
+          ),
+        ),
       ),
       actions: [
         TextButton(
@@ -431,7 +595,9 @@ class _RescheduleDialogState extends State<_RescheduleDialog> {
           child: Text(l10n.designCancel),
         ),
         TextButton(
-          onPressed: () => Navigator.of(context).pop(_isoCtrl.text.trim()),
+          onPressed: _selectedSlot == null
+              ? null
+              : () => Navigator.of(context).pop(_selectedSlot!.startAtUtc),
           child: Text(l10n.designSave),
         ),
       ],

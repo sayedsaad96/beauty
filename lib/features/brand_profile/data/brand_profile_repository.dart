@@ -16,7 +16,10 @@ final externalUrlLauncherProvider = Provider<ExternalUrlLauncher>(
 abstract interface class BrandProfileRepository {
   Future<BrandProfileData?> fetchById(String brandId);
   Future<BrandProfileData?> fetchBySlug(String slug);
-  Future<void> recordDiscoveryTouch(String brandId, {required String intentId});
+  Future<String?> recordDiscoveryTouch(
+    String brandId, {
+    required String intentId,
+  });
   Future<Result<bool, CommandError>> setSaved({
     required String brandId,
     required bool saved,
@@ -245,17 +248,20 @@ class SupabaseBrandProfileRepository implements BrandProfileRepository {
   }
 
   @override
-  Future<void> recordDiscoveryTouch(
+  Future<String?> recordDiscoveryTouch(
     String brandId, {
     required String intentId,
   }) async {
     try {
-      await _ref.read(commandClientProvider).send('attribution.touch', {
-        'kind': 'DISCOVERY',
-        'brand_id': brandId,
-      }, intentId: intentId);
+      final res = await _ref.read(commandClientProvider).send(
+        'attribution.touch',
+        {'kind': 'DISCOVERY', 'brand_id': brandId},
+        intentId: intentId,
+      );
+      return res.isSuccess ? res.value?.nextAction : null;
     } catch (_) {
       // Non-blocking attribution touch.
+      return null;
     }
   }
 

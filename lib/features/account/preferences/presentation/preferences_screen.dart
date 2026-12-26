@@ -70,6 +70,17 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
 
   Future<void> _save(EngagementPreferencesData current) async {
     if (_saving) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (_analytics &&
+        current.privacyDocId == null &&
+        !current.analyticsEnabled) {
+      AppToast.show(
+        context,
+        l10n.preferencesPrivacyDocUnavailable,
+        tone: AppToastTone.danger,
+      );
+      return;
+    }
     setState(() => _saving = true);
     final cap = int.tryParse(_capCtrl.text.trim());
     final res = await ref
@@ -89,12 +100,12 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
             weeklyMarketingCap: cap,
             analyticsEnabled: _analytics,
             privacyDocId: current.privacyDocId,
+            privacyDocLoadFailed: current.privacyDocLoadFailed,
           ),
           intentId: _uuid.v4(),
         );
     if (!mounted) return;
     setState(() => _saving = false);
-    final l10n = AppLocalizations.of(context)!;
     if (res.isSuccess) {
       AppToast.show(
         context,
@@ -180,6 +191,9 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(l10n.preferencesAnalyticsToggle),
+                      subtitle: current.privacyDocLoadFailed
+                          ? Text(l10n.preferencesPrivacyDocUnavailable)
+                          : null,
                       value: _analytics,
                       onChanged: (v) => setState(() => _analytics = v),
                     ),

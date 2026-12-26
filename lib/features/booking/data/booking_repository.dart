@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class BookingRepository {
   bool get isAuthenticated;
+  String? get currentUserId;
 
   Future<BookingCatalogData> fetchCatalog(String brandId);
 
@@ -66,6 +67,8 @@ BookingPreviewResult parseBookingPreview(String? nextAction) {
       total: (q['total'] as num?) ?? 0,
       depositTotal: (q['deposit_total'] as num?) ?? 0,
       requiresApproval: q['requires_approval'] == true,
+      policyId: q['policy_id'] as String?,
+      policyVersion: (q['policy_version'] as num?)?.toInt(),
     ),
   );
 }
@@ -78,6 +81,9 @@ class SupabaseBookingRepository implements BookingRepository {
 
   @override
   bool get isAuthenticated => _client.auth.currentSession != null;
+
+  @override
+  String? get currentUserId => _client.auth.currentSession?.user.id;
 
   @override
   Future<BookingCatalogData> fetchCatalog(String brandId) async {
@@ -168,14 +174,22 @@ class SupabaseBookingRepository implements BookingRepository {
         )
         .toList();
 
-    String? policyText;
     final policyRows = await _client
         .from('v_public_policies')
-        .select('deposit_instructions_text')
+        .select('id,version,deposit_instructions_text')
         .eq('brand_id', brandId)
-        .limit(1);
-    if (policyRows.isNotEmpty) {
-      policyText = policyRows.first['deposit_instructions_text'] as String?;
+        .order('version', ascending: false);
+    final policyInstructionsById = <String, String>{};
+    for (final raw in policyRows) {
+      final id = raw['id'] as String?;
+      final text = (raw['deposit_instructions_text'] as String?)?.trim();
+      if (id != null &&
+          id.isNotEmpty &&
+          text != null &&
+          text.isNotEmpty &&
+          !policyInstructionsById.containsKey(id)) {
+        policyInstructionsById[id] = text;
+      }
     }
 
     return BookingCatalogData(
@@ -183,7 +197,7 @@ class SupabaseBookingRepository implements BookingRepository {
       brandName: brandName,
       branches: branches,
       services: services,
-      policyText: policyText,
+      policyInstructionsById: policyInstructionsById,
     );
   }
 

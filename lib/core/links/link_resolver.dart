@@ -1,4 +1,43 @@
-enum DeepLinkKind { brand, look, model, casting }
+enum DeepLinkKind {
+  brand('b'),
+  look('l'),
+  model('m'),
+  casting('c');
+
+  const DeepLinkKind(this.pathPrefix);
+  final String pathPrefix;
+}
+
+/// Composes a canonical HTTPS share URL from a domain and a SQL `share_path`
+/// (which may already start with `/b/` or `/l/` or be a bare token).
+String? buildShareUrl({
+  required String linkDomain,
+  String? sharePath,
+  String defaultPrefix = '/b/',
+}) {
+  final trimmed = sharePath?.trim();
+  if (trimmed == null || trimmed.isEmpty) return null;
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  final domain = linkDomain.trim();
+  if (domain.isEmpty) return null;
+  if (trimmed.startsWith('/')) {
+    return 'https://$domain$trimmed';
+  }
+  final prefix = defaultPrefix.endsWith('/')
+      ? defaultPrefix
+      : '$defaultPrefix/';
+  final normalizedPrefix = prefix.startsWith('/') ? prefix : '/$prefix';
+  return 'https://$domain$normalizedPrefix$trimmed';
+}
+
+/// Builds an in-app return path for `SIGN_IN_REQUIRED` share links so
+/// `sanitizeReturnTo` accepts it and re-resolves authorization after sign-in.
+String buildInternalLinkResumeLocation(ParsedShareLink link) => Uri(
+  path: '/links/open',
+  queryParameters: {'kind': link.kind.pathPrefix, 'token': link.token},
+).toString();
 
 class ParsedShareLink {
   const ParsedShareLink({required this.kind, required this.token});

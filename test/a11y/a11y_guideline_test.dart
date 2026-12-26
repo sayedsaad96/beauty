@@ -23,8 +23,9 @@ import 'package:material_ui/material_ui.dart';
 
 class _FakePreferencesRepo implements PreferencesRepository {
   @override
-  Future<EngagementPreferencesData> fetchPreferences() async =>
-      const EngagementPreferencesData(version: 1);
+  Future<EngagementPreferencesData> fetchPreferences({
+    String locale = 'ar',
+  }) async => const EngagementPreferencesData(version: 1);
 
   @override
   Future<Result<int, CommandError>> updatePreferences({
@@ -34,6 +35,11 @@ class _FakePreferencesRepo implements PreferencesRepository {
 }
 
 class _FakeNotificationsRepo implements NotificationsRepository {
+  @override
+  Future<NotificationItem?> fetchNotificationById(
+    String notificationId,
+  ) async => null;
+
   @override
   Future<List<NotificationItem>> fetchNotifications({String? category}) async =>
       [

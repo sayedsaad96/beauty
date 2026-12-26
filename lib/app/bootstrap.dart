@@ -28,6 +28,7 @@ Future<void> bootstrap({
       env: env,
       devRoutes: devRoutes,
       initialLocation: hasSession ? AppRoutes.clientHome : AppRoutes.splash,
+      enablePlatformIntegration: true,
     ),
   );
 }

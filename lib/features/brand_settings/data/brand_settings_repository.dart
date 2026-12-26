@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:beauty/core/command/command_error.dart';
+import 'package:beauty/core/env/env_provider.dart';
+import 'package:beauty/core/links/link_resolver.dart';
 import 'package:beauty/core/result.dart';
 import 'package:beauty/core/supabase/supabase_provider.dart';
 import 'package:beauty/features/brand_settings/domain/brand_settings_models.dart';
@@ -75,12 +77,23 @@ final class SupabaseBrandSettingsRepository implements BrandSettingsRepository {
     final rescheduleRules = policy['reschedule_rules'];
     final linkRows = await _client
         .from('v_public_brands')
-        .select('share_url')
+        .select('share_path')
         .eq('id', brandId)
         .limit(1);
-    final shareUrl = (linkRows as List).isNotEmpty
-        ? (linkRows.first as Map)['share_url'] as String?
+    final rawSharePath = (linkRows as List).isNotEmpty
+        ? (linkRows.first as Map)['share_path'] as String?
         : null;
+    String linkDomain = 'beauty.example';
+    try {
+      linkDomain = _ref.read(envProvider).linkDomain;
+    } catch (_) {
+      // Fallback when envProvider is not overridden in isolated tests.
+    }
+    final shareUrl = buildShareUrl(
+      linkDomain: linkDomain,
+      sharePath: rawSharePath,
+      defaultPrefix: '/b/',
+    );
 
     return BrandSettingsModel(
       id: row['id'] as String,

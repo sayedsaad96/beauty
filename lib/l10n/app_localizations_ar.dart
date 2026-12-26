@@ -2600,6 +2600,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingApprovalNote => 'سيتم تأكيد الحجز بعد موافقة البراند.';
 
   @override
+  String get bookingDepositInstructionsAfterApproval =>
+      'تظهر تعليمات تحويل العربون بعد موافقة العلامة على طلب الحجز.';
+
+  @override
+  String bookingSuccessReference(String bookingId) {
+    return 'رقم الحجز: $bookingId';
+  }
+
+  @override
+  String get bookingDraftSaveFailedNotice =>
+      'تعذّر حفظ الاختيارات مؤقتاً على الجهاز؛ يمكنكِ المتابعة بعد تسجيل الدخول.';
+
+  @override
   String get bookingNotesLabel => 'ملاحظات إضافية';
 
   @override
@@ -2647,6 +2660,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clientBookingMarkDepositSentCta => 'أرسلت العربون';
+
+  @override
+  String get clientBookingAckRefundCta => 'تأكيد استلام الاسترداد';
 
   @override
   String get clientBookingDepositReferenceLabel => 'رقم مرجع التحويل (اختياري)';
@@ -2846,6 +2862,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingAdminDepositFailedCta => 'تسجيل تعذّر العربون';
+
+  @override
+  String get bookingAdminMarkRefundPendingCta => 'بدء استرداد العربون';
+
+  @override
+  String get bookingAdminMarkRefundedCta => 'تأكيد إرسال الاسترداد';
 
   @override
   String get bookingAdminCompleteCta => 'إتمام الخدمة';
@@ -3847,6 +3869,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preferencesAnalyticsToggle => 'السماح بتحليلات الاستخدام المجهّلة';
 
   @override
+  String get preferencesPrivacyDocUnavailable =>
+      'تعذّر تحميل سياسة الخصوصية المنشورة حالياً. لا يمكن تفعيل موافقة جديدة قبل توفر النص.';
+
+  @override
   String get preferencesSavedToast => 'تم حفظ تفضيلاتكِ بنجاح.';
 
   @override
@@ -3989,4 +4015,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recoveryNoRequests => 'لا توجد طلبات استرداد سابقة.';
+
+  @override
+  String get clientBookingDepositHoldExpiredNotice =>
+      'انتهت مهلة تحويل العربون لهذا الحجز. لا ترسلي أي تحويل جديد، ويمكنكِ إعادة الحجز أو متابعة حالة الطلب.';
+
+  @override
+  String get clientBookingReschedulePickDate => 'اختاري يوماً';
+
+  @override
+  String get clientBookingRescheduleNoSlots =>
+      'لا توجد مواعيد متاحة في هذا اليوم. اختاري يوماً آخر.';
+
+  @override
+  String get bookingAdminLateDepositHoldExpiredNotice =>
+      'انتهت مهلة الاحتفاظ بالموعد قبل تسجيل الاستلام؛ لم يُؤكَّد الحجز وتم تحديث حالته. يرجى إبلاغ العميلة بخيار إعادة الحجز أو بدء الاسترداد حسب السياسة.';
 }

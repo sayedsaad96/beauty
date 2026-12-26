@@ -1,4 +1,6 @@
 import 'package:beauty/core/analytics/impression_tracker.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
+import 'package:beauty/core/links/link_resolver.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
@@ -23,6 +25,7 @@ class LookDetailScreen extends ConsumerStatefulWidget {
     required this.lookId,
     this.linkDomain = 'beauty.example',
     this.fromShareLink = false,
+    this.attributionToken,
     this.onBack,
     this.onOpenBrand,
     this.onBookLook,
@@ -34,6 +37,7 @@ class LookDetailScreen extends ConsumerStatefulWidget {
   final String lookId;
   final String linkDomain;
   final bool fromShareLink;
+  final String? attributionToken;
   final VoidCallback? onBack;
   final ValueChanged<String>? onOpenBrand;
   final void Function(String brandId, String branchId, String serviceId)?
@@ -78,8 +82,27 @@ class _LookDetailScreenState extends ConsumerState<LookDetailScreen> {
         _selectedBranchId = active.isNotEmpty ? active.first.branchId : null;
         _status = AsyncViewStatus.data;
       });
-      if (!widget.fromShareLink) {
-        await repo.recordDiscoveryTouch(data.brandId, intentId: _uuid.v4());
+      final store = ref.read(attributionTokenStoreProvider);
+      final incomingToken = widget.attributionToken;
+      if (incomingToken != null && incomingToken.isNotEmpty) {
+        await store.save(
+          brandId: data.brandId,
+          token: incomingToken,
+          sourceKind: widget.fromShareLink ? 'SHARE_LINK' : 'DISCOVERY',
+        );
+      } else if (!widget.fromShareLink &&
+          !(await store.hasShareAttributionForBrand(data.brandId))) {
+        final token = await repo.recordDiscoveryTouch(
+          data.brandId,
+          intentId: _uuid.v4(),
+        );
+        if (token != null && token.isNotEmpty) {
+          await store.save(
+            brandId: data.brandId,
+            token: token,
+            sourceKind: 'DISCOVERY',
+          );
+        }
       }
       ref
           .read(impressionTrackerProvider)
@@ -101,9 +124,12 @@ class _LookDetailScreenState extends ConsumerState<LookDetailScreen> {
   }
 
   Future<void> _shareLook(LookDetailData data) async {
-    final path = data.sharePath;
-    if (path == null || path.isEmpty) return;
-    final url = 'https://${widget.linkDomain}/l/$path';
+    final url = buildShareUrl(
+      linkDomain: widget.linkDomain,
+      sharePath: data.sharePath,
+      defaultPrefix: '/l/',
+    );
+    if (url == null) return;
     await SharePlus.instance.share(ShareParams(text: url));
   }
 

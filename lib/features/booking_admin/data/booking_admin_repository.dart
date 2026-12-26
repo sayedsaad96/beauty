@@ -58,6 +58,7 @@ abstract interface class BookingAdminRepository {
     required String bookingId,
     required int expectedVersion,
     required String event,
+    String? disputeId,
     required String intentId,
   });
 }
@@ -66,6 +67,68 @@ final bookingAdminRepositoryProvider = Provider<BookingAdminRepository>(
   (ref) =>
       SupabaseBookingAdminRepository(ref, ref.watch(supabaseClientProvider)),
 );
+
+BusinessBookingDetail buildBusinessBookingDetail({
+  required String brandId,
+  required Map<String, dynamic> bookingRow,
+  required Set<String> permissions,
+  Map<String, dynamic>? depositRow,
+  String? resolvedRefundDisputeId,
+}) {
+  final canVerifyDeposits = permissions.contains('DEPOSITS_VERIFY');
+  final bookingId = bookingRow['id'] as String;
+  var depositStatus = 'NOT_REQUIRED';
+  num depositAmountSnapshot = 0;
+  String? depositInstructions;
+  String? paymentReference;
+  if (canVerifyDeposits) {
+    if (depositRow == null) {
+      throw StateError(
+        'Missing booking deposit snapshot for booking $bookingId',
+      );
+    }
+    final status = depositRow['deposit_status'] as String?;
+    if (status == null || status.isEmpty) {
+      throw StateError('Missing booking deposit status for booking $bookingId');
+    }
+    depositStatus = status;
+    depositAmountSnapshot = (depositRow['amount_snapshot'] as num?) ?? 0;
+    depositInstructions = depositRow['instructions_snapshot'] as String?;
+    paymentReference = depositRow['payment_reference'] as String?;
+  }
+
+  return BusinessBookingDetail(
+    id: bookingId,
+    code: bookingRow['code'] as String? ?? '',
+    brandId: brandId,
+    branchId: bookingRow['branch_id'] as String,
+    bookingStatus: bookingRow['booking_status'] as String? ?? 'REQUESTED',
+    depositStatus: depositStatus,
+    depositAmountSnapshot: depositAmountSnapshot,
+    depositInstructions: depositInstructions,
+    depositHoldExpiresAt: bookingRow['deposit_hold_expires_at'] == null
+        ? null
+        : DateTime.tryParse(bookingRow['deposit_hold_expires_at'] as String)
+              ?.toUtc(),
+    paymentReference: paymentReference,
+    refundEligibleOnCancel: bookingRow['refund_eligible_on_cancel'] == true,
+    resolvedRefundDisputeId: resolvedRefundDisputeId,
+    bookingOrigin: bookingRow['booking_origin'] as String? ?? 'UNKNOWN',
+    customerRelationship:
+        bookingRow['customer_relationship'] as String? ?? 'UNKNOWN',
+    locationMode: bookingRow['location_mode'] as String? ?? 'IN_BRANCH',
+    scheduledStartAt: DateTime.parse(
+      bookingRow['scheduled_start_at'] as String,
+    ),
+    scheduledEndAt: DateTime.parse(bookingRow['scheduled_end_at'] as String),
+    totalSnapshot: (bookingRow['total_snapshot'] as num?) ?? 0,
+    version: (bookingRow['version'] as num?)?.toInt() ?? 1,
+    customerPhone: bookingRow['customer_phone'] as String?,
+    canManageBookings: permissions.contains('BOOKINGS_MANAGE'),
+    canVerifyDeposits: canVerifyDeposits,
+    canViewContact: permissions.contains('CRM_CONTACT_VIEW'),
+  );
+}
 
 class SupabaseBookingAdminRepository implements BookingAdminRepository {
   SupabaseBookingAdminRepository(this._ref, this._client);
@@ -147,7 +210,7 @@ class SupabaseBookingAdminRepository implements BookingAdminRepository {
     final rows = await _client
         .from('v_brand_bookings')
         .select(
-          'id,code,brand_id,branch_id,booking_status,booking_origin,customer_relationship,location_mode,scheduled_start_at,scheduled_end_at,total_snapshot,version,customer_phone',
+          'id,code,brand_id,branch_id,booking_status,booking_origin,customer_relationship,location_mode,scheduled_start_at,scheduled_end_at,total_snapshot,version,customer_phone,deposit_hold_expires_at,refund_eligible_on_cancel',
         )
         .eq('id', bookingId)
         .eq('brand_id', brandId)
@@ -156,26 +219,34 @@ class SupabaseBookingAdminRepository implements BookingAdminRepository {
     final b = rows.first;
     final branchId = b['branch_id'] as String;
     final perms = await _permissionsForBranch(brandId, branchId);
-    return BusinessBookingDetail(
-      id: b['id'] as String,
-      code: b['code'] as String? ?? '',
+    Map<String, dynamic>? depositRow;
+    String? resolvedRefundDisputeId;
+    if (perms.contains('DEPOSITS_VERIFY')) {
+      final depositRows = await _client
+          .from('booking_deposits')
+          .select(
+            'deposit_status,amount_snapshot,instructions_snapshot,payment_reference',
+          )
+          .eq('booking_id', bookingId)
+          .limit(1);
+      depositRow = depositRows.firstOrNull;
+      final disputeRows = await _client
+          .from('booking_disputes')
+          .select('id')
+          .eq('booking_id', bookingId)
+          .eq('dispute_status', 'RESOLVED')
+          .eq('resolution_code', 'REFUND_DUE')
+          .limit(1);
+      if (disputeRows.isNotEmpty) {
+        resolvedRefundDisputeId = disputeRows.first['id'] as String?;
+      }
+    }
+    return buildBusinessBookingDetail(
       brandId: brandId,
-      branchId: branchId,
-      bookingStatus: b['booking_status'] as String? ?? 'REQUESTED',
-      depositStatus: b['booking_status'] == 'AWAITING_DEPOSIT'
-          ? 'REQUIRED'
-          : 'NOT_REQUIRED',
-      bookingOrigin: b['booking_origin'] as String? ?? 'UNKNOWN',
-      customerRelationship: b['customer_relationship'] as String? ?? 'UNKNOWN',
-      locationMode: b['location_mode'] as String? ?? 'IN_BRANCH',
-      scheduledStartAt: DateTime.parse(b['scheduled_start_at'] as String),
-      scheduledEndAt: DateTime.parse(b['scheduled_end_at'] as String),
-      totalSnapshot: (b['total_snapshot'] as num?) ?? 0,
-      version: (b['version'] as num?)?.toInt() ?? 1,
-      customerPhone: b['customer_phone'] as String?,
-      canManageBookings: perms.contains('BOOKINGS_MANAGE'),
-      canVerifyDeposits: perms.contains('DEPOSITS_VERIFY'),
-      canViewContact: perms.contains('CRM_CONTACT_VIEW'),
+      bookingRow: b,
+      permissions: perms,
+      depositRow: depositRow,
+      resolvedRefundDisputeId: resolvedRefundDisputeId,
     );
   }
 
@@ -243,9 +314,11 @@ class SupabaseBookingAdminRepository implements BookingAdminRepository {
     required String bookingId,
     required int expectedVersion,
     required String event,
+    String? disputeId,
     required String intentId,
   }) => _send('booking.refundEvent', bookingId, expectedVersion, {
     'event': event,
+    'dispute_id': ?disputeId,
   }, intentId);
 
   Future<Result<String, CommandError>> _send(

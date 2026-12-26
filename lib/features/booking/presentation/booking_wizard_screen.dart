@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:beauty/core/format/money.dart';
+import 'package:beauty/core/links/attribution_token_store.dart';
+import 'package:beauty/core/time/date_formatters.dart';
 import 'package:beauty/design_system/components/app_button.dart';
 import 'package:beauty/design_system/components/cards.dart';
 import 'package:beauty/design_system/components/form_fields.dart';
@@ -11,6 +15,7 @@ import 'package:beauty/design_system/tokens/spacing.dart';
 import 'package:beauty/features/booking/data/booking_draft_store.dart';
 import 'package:beauty/features/booking/data/booking_repository.dart';
 import 'package:beauty/features/booking/domain/booking_models.dart';
+import 'package:beauty/features/booking/rebook/presentation/rebook_banner.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -27,6 +32,7 @@ class BookingWizardScreen extends ConsumerStatefulWidget {
     this.rebookSourceId,
     this.rebookBanner,
     this.attributionToken,
+    this.resumeToken,
     this.onBack,
     this.onRequireSignIn,
     this.onBookingCreated,
@@ -42,6 +48,7 @@ class BookingWizardScreen extends ConsumerStatefulWidget {
   final String? rebookSourceId;
   final Widget? rebookBanner;
   final String? attributionToken;
+  final String? resumeToken;
   final VoidCallback? onBack;
   final ValueChanged<String>? onRequireSignIn;
   final ValueChanged<BookingSubmitResult>? onBookingCreated;
@@ -63,10 +70,15 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
 
   String? _branchId;
   final Map<String, int> _quantities = {};
+  List<BookingSelectedItem>? _restoredItems;
   String _locationMode = 'IN_BRANCH';
   String? _clientAreaId;
   String _executionMode = 'PARALLEL';
   DateTime _date = DateTime.now().add(const Duration(days: 1));
+  String? _sourcePortfolioId;
+  String? _rebookSourceType;
+  String? _rebookSourceId;
+  String? _attributionToken;
 
   BookingPreviewResult? _preview;
   BookingPreviewSlot? _selectedSlot;
@@ -83,6 +95,10 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
   @override
   void initState() {
     super.initState();
+    _sourcePortfolioId = widget.sourcePortfolioId;
+    _rebookSourceType = widget.rebookSourceType;
+    _rebookSourceId = widget.rebookSourceId;
+    _attributionToken = widget.attributionToken;
     _load();
   }
 
@@ -97,21 +113,28 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
 
   List<BookingSelectedItem> _selectedItems() {
-    final out = <BookingSelectedItem>[];
-    var group = 0;
-    for (final entry in _quantities.entries) {
-      if (entry.value > 0) {
-        out.add(
-          BookingSelectedItem(
-            branchServiceId: entry.key,
-            quantity: entry.value,
-            executionMode: _executionMode,
-            scheduleGroup: group++,
-          ),
-        );
-      }
+    final restored = _restoredItems;
+    if (restored != null) {
+      return List<BookingSelectedItem>.unmodifiable(restored);
     }
-    return out;
+    return buildSelectedBookingItems(
+      quantities: _quantities,
+      executionMode: _executionMode,
+    );
+  }
+
+  void _handleBack() {
+    unawaited(ref.read(bookingDraftStoreProvider).clear().catchError((_) {}));
+    widget.onBack?.call();
+  }
+
+  String _branchTimezone(BookingCatalogData? catalog) {
+    final previewTz = _preview?.branchTimezone;
+    if (previewTz != null && previewTz.isNotEmpty) return previewTz;
+    final branch = catalog?.branches
+        .where((b) => b.id == _branchId)
+        .firstOrNull;
+    return branch?.timezone ?? 'Africa/Cairo';
   }
 
   Future<void> _load() async {
@@ -120,10 +143,32 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       _inlineError = null;
     });
     try {
-      final catalog = await ref
-          .read(bookingRepositoryProvider)
-          .fetchCatalog(widget.brandId);
-      final draft = await ref.read(bookingDraftStoreProvider).read();
+      final bookingRepo = ref.read(bookingRepositoryProvider);
+      final catalog = await bookingRepo.fetchCatalog(widget.brandId);
+      if (_attributionToken == null || _attributionToken!.isEmpty) {
+        try {
+          _attributionToken = await ref
+              .read(attributionTokenStoreProvider)
+              .readForBrand(widget.brandId, now: _now);
+        } catch (_) {
+          // Best-effort attribution lookup.
+        }
+      }
+      BookingDraft? draft;
+      if (widget.resumeToken != null && widget.resumeToken!.isNotEmpty) {
+        try {
+          draft = await ref
+              .read(bookingDraftStoreProvider)
+              .readForResume(
+                resumeToken: widget.resumeToken,
+                currentUserId: bookingRepo.currentUserId,
+                now: _now,
+              );
+        } catch (_) {
+          // Draft store failures must never block loading the booking wizard.
+          draft = null;
+        }
+      }
       if (!mounted) return;
 
       _catalog = catalog;
@@ -137,22 +182,35 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       if (draft != null && draft.brandId == widget.brandId) {
         final l10n = AppLocalizations.of(context)!;
         if (draft.isExpired(_now)) {
-          await ref.read(bookingDraftStoreProvider).clear();
+          try {
+            await ref.read(bookingDraftStoreProvider).clear();
+          } catch (_) {
+            // Best-effort draft cleanup on expiry.
+          }
           _inlineError = l10n.bookingDraftExpired;
         } else {
           _draftIntentId = draft.intentId;
           _branchId = draft.branchId;
+          _restoredItems = List<BookingSelectedItem>.of(draft.items);
           _quantities
             ..clear()
             ..addEntries(
               draft.items.map((e) => MapEntry(e.branchServiceId, e.quantity)),
             );
+          _executionMode = draft.items.isNotEmpty
+              ? draft.items.first.executionMode
+              : 'PARALLEL';
           _locationMode = draft.locationMode;
           _clientAreaId = draft.clientAreaId;
           _addressCtrl.text = draft.addressText ?? '';
           _notesCtrl.text = draft.addressNotes ?? '';
           _date = DateTime.tryParse(draft.dateIso) ?? _date;
           _selectedSlot = draft.selectedSlot;
+          _acceptedSequentialAlt = draft.selectedSlot.isSequentialAlternative;
+          _sourcePortfolioId = draft.sourcePortfolioId;
+          _rebookSourceType = draft.rebookSourceType;
+          _rebookSourceId = draft.rebookSourceId;
+          _attributionToken = draft.attributionToken;
           _step = 3;
           setState(() => _status = AsyncViewStatus.data);
           await _recheckRestoredDraft(draft);
@@ -177,7 +235,7 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
           locationMode: draft.locationMode,
           clientAreaId: draft.clientAreaId,
           items: draft.items,
-          attributionToken: widget.attributionToken,
+          attributionToken: _attributionToken,
           intentId: _uuid.v4(),
         );
     if (!mounted) return;
@@ -187,17 +245,25 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
     }
     final preview = res.value!;
     final matching = preview.slots
-        .where((s) => s.startAtUtc == draft.selectedSlot.startAtUtc)
+        .where(
+          (s) =>
+              s.startAtUtc == draft.selectedSlot.startAtUtc &&
+              s.endAtUtc == draft.selectedSlot.endAtUtc &&
+              s.planKind == draft.selectedSlot.planKind,
+        )
         .firstOrNull;
     setState(() {
       _preview = preview;
       if (matching == null) {
         _selectedSlot = null;
+        _acceptedSequentialAlt = false;
         _step = 2;
         _inlineError = l10n.bookingSlotTaken;
       } else {
         _selectedSlot = matching;
-        if (preview.quote.total != draft.expectedTotal) {
+        _acceptedSequentialAlt = matching.isSequentialAlternative;
+        if (preview.quote.total != draft.expectedTotal ||
+            preview.quote.quoteHash != draft.quoteHash) {
           _priceChangedNeedsAccept = true;
           _inlineError = l10n.bookingPriceChanged;
         }
@@ -223,7 +289,7 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
           locationMode: _locationMode,
           clientAreaId: _locationMode == 'CLIENT_HOME' ? _clientAreaId : null,
           items: items,
-          attributionToken: widget.attributionToken,
+          attributionToken: _attributionToken,
           intentId: _uuid.v4(),
         );
     if (!mounted) return;
@@ -239,7 +305,7 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
   }
 
   Future<void> _submitOrGateGuest() async {
-    if (_submitting) return;
+    if (_submitting || _submitResult != null) return;
     final repo = ref.read(bookingRepositoryProvider);
     final l10n = AppLocalizations.of(context)!;
     final branchId = _branchId;
@@ -249,11 +315,17 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
     if (branchId == null || slot == null || preview == null || items.isEmpty) {
       return;
     }
+    if (_locationMode == 'CLIENT_HOME' && _addressCtrl.text.trim().isEmpty) {
+      setState(() => _inlineError = l10n.designRequired);
+      return;
+    }
     final intentId = _draftIntentId ??= _uuid.v4();
 
     if (!repo.isAuthenticated) {
+      final resumeToken = _uuid.v4();
       final draft = BookingDraft(
         intentId: intentId,
+        resumeToken: resumeToken,
         expiresAt: computeBookingDraftExpiry(
           now: _now,
           attributionTtlDays: _catalog?.attributionTtlDays ?? 7,
@@ -273,13 +345,21 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
         selectedSlot: slot,
         quoteHash: preview.quote.quoteHash,
         expectedTotal: preview.quote.total,
-        sourcePortfolioId: widget.sourcePortfolioId,
-        rebookSourceType: widget.rebookSourceType,
-        rebookSourceId: widget.rebookSourceId,
+        sourcePortfolioId: _sourcePortfolioId,
+        rebookSourceType: _rebookSourceType,
+        rebookSourceId: _rebookSourceId,
+        attributionToken: _attributionToken,
       );
-      await ref.read(bookingDraftStoreProvider).save(draft);
+      try {
+        await ref.read(bookingDraftStoreProvider).save(draft);
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _inlineError = l10n.bookingDraftSaveFailedNotice);
+      }
       if (!mounted) return;
-      widget.onRequireSignIn?.call('/book/${widget.brandId}');
+      widget.onRequireSignIn?.call(
+        '/book/${widget.brandId}?resumeToken=$resumeToken',
+      );
       return;
     }
 
@@ -296,24 +376,35 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       planKind: slot.planKind,
       quoteHash: preview.quote.quoteHash,
       addressText: _locationMode == 'CLIENT_HOME' ? _addressCtrl.text : null,
-      addressNotes: _notesCtrl.text,
-      attributionToken: widget.attributionToken,
-      rebookSourceType: widget.rebookSourceType,
-      rebookSourceId: widget.rebookSourceId,
+      addressNotes: _locationMode == 'CLIENT_HOME' ? _notesCtrl.text : null,
+      attributionToken: _attributionToken,
+      rebookSourceType: _rebookSourceType,
+      rebookSourceId: _rebookSourceId,
       intentId: intentId,
     );
     if (!mounted) return;
-    setState(() => _submitting = false);
     if (!res.isSuccess) {
       final err = res.error!;
       setState(() {
+        _submitting = false;
         _inlineError = err.retryable ? l10n.bookingOfflineBlocked : err.code;
       });
       return;
     }
-    await ref.read(bookingDraftStoreProvider).clear();
-    if (!mounted) return;
-    setState(() => _submitResult = res.value);
+    // Show confirmed server result immediately; local cleanup must never hide success.
+    setState(() {
+      _submitting = false;
+      _submitResult = res.value;
+    });
+    unawaited(
+      ref.read(bookingDraftStoreProvider).clear().catchError((Object _) {}),
+    );
+    unawaited(
+      ref
+          .read(attributionTokenStoreProvider)
+          .clearForBrand(widget.brandId)
+          .catchError((Object _) {}),
+    );
   }
 
   @override
@@ -334,6 +425,8 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
               children: [
                 Text(l10n.bookingSuccessTitle, style: textTheme.headlineSmall),
                 const SizedBox(height: BeautySpacing.space8),
+                Text(l10n.bookingSuccessReference(result.bookingId)),
+                const SizedBox(height: BeautySpacing.space4),
                 Text(l10n.bookingSuccessStatus(result.bookingStatus)),
                 const SizedBox(height: BeautySpacing.space12),
                 Text(l10n.bookingPaymentOutsideApp),
@@ -355,7 +448,7 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       appBar: AppTopBar(
         title: l10n.bookingWizardTitle,
         backLabel: widget.onBack == null ? null : l10n.designBack,
-        onBack: widget.onBack,
+        onBack: widget.onBack == null ? null : _handleBack,
       ),
       body: SafeArea(
         top: false,
@@ -366,7 +459,8 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
           dataBuilder: (context, catalog) => ListView(
             padding: const EdgeInsets.all(BeautySpacing.gutter),
             children: [
-              ?widget.rebookBanner,
+              ?(widget.rebookBanner ??
+                  (_rebookSourceType != null ? const RebookBanner() : null)),
               StepperBars(
                 labels: [
                   l10n.brandProfileTabServices,
@@ -427,6 +521,7 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
               setState(() {
                 _branchId = v;
                 _quantities.clear();
+                _restoredItems = null;
               });
             },
           ),
@@ -454,7 +549,10 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
                   onPressed: () {
                     final q = _quantities[svc.branchServiceId] ?? 0;
                     if (q > 0) {
-                      setState(() => _quantities[svc.branchServiceId] = q - 1);
+                      setState(() {
+                        _quantities[svc.branchServiceId] = q - 1;
+                        _restoredItems = null;
+                      });
                     }
                   },
                 ),
@@ -465,7 +563,10 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
                   onPressed: () {
                     final q = _quantities[svc.branchServiceId] ?? 0;
                     if (q < svc.maxQuantity) {
-                      setState(() => _quantities[svc.branchServiceId] = q + 1);
+                      setState(() {
+                        _quantities[svc.branchServiceId] = q + 1;
+                        _restoredItems = null;
+                      });
                     }
                   },
                 ),
@@ -547,12 +648,18 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
             ChoiceChip(
               label: Text(l10n.bookingModeParallel),
               selected: _executionMode == 'PARALLEL',
-              onSelected: (_) => setState(() => _executionMode = 'PARALLEL'),
+              onSelected: (_) => setState(() {
+                _executionMode = 'PARALLEL';
+                _restoredItems = null;
+              }),
             ),
             ChoiceChip(
               label: Text(l10n.bookingModeSequential),
               selected: _executionMode == 'SEQUENTIAL',
-              onSelected: (_) => setState(() => _executionMode = 'SEQUENTIAL'),
+              onSelected: (_) => setState(() {
+                _executionMode = 'SEQUENTIAL';
+                _restoredItems = null;
+              }),
             ),
           ],
         ),
@@ -596,6 +703,11 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
   Widget _buildStepSlots(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final slots = _preview?.slots ?? const <BookingPreviewSlot>[];
+    final timeZone = _branchTimezone(_catalog);
+    final serviceNames = <String, String>{
+      for (final svc in _catalog?.services ?? const <BookingServiceOption>[])
+        svc.branchServiceId: svc.name,
+    };
     final canContinue =
         _selectedSlot != null &&
         (!_selectedSlot!.isSequentialAlternative || _acceptedSequentialAlt);
@@ -615,7 +727,23 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(slot.startAtUtc),
+                  Text(
+                    formatBranchSlotRange(
+                      startUtc: DateTime.parse(slot.startAtUtc).toUtc(),
+                      endUtc: DateTime.parse(slot.endAtUtc).toUtc(),
+                      timeZone: timeZone,
+                    ),
+                  ),
+                  if (slot.items.isNotEmpty) ...[
+                    const SizedBox(height: BeautySpacing.space4),
+                    for (final item in slot.items)
+                      Text(
+                        '${serviceNames[item.branchServiceId] ?? ''} · '
+                        '${formatBranchTime(DateTime.parse(item.startAt).toUtc(), timeZone: timeZone)} – '
+                        '${formatBranchTime(DateTime.parse(item.endAt).toUtc(), timeZone: timeZone)}',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
                   if (slot.isSequentialAlternative)
                     Text(
                       l10n.bookingSequentialAltBadge,
@@ -668,6 +796,14 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
       );
     }
 
+    final timeZone = _branchTimezone(catalog);
+    final selectedSlot = _selectedSlot;
+
+    final matchedDepositInstructions =
+        quote.depositTotal > 0 && !quote.requiresApproval
+        ? catalog.depositInstructionsForPolicy(quote.policyId)
+        : null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -675,6 +811,17 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (selectedSlot != null) ...[
+                Text(
+                  formatBranchSlotRange(
+                    startUtc: DateTime.parse(selectedSlot.startAtUtc).toUtc(),
+                    endUtc: DateTime.parse(selectedSlot.endAtUtc).toUtc(),
+                    timeZone: timeZone,
+                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: BeautySpacing.space8),
+              ],
               Text(
                 '${l10n.bookingSubtotalLabel}: ${formatEgp((quote.subtotal * 100).round())}',
               ),
@@ -697,17 +844,27 @@ class _BookingWizardScreenState extends ConsumerState<BookingWizardScreen> {
             ],
           ),
         ),
-        if (catalog.policyText != null &&
-            catalog.policyText!.trim().isNotEmpty) ...[
+        if (quote.depositTotal > 0 && quote.requiresApproval) ...[
           const SizedBox(height: BeautySpacing.space8),
-          Text(catalog.policyText!),
+          Text(l10n.bookingDepositInstructionsAfterApproval),
+        ] else if (matchedDepositInstructions != null &&
+            matchedDepositInstructions.isNotEmpty) ...[
+          const SizedBox(height: BeautySpacing.space8),
+          Text(matchedDepositInstructions),
         ],
-        const SizedBox(height: BeautySpacing.space12),
-        AppTextField(
-          label: l10n.bookingNotesLabel,
-          controller: _notesCtrl,
-          maxLines: 2,
-        ),
+        if (_locationMode == 'CLIENT_HOME') ...[
+          const SizedBox(height: BeautySpacing.space12),
+          AppTextField(
+            label: l10n.bookingAddressLabel,
+            controller: _addressCtrl,
+          ),
+          const SizedBox(height: BeautySpacing.space12),
+          AppTextField(
+            label: l10n.bookingNotesLabel,
+            controller: _notesCtrl,
+            maxLines: 2,
+          ),
+        ],
         if (_priceChangedNeedsAccept) ...[
           const SizedBox(height: BeautySpacing.space8),
           AppButton(

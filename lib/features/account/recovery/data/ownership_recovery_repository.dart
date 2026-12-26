@@ -50,9 +50,8 @@ final class SupabaseOwnershipRecoveryRepository
     final userId = _client.auth.currentUser?.id;
     if (userId == null) return const [];
     final rows = await _client
-        .from('brand_ownership_recovery_requests')
+        .from('v_my_ownership_recovery_requests')
         .select('id,brand_id,status,created_at')
-        .eq('requester_user_id', userId)
         .order('created_at', ascending: false);
     return rows
         .map(

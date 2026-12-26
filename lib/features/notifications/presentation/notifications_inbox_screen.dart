@@ -4,8 +4,11 @@ import 'package:beauty/design_system/components/navigation.dart';
 import 'package:beauty/design_system/patterns/async_state_view.dart';
 import 'package:beauty/design_system/theme/beauty_tokens.dart';
 import 'package:beauty/design_system/tokens/spacing.dart';
+import 'package:beauty/features/auth/data/auth_repository.dart';
 import 'package:beauty/features/notifications/data/notifications_repository.dart';
+import 'package:beauty/features/notifications/data/push_token_manager.dart';
 import 'package:beauty/features/notifications/domain/notification_models.dart';
+import 'package:beauty/features/notifications/presentation/notification_permission_sheet.dart';
 import 'package:beauty/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -75,6 +78,19 @@ class _NotificationsInboxScreenState
     await _load();
   }
 
+  Future<void> _requestPushPermission() async {
+    final allowed = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (_) => const NotificationPermissionSheet(),
+    );
+    if (allowed != true || !mounted) return;
+    final userId = ref.read(authRepositoryProvider).currentSession()?.userId;
+    if (userId == null || userId.isEmpty) return;
+    await ref
+        .read(pushTokenManagerProvider)
+        .syncForSignedInUser(userId: userId, requestPermission: true);
+  }
+
   String _catLabel(AppLocalizations l10n, String? cat) => switch (cat) {
     'BOOKING_TRANSACTIONAL' => l10n.notificationsFilterBooking,
     'COLLABORATION_OPERATIONAL' => l10n.notificationsFilterCollab,
@@ -106,6 +122,16 @@ class _NotificationsInboxScreenState
                   l10n.notificationsDisabledNote,
                   style: textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: BeautySpacing.space8),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AppButton(
+                    label: l10n.notificationsPermissionAllow,
+                    variant: AppButtonVariant.ghost,
+                    size: AppButtonSize.sm,
+                    onPressed: _requestPushPermission,
                   ),
                 ),
                 if (hasUnread) ...[
