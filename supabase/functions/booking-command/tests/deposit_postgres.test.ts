@@ -228,6 +228,66 @@ Deno.test({
       const { booking, version } = timely;
       const initial = await state(booking);
       equal(initial.valid_deadline, true);
+      const [originalSnapshot] = await admin`
+        select deposit_status, amount_snapshot::text as amount,
+          instructions_snapshot, b.policy_id, b.policy_version
+        from public.service_bookings b
+        join public.booking_deposits d on d.booking_id = b.id
+        where b.id = ${booking}
+      `;
+      equal(originalSnapshot.deposit_status, "REQUIRED");
+      for (
+        const [actor, expectedCount] of [
+          ["client", 1],
+          ["owner", 1],
+          ["scheduler", 0],
+        ] as const
+      ) {
+        const rows = await admin.begin(async (tx) => {
+          await tx`set local role authenticated`;
+          const actorId = actors.get(actor)!;
+          await tx`
+            select set_config('request.jwt.claim.sub', ${actorId}, true),
+              set_config('request.jwt.claims', ${
+            JSON.stringify({ sub: actorId, role: "authenticated" })
+          }, true)
+          `;
+          return await tx`
+            select deposit_status, amount_snapshot::text as amount, instructions_snapshot
+            from public.booking_deposits where booking_id = ${booking}
+          `;
+        });
+        equal(rows.length, expectedCount);
+        if (expectedCount === 1) {
+          equal(rows[0].deposit_status, "REQUIRED");
+          equal(rows[0].amount, originalSnapshot.amount);
+          equal(rows[0].instructions_snapshot, originalSnapshot.instructions_snapshot);
+        }
+      }
+      // Changing policy text later must not mutate the booking's deposit snapshot.
+      const savedPolicyText = await admin`
+        select deposit_instructions_text from public.policies
+        where id = ${originalSnapshot.policy_id} and version = ${originalSnapshot.policy_version}
+      `;
+      try {
+        await admin`
+          update public.policies set deposit_instructions_text = 'Updated policy instructions'
+          where id = ${originalSnapshot.policy_id} and version = ${originalSnapshot.policy_version}
+        `;
+        const [afterPolicyChange] = await admin`
+          select instructions_snapshot from public.booking_deposits where booking_id = ${booking}
+        `;
+        equal(
+          afterPolicyChange.instructions_snapshot,
+          originalSnapshot.instructions_snapshot,
+        );
+      } finally {
+        await admin`
+          update public.policies
+          set deposit_instructions_text = ${savedPolicyText[0]?.deposit_instructions_text ?? null}
+          where id = ${originalSnapshot.policy_id} and version = ${originalSnapshot.policy_version}
+        `;
+      }
       const verifyBeforeClaim = deposit("VERIFIED_MANUALLY", booking, version);
       for (const actor of ["client", "manager", "scheduler"]) {
         equal((await post(verifyBeforeClaim, actor)).status, 403);
